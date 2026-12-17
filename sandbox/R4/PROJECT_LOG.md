@@ -100,7 +100,7 @@ Tiêu chí hoàn thành: chạy được từ đầu đến cuối với đủ c
 | Giai đoạn | Dự kiến bắt đầu | Dự kiến xong | Thực tế |
 |---|---|---|---|
 | 0. Chuẩn bị | 15/12/2026 | 16/12/2026 | Xong 15/12/2026 |
-| 1. Dữ liệu và đặc trưng | 17/12/2026 | 28/12/2026 | |
+| 1. Dữ liệu và đặc trưng | 17/12/2026 | 28/12/2026 | Bắt đầu 17/12/2026 (khung code và tài liệu đã dựng) |
 | 2. Mô hình | 29/12/2026 | 08/01/2027 | |
 | 3. Công cụ demo (giao diện) | 09/01/2027 | 14/01/2027 | |
 | 4. Kiểm thử và tổng hợp | 15/01/2027 | 17/01/2027 | |
@@ -172,13 +172,19 @@ Lưu ý: lịch rất sát. Để kịp, dựng khung giao diện sớm (có th�
 | 15/12/2026 | Chốt giao diện: 5 chức năng bắt buộc (dán request, tải file log, mẫu có sẵn, kết quả cảnh báo, thanh ngưỡng), 2 chức năng làm thêm (form, lịch sử), theo bản demo đã duyệt | Người dùng thử bản demo và chọn dùng hướng này | Công cụ dòng lệnh |
 | 15/12/2026 | Hoàn tất giai đoạn 0 (chuẩn bị): đã chốt bài toán, metric, baseline, dữ liệu, đặc trưng, thuật toán, giao diện | Cả 6 phần của kế hoạch MVP đã được người dùng duyệt | |
 | 15/12/2026 | Chốt phạm vi: chỉ SQL Injection; loại request của các kiểu tấn công khác khỏi dữ liệu; bỏ dòng "các loại tấn công khác" khỏi danh sách ngoài phạm vi vì đã nằm sẵn trong tên đề tài | Người dùng nhắc tên đề tài chỉ nói về SQL Injection | Giữ XSS và các kiểu tấn công khác làm nhãn riêng hoặc coi là "bình thường" |
+| 17/12/2026 | Repo làm việc: github.com/caduoiduianh/SQL-INJECTION-TOOLS-Simple (private, nhóm 4 người: thư mục sandbox/R1 Long, R2 Cường, R3 Linh, R4 Duy Anh). Log đặt ở sandbox/R4/ | Người dùng chỉ định repo và chọn sandbox | Đặt log ở gốc repo |
+| 17/12/2026 | Chia việc giữa Claude và Antigravity: Claude viết code khởi đầu, kiểm thử bằng dữ liệu giả, viết tài liệu; Antigravity (trên máy người dùng) làm việc cần internet, dữ liệu thật, chạy lâu, xem giao diện thật | Môi trường của Claude chặn hầu hết trang web ngoài nên không tải được CSIC 2010 và không chạy được trên dữ liệu thật | Claude làm tất cả |
+| 17/12/2026 | Phân công nháp (chưa chốt cuối): Long = Dữ liệu; Cường = Đặc trưng rồi giao diện; Linh = Baseline và 3 thuật toán; Duy Anh = XGBoost, ghép giao diện, điều phối | Cần mỗi mảng một người, xem docs/TASKS.md trong repo | |
+| 17/12/2026 | Dựng khung dự án trên nhánh starter/project-skeleton: src/sqli (preprocess, data, features, baseline, models, evaluate, train, explain, model_io), app Streamlit, tests, docs/TASKS.md, WORKFLOW.md, ANTIGRAVITY_PROMPTS.md | Để mỗi người mở repo ra là biết cần làm gì | |
 | 14/12/2026 | Điền các đề xuất về metric, baseline, dữ liệu, mô hình, mốc thời gian, rủi ro (đánh dấu [ĐỀ XUẤT]) | Người dùng chưa có ý tưởng, Claude đề xuất để người dùng duyệt | |
 
 ## 7. Vấn đề và cách giải quyết
 
 | Ngày | Vấn đề | Nguyên nhân | Cách xử lý |
 |---|---|---|---|
-| | | | |
+| 17/12/2026 | Bộ đọc file CSIC 2010 viết theo mô tả phổ biến, chưa thử trên file thật | Claude không tải được dữ liệu (mạng bị chặn) | Long kiểm tra trên file thật, đối chiếu số lượng request với số liệu CSIC, sửa split_requests nếu lệch |
+| 17/12/2026 | Nhãn SQLi của request "bất thường" trong CSIC gán bằng luật (looks_like_sqli), mô hình có nguy cơ chỉ học lại luật | CSIC chỉ gán "bất thường", không tách theo loại tấn công | Kiểm tay vài chục mẫu giữ/loại; thêm tập test từ nguồn khác |
+| 17/12/2026 | Điểm số trên dữ liệu giả (data/sample) gần 100%, kể cả baseline luật | Dữ liệu giả quá dễ | Không dùng làm kết quả; chỉ để kiểm tra code. Kết quả thật phải chạy trên CSIC 2010 |
 
 ## 8. Kết quả cuối cùng
 
