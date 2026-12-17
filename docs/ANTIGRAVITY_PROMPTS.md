@@ -31,7 +31,7 @@ Nhiệm vụ: dựng dữ liệu thật đủ 3 nguồn bằng khối sqlidata (
    SR-BH 2020 (file data_capec_multilabel.csv) vào data/raw/srbh2020/;
    HttpParamsDataset: git clone https://github.com/Morzeux/HttpParamsDataset data/raw/HttpParamsDataset.
    Đọc điều khoản của từng nguồn, ghi link và giấy phép vào bảng trong data/README.md.
-2. Chạy (PYTHONPATH=src): python -m sqlidata.build --csic-dir data/raw/csic2010 --httpparams data/raw/HttpParamsDataset/payload_full.csv --srbh data/raw/srbh2020/data_capec_multilabel.csv --hardneg 4000 --out data/processed
+2. Chạy (PYTHONPATH=src): python -m sqlidata.build --csic-dir data/raw/csic2010 --httpparams data/raw/HttpParamsDataset/payload_full.csv --srbh data/raw/srbh2020/data_capec_multilabel.csv --hardneg 6000 --sqli-aug 2000 --out data/processed
    rồi python -m sqlidata.audit --dir data/processed. Gửi lại nguyên văn manifest.json và kết quả audit.
 3. Lấy ngẫu nhiên 50 mẫu nhãn 1 và 50 mẫu nhãn 0 từ mỗi nguồn (csic2010, srbh2020, httpparams, hardneg), in phần đường dẫn, tham số, body, cookie đã giải mã ra results/kiem_tay_nhan.md để nhóm kiểm tay. Ghi những mẫu nghi nhãn sai.
 4. Tải 1-2 danh sách payload SQLi công khai (SecLists, PayloadsAllTheThings) vào data/raw/payloads/*.txt (mỗi dòng một payload), ghi nguồn và giấy phép, rồi chạy python -m sqli.data external --payloads data/raw/payloads.

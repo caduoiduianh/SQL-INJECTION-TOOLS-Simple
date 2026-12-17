@@ -14,7 +14,7 @@ Lệnh dùng chung (sau khi cài theo README):
 ```bash
 export PYTHONPATH=src
 python -m pytest -q tests
-python -m sqlidata.build --csic-dir data/raw/csic2010 --hardneg 4000 --out data/processed   # xem data/README.md
+python -m sqlidata.build --csic-dir data/raw/csic2010 --hardneg 6000 --sqli-aug 2000 --out data/processed   # xem data/README.md
 python -m sqli.train compare --data data/processed --modes A B AB
 python -m sqli.train train-xgb --data data/processed --mode AB
 streamlit run app/streamlit_app.py
@@ -32,7 +32,7 @@ Bộ đọc CSIC đã kiểm trên file thật (khớp số lượng). Luật g�
 
 **Cần làm:**
 - [ ] Ghi link và giấy phép của từng nguồn vào `data/README.md`.
-- [ ] Chạy `sqlidata.build` đủ 3 nguồn + `--hardneg 4000`, chạy `sqlidata.audit`; gửi `manifest.json` và kết quả audit.
+- [ ] Chạy `sqlidata.build` đủ 3 nguồn + `--hardneg 6000 --sqli-aug 2000`, chạy `sqlidata.audit`; gửi `manifest.json` và kết quả audit.
 - [ ] **Kiểm tay** 50 mẫu nhãn 1 và 50 mẫu nhãn 0 mỗi nguồn; ghi tỷ lệ nhãn sai.
 - [ ] Chốt 3 câu hỏi còn mở trong `docs/du-lieu/quy_tac_gan_nhan.md` mục 5 (cùng Cường và Duy Anh).
 - [ ] Xem xét xung đột nhãn của SR-BH (khoảng 6.000 mẫu) và các cặp gần trùng nằm khác tập (báo cáo R1-DATA-03A).

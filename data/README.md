@@ -20,7 +20,8 @@ Tấn công không phải SQLi (XSS, ...) nằm riêng ở `other_attack.jsonl`,
 | CSIC 2010 | https://www.tic.itefi.csic.es/dataset/ | `data/raw/csic2010/*.txt` | 72.000 bình thường, 25.065 bất thường. SQLi trong nhóm bất thường tách bằng luật (`label_tier=heuristic`) |
 | SR-BH 2020 | file `data_capec_multilabel.csv` | `data/raw/srbh2020/` | Request WordPress, nhãn CAPEC; nguồn khó nhất |
 | HttpParamsDataset | `git clone https://github.com/Morzeux/HttpParamsDataset` | `data/raw/HttpParamsDataset/` | Dùng `payload_full.csv`. Quá dễ, đừng tin điểm số riêng của nguồn này |
-| hardneg (tự sinh) | tham số `--hardneg` | (không cần file) | Request bình thường trông giống tấn công: O'Brien, tiếng Việt, `drop shipping`, câu hỏi về SQL |
+| hardneg (tự sinh) | tham số `--hardneg` | (không cần file) | Request bình thường trông giống tấn công: O'Brien, tên sách có 's và and/or, tiếng Việt chen or/--, ký hiệu, mật khẩu, giá trị mã hóa 2 lớp. KHÔNG có code SQL hợp lệ (giới hạn đã biết) |
+| sqli_aug (tự sinh) | tham số `--sqli-aug` | (không cần file) | SQLi dò tìm còn thiếu trong nguồn: `ORDER BY n` / `GROUP BY n`, con số + dấu nháy (`21010456'`) |
 | Payload công khai | SecLists (`Fuzzing/Databases/SQLi/`), PayloadsAllTheThings (`SQL Injection/Intruder/`) | `data/raw/payloads/{seclists,payloadsallthethings}/` | Chỉ dùng làm **tập test nguồn khác** (bỏ `NoSQL.txt`) |
 
 **Việc phải làm khi tải:** đọc điều khoản sử dụng của từng nguồn, ghi link và giấy phép vào bảng dưới.
@@ -40,7 +41,7 @@ python -m sqlidata.build \
     --csic-dir   data/raw/csic2010 \
     --httpparams data/raw/HttpParamsDataset/payload_full.csv \
     --srbh       data/raw/srbh2020/data_capec_multilabel.csv \
-    --hardneg 4000 \
+    --hardneg 6000 --sqli-aug 2000 \
     --out data/processed
 python -m sqlidata.audit --dir data/processed                    # kiểm tra rò rỉ và tương quan giả
 python -m sqli.data external --payloads data/raw/payloads        # tập test nguồn khác (tùy chọn)

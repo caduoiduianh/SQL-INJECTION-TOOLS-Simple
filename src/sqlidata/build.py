@@ -16,7 +16,7 @@ import argparse
 import json
 import os
 
-from .adapters import csic2010, hardneg, httpparams, srbh2020
+from .adapters import csic2010, hardneg, httpparams, sqli_aug, srbh2020
 from .dedup import dedup_and_cluster
 from .sampling import cap_labels
 from .schema import BENIGN, OTHER_ATTACK, SQLI, write_jsonl
@@ -31,6 +31,8 @@ def main(argv=None):
     ap.add_argument("--srbh", help="đường dẫn data_capec_multilabel.csv")
     ap.add_argument("--hardneg", type=int, default=0,
                     help="số mẫu bình thường khó tự sinh (tên có dấu nháy, tiếng Việt, từ khóa SQL vô hại); 0 = không")
+    ap.add_argument("--sqli-aug", type=int, default=0,
+                    help="số mẫu SQLi dò tìm bổ sung (ORDER BY n, con số + dấu nháy); 0 = không")
     ap.add_argument("--out", default="data/processed")
     ap.add_argument("--seed", type=int, default=42)
     ap.add_argument("--near-thr", type=float, default=0.9)
@@ -60,6 +62,10 @@ def main(argv=None):
         s = hardneg.load(a.hardneg, a.seed)
         samples += s
         loaders["hardneg"] = {"loaded": len(s)}
+    if a.sqli_aug:
+        s = sqli_aug.load(a.sqli_aug, a.seed)
+        samples += s
+        loaders["sqli_aug"] = {"loaded": len(s)}
     assert samples, "chưa có nguồn nào"
     print(f"Đã nạp {len(samples)} mẫu từ {sorted(loaders)}")
 

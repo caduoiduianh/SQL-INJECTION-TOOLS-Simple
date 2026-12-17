@@ -16,6 +16,7 @@ Tất định: cùng seed và cùng n luôn ra cùng dữ liệu.
 from __future__ import annotations
 
 import random
+from urllib.parse import quote
 
 from ..rawhttp import parse_raw
 from ..schema import BENIGN, Sample
@@ -64,6 +65,25 @@ FREE_TEXT = ["Giao hàng giờ hành chính, gọi trước 15'", "Shop ơi cho 
              "Hàng nhận được bị móp 1 góc :(", "Ghi chú: để ở bảo vệ, tòa B", "Please leave it at the door, I'm out",
              "Order #1234 hasn't arrived yet", "Can I pay by card or cash?", "Có xuất hóa đơn VAT không?"]
 
+# Bổ sung 17/12/2026 sau kiểm thử 100.000 mẫu: tên sách/phim tiếng Anh có 's và and/or bị báo nhầm (ví dụ 91%).
+BOOK_TITLES = ["Alice's Adventures in Wonderland", "Schindler's List", "Ender's Game", "Charlotte's Web",
+               "Gulliver's Travels", "The Hitchhiker's Guide to the Galaxy", "Ocean's Eleven", "Sophie's World",
+               "The Handmaid's Tale", "Angela's Ashes", "Bridget Jones's Diary", "The Queen's Gambit",
+               "Pride and Prejudice", "War and Peace", "Crime and Punishment", "Sense and Sensibility",
+               "Of Mice and Men", "The Old Man and the Sea", "Romeo and Juliet", "Beauty and the Beast",
+               "To Be or Not to Be", "Now or Never", "Truth or Dare", "Dungeons and Dragons", "Black or White"]
+TITLE_SUFFIX = ["", " pdf", " review", " tóm tắt", " bản tiếng Việt", " and sequel", " or similar books",
+                " chapter 1", " (2nd edition)", " - nhận xét", " audiobook", " 'bản đặc biệt'"]
+# Tiếng Việt chen chữ or/and/-- như người dùng thật hay gõ (ví dụ "1 or 2 câu -- cảm ơn" bị báo nhầm 95%).
+VN_OR_TEXT = ["mua {a} or {b} cái được không", "size {s} or {t} còn hàng không", "lấy {a} hoặc {b} hộp nhé",
+              "giao sáng or chiều đều được", "màu đen and trắng mỗi màu {a} cái", "{a} or {b} người đi cùng",
+              "đặt {a} phòng -- cảm ơn shop", "-- ghi chú: giao giờ hành chính --", "ok shop -- mình chờ nhé",
+              "{a}={a} là đúng rồi", "{a} + {b} = {c} đúng không ạ", "chọn {a} trong {b} món", "1 or 2 ngày nữa ghé lấy"]
+SYMBOLS_MORE = ["C++ vs C# -- so sánh", "giá: 1.299.000đ (-10%)", "mã: VN#2026/12", "A/B testing; v2.1",
+                "x != y && y >= 0", "key=value; path=/", "user's guide (v3)", "rock 'n' roll; jazz",
+                "50% off -- hôm nay", "N'Golo Kanté", "O'Reilly Media; 2026", "#hashtag; @mention", "a--b--c",
+                "~/projects/app's code", "'' rỗng", "\"\" rỗng", "1 = 1 (toán lớp 1)", "đơn #123; #124; #125"]
+
 SUFFIX_EN = ["", " near me", " review", " 2026", " menu", " opening hours", " coupon", " size chart",
              " giá", " ở đâu", " Hà Nội", " TP.HCM", " official store", " vs others"]
 
@@ -73,13 +93,23 @@ CATEGORIES = {
     "tieng_viet": lambda r: r.choice([r.choice(VN_WORDS), r.choice(VN_NAMES), r.choice(VN_ADDR),
                                       r.choice(VN_WORDS) + " giá rẻ", r.choice(VN_WORDS) + " " + r.choice(VN_ADDR).split(",")[-1].strip()]),
     "tu_khoa_sql_vo_hai": lambda r: r.choice(SQL_WORDS_BENIGN) + r.choice(["", " " + r.choice(["online", "giá tốt", "2026", "near me", "là gì"])]),
-    "cau_hoi_sql": lambda r: r.choice(["", "cho mình hỏi ", "help: ", "[hỏi] "]) + r.choice(SQL_QUESTIONS)
-    + r.choice(["", "?", " ví dụ", " example", " w3schools", " pdf", " cho người mới", " 2026"]),
     "ky_hieu": lambda r: r.choice(SYMBOLS) + r.choice(["", " " + r.choice(VN_WORDS)]),
     "mat_khau": lambda r: "".join(r.choice(PASSWORDS_CHARS) for _ in range(r.randint(8, 16))),
+    "ten_sach_dau_nhay": lambda r: r.choice(BOOK_TITLES) + r.choice(TITLE_SUFFIX),
+    "tieng_viet_or": lambda r: r.choice(VN_OR_TEXT).format(a=r.randint(1, 9), b=r.randint(2, 12),
+                                                          c=r.randint(3, 20), s=r.choice("SML"), t=r.choice(["L", "XL", "XXL"])),
+    "ky_hieu_them": lambda r: r.choice(SYMBOLS_MORE) + r.choice(["", " " + r.choice(VN_WORDS), " 2026", " ?"]),
+    # Giá trị bình thường bị mã hóa URL 2 lớp: chống mẹo "thấy %25 là tấn công" (kiểm thử 100k: url2 bắt 99% so với 89% nguyên văn).
+    # quote() ở đây là lớp 1, embed() mã hóa thêm lớp 2.
+    "ma_hoa_2_lop": lambda r: quote(CATEGORIES[r.choice(_PLAIN)](r), safe=""),
     "van_ban_tu_do": lambda r: r.choice(["", "Chào shop, ", "Hi, ", "Dạ ", "Note: "]) + r.choice(FREE_TEXT)
     + r.choice(["", " - " + r.choice(VN_NAMES), " Thanks!", " Cảm ơn ạ", " (gọi " + str(r.randint(900, 999)) + "xxx)"]),
 }
+
+# Các nhóm dùng làm nguồn cho ma_hoa_2_lop (giá trị thường, chưa mã hóa).
+_PLAIN = [k for k in CATEGORIES if k != "ma_hoa_2_lop"]
+# Nhóm cau_hoi_sql (câu hỏi về SQL) đã bỏ 17/12/2026: code SQL hợp lệ là giới hạn đã biết, không đưa vào dữ liệu học
+# (docs/du-lieu/quy_tac_gan_nhan.md mục 3). SQL_QUESTIONS giữ lại để tham khảo.
 
 
 def generate_values(n: int, seed: int = 42) -> list[tuple[str, str]]:
@@ -90,15 +120,16 @@ def generate_values(n: int, seed: int = 42) -> list[tuple[str, str]]:
     """
     r = random.Random(seed)
     quota = max(1, n // len(CATEGORIES))
-    out = []
+    out, all_seen = [], set()
     for cat, make in CATEGORIES.items():
-        seen, misses = set(), 0
-        while len(seen) < quota and misses < 2000:
+        got, misses = 0, 0
+        while got < quota and misses < 2000:
             v = make(r)
-            if v in seen:
+            if v in all_seen:  # không trùng trong nhóm lẫn giữa các nhóm
                 misses += 1
                 continue
-            seen.add(v)
+            all_seen.add(v)
+            got += 1
             out.append((cat, v))
     return out
 
