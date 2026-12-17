@@ -18,3 +18,8 @@ data/processed/*
 data/external/*
 !data/external/.gitkeep
 models/*.joblib
+
+# Kết quả chạy thử và bộ kiểm thử lớn: không commit (tạo lại bằng lệnh)
+results/*
+!results/.gitkeep
+data/stress/

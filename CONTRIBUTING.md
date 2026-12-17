@@ -49,7 +49,7 @@ git reset --hard HEAD~1            # bỏ commit thử
 Email phải trùng một email đã xác minh trên GitHub, nếu không commit không hiện **Verified**.
 Tài khoản GitHub phải bật xác thực hai lớp (Settings → Password and authentication).
 
-Môi trường Python: xem `README.md` (dùng `.venv`, `pip install -r requirements.txt`).
+Môi trường Python: xem `README.md` (dùng `.venv`, `pip install -r requirements.txt ruff`).
 
 ## Issue
 - Tiêu đề: `[Người phụ trách] Động từ + việc`, ví dụ `[Long] Đọc file CSIC 2010 và đối chiếu số lượng`.

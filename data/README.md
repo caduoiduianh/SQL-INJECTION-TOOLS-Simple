@@ -21,16 +21,17 @@ Tấn công không phải SQLi (XSS, ...) nằm riêng ở `other_attack.jsonl`,
 | SR-BH 2020 | file `data_capec_multilabel.csv` | `data/raw/srbh2020/` | Request WordPress, nhãn CAPEC; nguồn khó nhất |
 | HttpParamsDataset | `git clone https://github.com/Morzeux/HttpParamsDataset` | `data/raw/HttpParamsDataset/` | Dùng `payload_full.csv`. Quá dễ, đừng tin điểm số riêng của nguồn này |
 | hardneg (tự sinh) | tham số `--hardneg` | (không cần file) | Request bình thường trông giống tấn công: O'Brien, tiếng Việt, `drop shipping`, câu hỏi về SQL |
-| Payload công khai | SecLists, PayloadsAllTheThings | `data/raw/payloads/*.txt` | Chỉ dùng làm **tập test nguồn khác** |
+| Payload công khai | SecLists (`Fuzzing/Databases/SQLi/`), PayloadsAllTheThings (`SQL Injection/Intruder/`) | `data/raw/payloads/{seclists,payloadsallthethings}/` | Chỉ dùng làm **tập test nguồn khác** (bỏ `NoSQL.txt`) |
 
 **Việc phải làm khi tải:** đọc điều khoản sử dụng của từng nguồn, ghi link và giấy phép vào bảng dưới.
 
 | Nguồn | Link | Giấy phép / điều khoản |
 |---|---|---|
 | CSIC 2010 | https://www.tic.itefi.csic.es/dataset/ | _(chưa ghi)_ |
-| SR-BH 2020 | _(chưa ghi)_ | _(chưa ghi)_ |
-| HttpParamsDataset | https://github.com/Morzeux/HttpParamsDataset | _(chưa ghi)_ |
-| Payload công khai | _(chưa ghi)_ | _(chưa ghi)_ |
+| SR-BH 2020 | https://doi.org/10.7910/DVN/OGOIXX (Harvard Dataverse, file `data_capec_multilabel.csv`) | CC0 1.0 (Public Domain Dedication) |
+| HttpParamsDataset | https://github.com/Morzeux/HttpParamsDataset | MIT License |
+| SecLists (SQLi) | https://github.com/danielmiessler/SecLists/tree/master/Fuzzing/Databases/SQLi (`Generic-BlindSQLi.fuzzdb.txt`, `Generic-SQLi.txt`, `MSSQL.fuzzdb.txt`, `MySQL.fuzzdb.txt`, `MySQL-SQLi-Login-Bypass.fuzzdb.txt`, `Oracle.fuzzdb.txt`, `quick-SQLi.txt`, `sqli.auth.bypass.txt`, `SQLi-Polyglots.txt`, `sqlmap-risk-classified/{Low,Medium,High}-Risk-Payloads/*.txt`) | MIT License (Copyright 2018 Daniel Miessler) |
+| PayloadsAllTheThings (SQLi Intruder) | https://github.com/swisskyrepo/PayloadsAllTheThings/tree/master/SQL%20Injection/Intruder (`Auth_Bypass.txt`, `Auth_Bypass2.txt`, `FUZZDB_*.txt`, `Generic_ErrorBased.txt`, `Generic_Fuzz.txt`, `Generic_TimeBased.txt`, `Generic_UnionSelect.txt`, `payloads-sql-blind-*`, `SQL-Injection`, `SQLi_Polyglots.txt`) | MIT License (Copyright 2019 Swissky) |
 
 ## Dựng dữ liệu
 ```bash

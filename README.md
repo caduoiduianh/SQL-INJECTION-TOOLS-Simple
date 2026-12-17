@@ -26,7 +26,7 @@ git clone https://github.com/caduoiduianh/SQL-INJECTION-TOOLS-Simple.git
 cd SQL-INJECTION-TOOLS-Simple
 python -m venv .venv
 source .venv/bin/activate.fish        # bash/zsh: source .venv/bin/activate
-pip install -r requirements.txt
+pip install -r requirements.txt ruff   # ruff: kiểm tra lỗi trình bày, CI cũng chạy
 
 export PYTHONPATH=src                 # fish: set -x PYTHONPATH src
 ruff check src app scripts tests
@@ -66,6 +66,12 @@ sandbox/R1..R4         thư mục cá nhân của từng thành viên
 ## Đọc gì trước?
 1. `docs/TASKS.md`: việc của từng mảng, đã có gì và còn thiếu gì.
 2. `CONTRIBUTING.md`: quy trình issue → nhánh → commit ký số → PR → CI → review → merge.
+
+## Giới hạn đã biết (MVP)
+
+- **Code SQL hợp lệ do người dùng gửi** (hỏi bài, nộp bài tập SQL, bài viết bàn về SQLi) dễ bị báo nhầm: nội dung giống hệt SQLi,
+  chỉ khác ngữ cảnh mà mô hình không thấy. Báo cáo tách riêng. Xem `docs/du-lieu/quy_tac_gan_nhan.md` mục 3.
+- **Chỉ soi đường dẫn, tham số, body và giá trị Cookie.** SQLi trong header khác (User-Agent, Referer...) không được phát hiện.
 
 ## Giấy phép
 
