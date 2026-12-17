@@ -78,7 +78,7 @@ with tab_one:
             f"**{label}** · điểm nghi ngờ {pct}% · ngưỡng {round(thr * 100)}%")
         st.progress(min(max(score, 0.0), 1.0))
         html_text, layers = highlight_html(raw)
-        st.markdown(f"**Phần được phân tích**" + (f" (đã giải mã {layers} lớp)" if layers else ""))
+        st.markdown("**Phần được phân tích**" + (f" (đã giải mã {layers} lớp)" if layers else ""))
         st.markdown(f'<pre style="white-space:pre-wrap;overflow-wrap:anywhere">{html_text}</pre>',
                     unsafe_allow_html=True)
         st.caption("Đỏ: mẫu tấn công. Vàng: ký tự / từ khóa cần chú ý.")

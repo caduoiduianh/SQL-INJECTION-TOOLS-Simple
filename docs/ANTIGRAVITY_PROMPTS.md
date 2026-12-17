@@ -1,7 +1,7 @@
 # Prompt để giao việc cho Antigravity
 
 Antigravity chạy trên máy bạn nên làm được những việc **cần internet, dữ liệu thật, chạy lâu, hoặc nhìn giao diện thật**.
-Dán nguyên từng prompt vào Antigravity (mở đúng thư mục repo). Mỗi việc làm trên **nhánh riêng**, không sửa trực tiếp `main`.
+Dán nguyên từng prompt vào Antigravity (mở đúng thư mục repo). Mỗi việc làm theo một issue, trên **nhánh riêng**; Antigravity chỉ đẩy nhánh, bạn tự mở PR và merge.
 
 Phần mở đầu chung, dán kèm mọi prompt:
 
@@ -11,8 +11,15 @@ Bối cảnh: repo này là đồ án "Nghiên cứu và xây dựng công cụ 
 Ràng buộc: chỉ SQL Injection (loại request của kiểu tấn công khác); chỉ dùng đường dẫn, tham số, body (không dùng tên miền hay header);
 chọn ngưỡng trên validation, không chỉnh bằng test; không commit dữ liệu thật hay file *.joblib; sửa mẫu regex ở src/sqli/patterns.py.
 Máy: CachyOS, shell fish. Dùng môi trường ảo .venv (source .venv/bin/activate.fish), export PYTHONPATH=src. Chạy python -m pytest -q tests trước khi báo xong.
-Làm trên nhánh mới, không commit thẳng lên main. Báo lại những gì đã chạy và kết quả thật, không bịa số liệu.
+Quy trình (CONTRIBUTING.md): làm việc theo issue số <SỐ ISSUE>. Tạo nhánh từ main mới nhất, tên <loai>/<SỐ ISSUE>-<mo-ta-khong-dau>.
+Commit dạng "<loai>(<pham-vi>): <viec da lam>", dòng cuối "Refs: #<SỐ ISSUE>", commit phải ký số (git đã cấu hình sẵn).
+Không ghi tên công cụ AI hay dòng Co-Authored-By trong commit. Thêm file bằng tên cụ thể, không dùng git add .
+Trước khi báo xong: ruff check src app scripts tests và python -m pytest -q phải xanh.
+Chỉ đẩy nhánh lên GitHub, KHÔNG tự mở pull request và KHÔNG merge. Hỏi trước khi xóa file hay làm gì không thể hoàn tác.
+Báo lại những gì đã chạy và kết quả thật, không bịa số liệu.
 ```
+
+Thay `<SỐ ISSUE>` bằng số issue của việc đó trước khi dán.
 
 ---
 

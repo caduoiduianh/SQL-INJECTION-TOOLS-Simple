@@ -1,0 +1,30 @@
+name: Báo lỗi
+description: Hành vi sai so với mong đợi
+title: "[Người phụ trách] Sửa lỗi: "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: steps
+    attributes:
+      label: Các bước tái hiện
+      description: Lệnh đã chạy, dữ liệu dùng (chỉ dữ liệu mẫu, không dán dữ liệu thật hay bí mật).
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Kết quả mong đợi
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Kết quả thực tế
+      description: Thông báo lỗi, ảnh chụp đã che thông tin nhạy cảm.
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: Môi trường
+      placeholder: "CachyOS, Python 3.x, commit abc1234"
