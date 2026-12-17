@@ -1,0 +1,119 @@
+"""Huấn luyện và so sánh thuật toán.
+
+Hai lệnh:
+  python -m sqli.train compare   --data data/processed --modes A B AB
+      -> thi các thuật toán + baseline trên cùng tập test, ghi results/compare.csv
+  python -m sqli.train train-xgb --data data/processed --mode AB
+      -> huấn luyện XGBoost, chọn ngưỡng trên validation (FPR <= 2%),
+         lưu models/xgb_sqli.joblib cho giao diện dùng
+
+Quy tắc thi công bằng: cùng dữ liệu, cùng đặc trưng, cùng tập test. Ngưỡng được chọn
+trên VALIDATION rồi áp lên TEST; không bao giờ chỉnh bằng tập test.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import time
+from pathlib import Path
+
+import pandas as pd
+from sklearn.pipeline import Pipeline
+
+from .baseline import RuleBaseline
+from .data import load_split
+from .evaluate import best_threshold_at_fpr, meets_targets, report
+from .features import build_features
+from .model_io import save_model
+from .models import MODEL_NAMES, NEEDS_SCALE, make_model
+
+MAX_FPR = 0.02
+
+
+def build_pipeline(model: str, mode: str, y_train) -> Pipeline:
+    feats = build_features(mode, scale=NEEDS_SCALE[model])
+    return Pipeline([("features", feats), ("clf", make_model(model, y_train))])
+
+
+def _row(name, mode, split, rep, fit_s=None):
+    return {"model": name, "features": mode, "split": split, **{
+        k: rep[k] for k in ("threshold", "precision", "recall", "f1", "fpr", "roc_auc", "recall_at_fpr")},
+        "fit_seconds": fit_s}
+
+
+def compare(data_dir: str, modes, models, out: str, only_baseline: bool = False):
+    tr, va, te = load_split(data_dir)
+    ext_path = Path(data_dir) / "test_external.csv"
+    ext = pd.read_csv(ext_path) if ext_path.exists() else None
+    rows = []
+
+    base = RuleBaseline()
+    for split_name, d in (("test", te), ("external", ext)):
+        if d is None:
+            continue
+        s = base.score(d["request"])
+        rows.append(_row("baseline-luật", "-", split_name, report(d["label"], s, 0.5, MAX_FPR)))
+
+    if not only_baseline:
+        for mode in modes:
+            for m in models:
+                t0 = time.time()
+                pipe = build_pipeline(m, mode, tr["label"].values)
+                pipe.fit(tr["request"], tr["label"])
+                fit_s = round(time.time() - t0, 1)
+                sv = pipe.predict_proba(va["request"])[:, 1]
+                thr = best_threshold_at_fpr(va["label"], sv, MAX_FPR)  # chọn trên VAL
+                for split_name, d in (("test", te), ("external", ext)):
+                    if d is None:
+                        continue
+                    s = pipe.predict_proba(d["request"])[:, 1]
+                    rows.append(_row(m, mode, split_name, report(d["label"], s, thr, MAX_FPR), fit_s))
+                print(f"[compare] xong {m} / {mode} ({fit_s}s)")
+
+    res = pd.DataFrame(rows)
+    Path(out).parent.mkdir(parents=True, exist_ok=True)
+    res.to_csv(out, index=False)
+    show = res.copy()
+    for c in ("precision", "recall", "f1", "fpr", "roc_auc", "recall_at_fpr"):
+        show[c] = show[c].round(4)
+    print(show.drop(columns=["threshold"]).to_string(index=False))
+    print(f"\nĐã ghi {out}")
+    return res
+
+
+def train_xgb(data_dir: str, mode: str, out: str):
+    tr, va, te = load_split(data_dir)
+    pipe = build_pipeline("xgb", mode, tr["label"].values)
+    pipe.fit(tr["request"], tr["label"])
+    thr = best_threshold_at_fpr(va["label"], pipe.predict_proba(va["request"])[:, 1], MAX_FPR)
+    rep = report(te["label"], pipe.predict_proba(te["request"])[:, 1], thr, MAX_FPR)
+    meta = {"name": f"XGBoost ({mode})", "features": mode, "threshold_chosen_on": "val",
+            "max_fpr": MAX_FPR, "test": rep, "targets_met": meets_targets(rep)}
+    save_model(pipe, thr, meta, out)
+    Path(out).with_suffix(".json").write_text(json.dumps(meta, indent=2, ensure_ascii=False))
+    print(json.dumps(meta, indent=2, ensure_ascii=False))
+    print(f"\nĐã lưu mô hình: {out}")
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawTextHelpFormatter)
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    c = sub.add_parser("compare")
+    c.add_argument("--data", default="data/processed")
+    c.add_argument("--modes", nargs="+", default=["A", "B", "AB"])
+    c.add_argument("--models", nargs="+", default=MODEL_NAMES, choices=MODEL_NAMES)
+    c.add_argument("--out", default="results/compare.csv")
+    c.add_argument("--only-baseline", action="store_true")
+    t = sub.add_parser("train-xgb")
+    t.add_argument("--data", default="data/processed")
+    t.add_argument("--mode", default="AB", choices=["A", "B", "AB"])
+    t.add_argument("--out", default="models/xgb_sqli.joblib")
+    a = ap.parse_args()
+    if a.cmd == "compare":
+        compare(a.data, a.modes, a.models, a.out, a.only_baseline)
+    else:
+        train_xgb(a.data, a.mode, a.out)
+
+
+if __name__ == "__main__":
+    main()
