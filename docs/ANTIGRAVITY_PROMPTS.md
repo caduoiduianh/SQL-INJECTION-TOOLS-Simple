@@ -26,13 +26,17 @@ Thay `<SỐ ISSUE>` bằng số issue của việc đó trước khi dán.
 
 ## 1. Dữ liệu (Long)
 ```
-Nhiệm vụ: chuẩn bị dữ liệu thật cho dự án.
-1. Tải bộ CSIC 2010 HTTP Dataset từ https://www.tic.itefi.csic.es/dataset/ vào data/raw/ (đặt tên file có chữ "normal" và "anomal" như trong data/README.md). Đọc điều khoản sử dụng và ghi link, giấy phép vào data/README.md.
-2. Tải 1-2 danh sách payload SQLi công khai (ví dụ SecLists, PayloadsAllTheThings) vào data/raw/payloads/*.txt (mỗi dòng một payload). Ghi nguồn và giấy phép.
-3. Chạy: python -m sqli.data prepare --raw data/raw --out data/processed
-4. So sánh số request đọc ra với số liệu của CSIC (khoảng 36.000 bình thường, hơn 25.000 bất thường). Nếu lệch nhiều, kiểm tra định dạng file thật rồi sửa split_requests trong src/sqli/preprocess.py (kèm kiểm thử).
-5. Lấy ngẫu nhiên 50 request bị giữ và 50 request bị loại ở nhóm "bất thường", đọc từng cái, ghi tỷ lệ nhãn sai. Nếu sai nhiều, chỉnh looks_like_sqli trong src/sqli/data.py.
-6. Báo cáo: số request mỗi nhóm trước/sau lọc, số bị loại trùng, tỷ lệ lớp, kết quả kiểm tay.
+Nhiệm vụ: dựng dữ liệu thật đủ 3 nguồn bằng khối sqlidata (đọc data/README.md trước).
+1. Tải về data/raw/ (KHÔNG commit dữ liệu): CSIC 2010 (https://www.tic.itefi.csic.es/dataset/) vào data/raw/csic2010/;
+   SR-BH 2020 (file data_capec_multilabel.csv) vào data/raw/srbh2020/;
+   HttpParamsDataset: git clone https://github.com/Morzeux/HttpParamsDataset data/raw/HttpParamsDataset.
+   Đọc điều khoản của từng nguồn, ghi link và giấy phép vào bảng trong data/README.md.
+2. Chạy (PYTHONPATH=src): python -m sqlidata.build --csic-dir data/raw/csic2010 --httpparams data/raw/HttpParamsDataset/payload_full.csv --srbh data/raw/srbh2020/data_capec_multilabel.csv --hardneg 4000 --out data/processed
+   rồi python -m sqlidata.audit --dir data/processed. Gửi lại nguyên văn manifest.json và kết quả audit.
+3. Lấy ngẫu nhiên 50 mẫu nhãn 1 và 50 mẫu nhãn 0 từ mỗi nguồn (csic2010, srbh2020, httpparams, hardneg), in phần đường dẫn, tham số, body, cookie đã giải mã ra results/kiem_tay_nhan.md để nhóm kiểm tay. Ghi những mẫu nghi nhãn sai.
+4. Tải 1-2 danh sách payload SQLi công khai (SecLists, PayloadsAllTheThings) vào data/raw/payloads/*.txt (mỗi dòng một payload), ghi nguồn và giấy phép, rồi chạy python -m sqli.data external --payloads data/raw/payloads.
+5. Chạy python -m sqli.train compare --data data/processed --modes A B AB và gửi lại bảng kết quả (có dòng theo từng nguồn).
+Không sửa code trong src/ trừ khi gặp lỗi chặn; nếu sửa thì kèm kiểm thử và ghi rõ. Báo lại số liệu và mọi lỗi gặp phải.
 ```
 
 ## 2. Đặc trưng (Cường)

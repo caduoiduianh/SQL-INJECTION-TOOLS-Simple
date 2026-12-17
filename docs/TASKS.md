@@ -14,7 +14,7 @@ Lệnh dùng chung (sau khi cài theo README):
 ```bash
 export PYTHONPATH=src
 python -m pytest -q tests
-python -m sqli.data prepare --raw data/raw --out data/processed
+python -m sqlidata.build --csic-dir data/raw/csic2010 --hardneg 4000 --out data/processed   # xem data/README.md
 python -m sqli.train compare --data data/processed --modes A B AB
 python -m sqli.train train-xgb --data data/processed --mode AB
 streamlit run app/streamlit_app.py
@@ -24,21 +24,22 @@ streamlit run app/streamlit_app.py
 
 ## Mảng 1. Dữ liệu — Long (giai đoạn 1: 17–28/12/2026; rồi giai đoạn 2)
 
-**Mục tiêu:** có `data/processed/{train,val,test}.csv` sạch, chỉ SQLi, không trùng, chia 70/15/15.
+**Mục tiêu:** có `data/processed/{train,val,test}.jsonl` sạch, chỉ SQLi, không trùng, chia 60/20/20 theo cụm (đã chốt 17/12/2026, theo khối dữ liệu của Long).
 
-**Đã có:** `src/sqli/data.py` (đọc CSIC và payload, lọc SQLi bằng luật, loại trùng, chia stratified),
-`data/README.md` (cách đặt file), dữ liệu giả `data/sample/`.
+**Đã có:** khối `src/sqlidata/` của Long (adapter CSIC 2010, SR-BH 2020, HttpParams; xóa dấu vân tay nguồn; loại trùng gần đúng;
+chia theo cụm; kiểm tra rò rỉ), nguồn tự sinh `hardneg`, tài liệu `docs/du-lieu/`, `data/README.md`.
+Bộ đọc CSIC đã kiểm trên file thật (khớp số lượng). Luật gán nhãn đã sửa để bắt `'OR'a='a` và cú dò `'INJECTED_PARAM`.
 
 **Cần làm:**
-- [ ] Tải CSIC 2010 từ trang chính thức, đọc điều khoản, ghi link và giấy phép vào `data/README.md`.
-- [ ] Tải 1–2 danh sách payload SQLi công khai, ghi nguồn và giấy phép.
-- [ ] Chạy `sqli.data prepare`; **đối chiếu số request đọc ra với số liệu của CSIC** (≈36.000 bình thường, >25.000 bất thường). Lệch nhiều thì sửa `split_requests`.
-- [ ] **Kiểm tay** vài chục mẫu bị giữ và bị loại ở nhóm "bất thường"; chỉnh `looks_like_sqli` nếu sai.
-- [ ] Báo cáo: số request mỗi nhóm trước/sau lọc, số bị loại trùng, tỷ lệ lớp.
-- [ ] (Giai đoạn 2) Tạo `data/external/test_external.csv` từ nguồn khác (payload dành riêng hoặc dữ liệu lab DVWA + sqlmap, kèm request bình thường). Đặt vào `data/processed/test_external.csv` để `compare` tự đánh giá thêm.
-- [ ] (Giai đoạn 2) Tạo bộ payload làm rối (comment chèn giữa từ khóa, mã hóa nhiều lớp, đổi hoa thường) để thử độ bền.
+- [ ] Ghi link và giấy phép của từng nguồn vào `data/README.md`.
+- [ ] Chạy `sqlidata.build` đủ 3 nguồn + `--hardneg 4000`, chạy `sqlidata.audit`; gửi `manifest.json` và kết quả audit.
+- [ ] **Kiểm tay** 50 mẫu nhãn 1 và 50 mẫu nhãn 0 mỗi nguồn; ghi tỷ lệ nhãn sai.
+- [ ] Chốt 3 câu hỏi còn mở trong `docs/du-lieu/quy_tac_gan_nhan.md` mục 5 (cùng Cường và Duy Anh).
+- [ ] Xem xét xung đột nhãn của SR-BH (khoảng 6.000 mẫu) và các cặp gần trùng nằm khác tập (báo cáo R1-DATA-03A).
+- [ ] (Giai đoạn 2) Tập test nguồn khác: `python -m sqli.data external --payloads data/raw/payloads`.
+- [ ] (Giai đoạn 2) Tập vàng khoảng 1.000 mẫu gán tay, bộ payload làm rối.
 
-**Xong khi:** 3 file csv có mặt, báo cáo số liệu, đã kiểm tay nhãn, không có request trùng giữa các tập.
+**Xong khi:** có 3 file jsonl đủ 3 nguồn, báo cáo số liệu theo nguồn, đã kiểm tay nhãn, audit không báo rò rỉ.
 
 ---
 
