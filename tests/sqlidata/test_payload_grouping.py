@@ -186,7 +186,6 @@ def test_invalid_dialect_metadata_rejected():
 
 def test_review_cli_rejects_changed_baseline_without_payload_output(tmp_path,capsys):
     from sqlidata.near_review import main
-    from sqlidata.schema import sha256_file
     inputs=tmp_path/'input';inputs.mkdir()
     file=inputs/'train.jsonl';file.write_text(to_jsonl_line(sample())+'\n',encoding='utf-8')
     baseline=tmp_path/'baseline.json'

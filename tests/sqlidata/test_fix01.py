@@ -1,6 +1,5 @@
 """R1-FIX-01 regression tests: synthetic inputs only, no dataset build/audit."""
 import csv
-import hashlib
 import json
 from dataclasses import replace
 
@@ -8,7 +7,7 @@ import pytest
 
 from sqlidata.rawhttp import parse_raw, compose_raw, build_raw
 from sqlidata.schema import Sample, from_dict, read_jsonl
-from sqlidata.dedup import dedup_and_cluster, content_key, norm_text
+from sqlidata.dedup import dedup_and_cluster
 from sqlidata.split import split_samples, check_no_group_leak
 from sqlidata.scrub import scrub
 

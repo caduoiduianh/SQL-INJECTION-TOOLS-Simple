@@ -1,11 +1,12 @@
 """Kiểm thử adapter CSIC 2010 + SR-BH 2020 + scrub trên fixture (mẫu thật do nhóm dán + vài ca biên tự tạo).
 Chạy: PYTHONPATH=src python tests/test_adapters.py"""
 from collections import Counter
+from pathlib import Path
 from sqlidata.adapters import csic2010, srbh2020
 from sqlidata.schema import BENIGN, OTHER_ATTACK, SQLI
 from sqlidata.scrub import scrub
 
-FX = "tests/fixtures"
+FX = str(Path(__file__).resolve().parent / "fixtures")
 
 
 def test_csic():

@@ -1,7 +1,6 @@
 """Synthetic leakage-audit tests; never fit a model or modify real datasets."""
 from dataclasses import replace
 import json
-from pathlib import Path
 
 import pytest
 
