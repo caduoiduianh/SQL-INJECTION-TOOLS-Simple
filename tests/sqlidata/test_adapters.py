@@ -57,3 +57,12 @@ if __name__ == "__main__":
     for k, v in list(globals().items()):
         if k.startswith("test_"):
             v(); print("ok", k)
+
+
+def test_labeler_quote_logic_without_spaces_and_probe():
+    from sqlidata.labelers import sqli_hits
+    assert "quote_logic" in sqli_hits("/a", ["69469940G'OR'a='a"])
+    assert "quote_logic" in sqli_hits("/a", ["x' or 1=1"])
+    assert sqli_hits("/a", ["remember='INJECTED_PARAM"]) == ["probe"]
+    # tên riêng có dấu nháy, chữ "or" nằm trong từ: không phải SQLi
+    assert sqli_hits("/a", ["D'Orazio", "O'Brien", "gosz'czyn"]) == []

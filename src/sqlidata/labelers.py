@@ -13,7 +13,12 @@ PATTERNS = {
     "union_select": r"\bunion\b[\s\S]{0,60}\bselect\b",
     "select_from": r"\bselect\b[\s\S]{0,80}\bfrom\b",
     "ddl_dml": r"\b(drop|alter|truncate)\s+(table|database)\b|\binsert\s+into\b|\bdelete\s+from\b|\bupdate\s+\w+\s+set\b",
-    "quote_logic": r"['\"]\s*(or|and)\s+['\"\d(]",
+    # Đóng chuỗi rồi or/and: có dấu cách (' or 1) hoặc dính liền dấu nháy ('or'a'='a, CSIC có ~117 mẫu dạng này).
+    "quote_logic": r"['\"]\s*(or|and)\s+['\"\d(]|['\"]\s*(or|and)['\"(]",
+    # Cú dò của máy quét Paros: chèn dấu nháy + 'INJECTED_PARAM để xem câu SQL có vỡ không.
+    # Đã chốt 17/12/2026: tính là SQLi (ca "payload dò tìm" trong docs/du-lieu/quy_tac_gan_nhan.md).
+    # Nhận ra qua attack_family chứa "probe" để báo cáo tách riêng.
+    "probe": r"'injected_param",
     "tautology": r"\b(or|and)\b\s+['\"]?\w+['\"]?\s*(=|like)\s*['\"]?\w+",
     "comment": r"--\s*$|--\s|;\s*--|/\*[\s\S]*?\*/",
     "stacked": r"['\"]\s*;\s*(select|drop|insert|update|delete|exec|shutdown|waitfor)\b",

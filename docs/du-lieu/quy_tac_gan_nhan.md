@@ -26,7 +26,7 @@ Tập vàng xác nhận thêm bằng hành vi thực thi trên DB lab (DVWA/Juic
 
 | Ca | Ví dụ | Nhãn đề xuất | Lý do |
 |---|---|---|---|
-| **Payload dò tìm** | `'`  ·  `1'`  ·  `1"`  ·  `1 or 1=1`  ·  `')` | SQLI (ghi `subtype=probe`) | Ý đồ thử đổi cấu trúc, dù chưa khai thác thành công. Dấu nháy **đứng một mình trong tên riêng** (`O'Brien`, `d'Albars`) thì BENIGN |
+| **Payload dò tìm** | `'`  ·  `1'`  ·  `1"`  ·  `1 or 1=1`  ·  `')` | SQLI (ghi `subtype=probe`). **Đã chốt 17/12/2026** (trưởng nhóm). CSIC: cú dò `'INJECTED_PARAM` của Paros gán `attack_family=csic_anom:sqli:probe` | Ý đồ thử đổi cấu trúc, dù chưa khai thác thành công. Dấu nháy **đứng một mình trong tên riêng** (`O'Brien`, `d'Albars`) thì BENIGN |
 | **SQL sai cú pháp** | `1' UNION SELEC`  ·  `' or 1=` | SQLI nếu có >= 2 dấu hiệu độc lập (đóng chuỗi + từ khóa/toán tử/comment). Chỉ 1 dấu hiệu yếu -> xem ca dò tìm | Kẻ tấn công hay gõ dở/sqlmap bị cắt; vẫn là tấn công |
 | **Text lành tính giống SQL** | `select a seat`  ·  `union station`  ·  `drop table of contents`  ·  `1 or 2 apples`  ·  `AND-1 Thailand` | BENIGN | Không đóng chuỗi, không đổi cấu trúc khi nối vào truy vấn. Đây là ca khó nhất: phải có đủ trong tập benign (hard negatives), kể cả tiếng Việt |
 
