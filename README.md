@@ -15,7 +15,7 @@ Phạm vi: **chỉ SQL Injection** (không xử lý XSS hay các lỗ hổng kh�
 | d | Công cụ thử nghiệm phát hiện và cảnh báo SQLi từ HTTP request |
 | Sản phẩm | (1) Mô hình + kết quả so sánh thuật toán. (2) Công cụ demo nhập/thu nhận request và cảnh báo |
 
-Đã chốt: phân loại nhị phân; dữ liệu CSIC 2010 + payload công khai; đặc trưng nhóm A (thủ công) + nhóm B (TF-IDF n-gram ký tự);
+Đã chốt: phân loại nhị phân; dữ liệu CSIC 2010 + SR-BH 2020 + HttpParams + mẫu bình thường khó tự sinh (khối `sqlidata`), payload công khai làm tập test nguồn khác; đặc trưng nhóm A (thủ công) + nhóm B (TF-IDF n-gram ký tự);
 XGBoost là ứng viên chính, so sánh với Logistic Regression, Linear SVM, Random Forest và baseline luật cứng;
 ngưỡng MVP: **Recall ≥ 95%, F1 ≥ 0,95, FPR ≤ 2%**; deadline **18/01/2027**.
 
@@ -26,7 +26,7 @@ git clone https://github.com/caduoiduianh/SQL-INJECTION-TOOLS-Simple.git
 cd SQL-INJECTION-TOOLS-Simple
 python -m venv .venv
 source .venv/bin/activate.fish        # bash/zsh: source .venv/bin/activate
-pip install -r requirements.txt
+pip install -r requirements.txt ruff   # ruff: kiểm tra lỗi trình bày, CI cũng chạy
 
 export PYTHONPATH=src                 # fish: set -x PYTHONPATH src
 ruff check src app scripts tests
@@ -42,10 +42,11 @@ streamlit run app/streamlit_app.py
 ## Cấu trúc
 
 ```
+src/sqlidata/    khối dữ liệu: đọc nguồn, gán nhãn, xóa dấu vân tay, loại trùng, chia 60/20/20 theo cụm
 src/sqli/        mã nguồn chính
   patterns.py      mẫu regex SQLi dùng chung
   preprocess.py    tách request, giải mã URL nhiều lớp, chuẩn hóa
-  data.py          đọc CSIC/payload, lọc SQLi, loại trùng, chia 70/15/15
+  data.py          đọc dữ liệu đã dựng (jsonl), tạo tập test nguồn khác
   features.py      đặc trưng nhóm A + nhóm B (TF-IDF)
   baseline.py      baseline luật cứng
   models.py        XGBoost, Logistic Regression, Linear SVM, Random Forest
@@ -56,7 +57,8 @@ src/sqli/        mã nguồn chính
 app/streamlit_app.py   giao diện demo
 scripts/               sinh dữ liệu giả
 tests/                 kiểm thử
-data/                  raw/ processed/ (không commit) và sample/ (dữ liệu giả)
+data/                  raw/ processed/ (không commit) và sample/ (dữ liệu giả); đọc data/README.md
+docs/du-lieu/          data card, quy tắc gán nhãn, báo cáo dữ liệu của R1
 docs/                  TASKS.md (việc cần làm), WORKFLOW.md, ANTIGRAVITY_PROMPTS.md
 sandbox/R1..R4         thư mục cá nhân của từng thành viên
 ```
@@ -64,6 +66,12 @@ sandbox/R1..R4         thư mục cá nhân của từng thành viên
 ## Đọc gì trước?
 1. `docs/TASKS.md`: việc của từng mảng, đã có gì và còn thiếu gì.
 2. `CONTRIBUTING.md`: quy trình issue → nhánh → commit ký số → PR → CI → review → merge.
+
+## Giới hạn đã biết (MVP)
+
+- **Code SQL hợp lệ do người dùng gửi** (hỏi bài, nộp bài tập SQL, bài viết bàn về SQLi) dễ bị báo nhầm: nội dung giống hệt SQLi,
+  chỉ khác ngữ cảnh mà mô hình không thấy. Báo cáo tách riêng. Xem `docs/du-lieu/quy_tac_gan_nhan.md` mục 3.
+- **Chỉ soi đường dẫn, tham số, body và giá trị Cookie.** SQLi trong header khác (User-Agent, Referer...) không được phát hiện.
 
 ## Giấy phép
 

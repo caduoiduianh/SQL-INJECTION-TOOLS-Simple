@@ -1,0 +1,585 @@
+{
+  "configuration": {
+    "selected_headers": [],
+    "url_layers": 3,
+    "near_threshold": 0.9,
+    "near_min_length": 12,
+    "shingle": 5,
+    "num_perm": 128,
+    "seed": 42,
+    "max_candidates": 2000000,
+    "max_trace_groups": 20
+  },
+  "records": 30760,
+  "counts": [
+    {
+      "source": "httpparams",
+      "split": "other_attack",
+      "records": 880
+    },
+    {
+      "source": "httpparams",
+      "split": "test",
+      "records": 5977
+    },
+    {
+      "source": "httpparams",
+      "split": "train",
+      "records": 17927
+    },
+    {
+      "source": "httpparams",
+      "split": "val",
+      "records": 5976
+    }
+  ],
+  "sources_present": [
+    "httpparams"
+  ],
+  "cross_source_evaluable": false,
+  "parameters_audited": 77259,
+  "parameters_by_location": {
+    "query": 40046,
+    "cookie": 6148,
+    "form": 15601,
+    "json": 15464
+  },
+  "exclusions": {},
+  "coverage_warnings": {},
+  "raw_exact": {
+    "unique_signatures": 30760,
+    "duplicate_groups": 0,
+    "redundant_record_memberships": 0,
+    "records_in_duplicate_groups": 0,
+    "record_duplicate_rate": 0.0,
+    "cross_split_records": 0,
+    "cross_split_record_rate": 0.0,
+    "cross_source_records": 0,
+    "categories": {},
+    "cross_split_categories": {},
+    "label_context_conflict_groups": 0,
+    "cross_source_label_context_conflict_groups": 0,
+    "split_matrix": {
+      "train": {
+        "train": 17927,
+        "val": 0,
+        "test": 0,
+        "other_attack": 0
+      },
+      "val": {
+        "train": 0,
+        "val": 5976,
+        "test": 0,
+        "other_attack": 0
+      },
+      "test": {
+        "train": 0,
+        "val": 0,
+        "test": 5977,
+        "other_attack": 0
+      },
+      "other_attack": {
+        "train": 0,
+        "val": 0,
+        "test": 0,
+        "other_attack": 880
+      }
+    },
+    "source_matrix": {
+      "httpparams": {
+        "httpparams": 30760
+      }
+    },
+    "trace_groups": []
+  },
+  "parameter_exact": {
+    "unique_signatures": 30762,
+    "duplicate_groups": 5,
+    "redundant_record_memberships": 46496,
+    "records_in_duplicate_groups": 25735,
+    "record_duplicate_rate": 0.8366384915474643,
+    "cross_split_records": 25735,
+    "cross_split_record_rate": 0.8366384915474643,
+    "cross_source_records": 0,
+    "categories": {
+      "common_or_short_mixed_context": 5
+    },
+    "cross_split_categories": {
+      "common_or_short_mixed_context": 5
+    },
+    "label_context_conflict_groups": 5,
+    "cross_source_label_context_conflict_groups": 0,
+    "split_matrix": {
+      "train": {
+        "train": 17930,
+        "val": 5,
+        "test": 5,
+        "other_attack": 5
+      },
+      "val": {
+        "train": 5,
+        "val": 5980,
+        "test": 5,
+        "other_attack": 5
+      },
+      "test": {
+        "train": 5,
+        "val": 5,
+        "test": 5982,
+        "other_attack": 5
+      },
+      "other_attack": {
+        "train": 5,
+        "val": 5,
+        "test": 5,
+        "other_attack": 885
+      }
+    },
+    "source_matrix": {
+      "httpparams": {
+        "httpparams": 30762
+      }
+    },
+    "trace_groups": [
+      {
+        "category": "common_or_short_mixed_context",
+        "record_count": 9381,
+        "references": [
+          "input-1/train.jsonl:4",
+          "input-1/train.jsonl:5",
+          "input-1/train.jsonl:8",
+          "input-1/train.jsonl:11",
+          "input-1/train.jsonl:21",
+          "input-1/train.jsonl:23"
+        ],
+        "references_truncated": true
+      },
+      {
+        "category": "common_or_short_mixed_context",
+        "record_count": 9208,
+        "references": [
+          "input-1/train.jsonl:2",
+          "input-1/train.jsonl:6",
+          "input-1/train.jsonl:10",
+          "input-1/train.jsonl:29",
+          "input-1/train.jsonl:39",
+          "input-1/train.jsonl:41"
+        ],
+        "references_truncated": true
+      },
+      {
+        "category": "common_or_short_mixed_context",
+        "record_count": 9334,
+        "references": [
+          "input-1/train.jsonl:1",
+          "input-1/train.jsonl:2",
+          "input-1/train.jsonl:4",
+          "input-1/train.jsonl:16",
+          "input-1/train.jsonl:17",
+          "input-1/train.jsonl:19"
+        ],
+        "references_truncated": true
+      },
+      {
+        "category": "common_or_short_mixed_context",
+        "record_count": 9278,
+        "references": [
+          "input-1/train.jsonl:1",
+          "input-1/train.jsonl:2",
+          "input-1/train.jsonl:7",
+          "input-1/train.jsonl:9",
+          "input-1/train.jsonl:10",
+          "input-1/train.jsonl:16"
+        ],
+        "references_truncated": true
+      },
+      {
+        "category": "common_or_short_mixed_context",
+        "record_count": 9300,
+        "references": [
+          "input-1/train.jsonl:1",
+          "input-1/train.jsonl:3",
+          "input-1/train.jsonl:9",
+          "input-1/train.jsonl:10",
+          "input-1/train.jsonl:13",
+          "input-1/train.jsonl:16"
+        ],
+        "references_truncated": true
+      }
+    ]
+  },
+  "parameter_normalized": {
+    "unique_signatures": 30762,
+    "duplicate_groups": 5,
+    "redundant_record_memberships": 46496,
+    "records_in_duplicate_groups": 25735,
+    "record_duplicate_rate": 0.8366384915474643,
+    "cross_split_records": 25735,
+    "cross_split_record_rate": 0.8366384915474643,
+    "cross_source_records": 0,
+    "categories": {
+      "common_or_short_mixed_context": 5
+    },
+    "cross_split_categories": {
+      "common_or_short_mixed_context": 5
+    },
+    "label_context_conflict_groups": 5,
+    "cross_source_label_context_conflict_groups": 0,
+    "split_matrix": {
+      "train": {
+        "train": 17930,
+        "val": 5,
+        "test": 5,
+        "other_attack": 5
+      },
+      "val": {
+        "train": 5,
+        "val": 5980,
+        "test": 5,
+        "other_attack": 5
+      },
+      "test": {
+        "train": 5,
+        "val": 5,
+        "test": 5982,
+        "other_attack": 5
+      },
+      "other_attack": {
+        "train": 5,
+        "val": 5,
+        "test": 5,
+        "other_attack": 885
+      }
+    },
+    "source_matrix": {
+      "httpparams": {
+        "httpparams": 30762
+      }
+    },
+    "trace_groups": [
+      {
+        "category": "common_or_short_mixed_context",
+        "record_count": 9381,
+        "references": [
+          "input-1/train.jsonl:4",
+          "input-1/train.jsonl:5",
+          "input-1/train.jsonl:8",
+          "input-1/train.jsonl:11",
+          "input-1/train.jsonl:21",
+          "input-1/train.jsonl:23"
+        ],
+        "references_truncated": true
+      },
+      {
+        "category": "common_or_short_mixed_context",
+        "record_count": 9208,
+        "references": [
+          "input-1/train.jsonl:2",
+          "input-1/train.jsonl:6",
+          "input-1/train.jsonl:10",
+          "input-1/train.jsonl:29",
+          "input-1/train.jsonl:39",
+          "input-1/train.jsonl:41"
+        ],
+        "references_truncated": true
+      },
+      {
+        "category": "common_or_short_mixed_context",
+        "record_count": 9334,
+        "references": [
+          "input-1/train.jsonl:1",
+          "input-1/train.jsonl:2",
+          "input-1/train.jsonl:4",
+          "input-1/train.jsonl:16",
+          "input-1/train.jsonl:17",
+          "input-1/train.jsonl:19"
+        ],
+        "references_truncated": true
+      },
+      {
+        "category": "common_or_short_mixed_context",
+        "record_count": 9278,
+        "references": [
+          "input-1/train.jsonl:1",
+          "input-1/train.jsonl:2",
+          "input-1/train.jsonl:7",
+          "input-1/train.jsonl:9",
+          "input-1/train.jsonl:10",
+          "input-1/train.jsonl:16"
+        ],
+        "references_truncated": true
+      },
+      {
+        "category": "common_or_short_mixed_context",
+        "record_count": 9300,
+        "references": [
+          "input-1/train.jsonl:1",
+          "input-1/train.jsonl:3",
+          "input-1/train.jsonl:9",
+          "input-1/train.jsonl:10",
+          "input-1/train.jsonl:13",
+          "input-1/train.jsonl:16"
+        ],
+        "references_truncated": true
+      }
+    ]
+  },
+  "parameter_near": {
+    "eligible_unique_values": 15416,
+    "candidate_pairs_checked": 11535,
+    "matched_distinct_value_pairs": 6298,
+    "cross_split_value_pairs": 1244,
+    "cross_source_value_pairs": 0,
+    "records_in_near_matches": 2169,
+    "record_near_rate": 0.07051365409622887,
+    "cross_split_records": 795,
+    "cross_split_record_rate": 0.025845253576072823,
+    "categories": {
+      "insufficient_evidence": 984,
+      "sqli_context_candidate": 5314
+    },
+    "cross_split_categories": {
+      "sqli_context_candidate": 1244
+    },
+    "label_context_conflict_pairs": 0,
+    "cross_source_label_context_conflict_pairs": 0,
+    "split_matrix": {
+      "train": {
+        "train": 2667,
+        "val": 664,
+        "test": 335,
+        "other_attack": 0
+      },
+      "val": {
+        "train": 664,
+        "val": 791,
+        "test": 245,
+        "other_attack": 0
+      },
+      "test": {
+        "train": 335,
+        "val": 245,
+        "test": 612,
+        "other_attack": 0
+      },
+      "other_attack": {
+        "train": 0,
+        "val": 0,
+        "test": 0,
+        "other_attack": 984
+      }
+    },
+    "source_matrix": {
+      "httpparams": {
+        "httpparams": 6298
+      }
+    },
+    "budget_truncated": false,
+    "exhaustive": false,
+    "trace_pairs": [
+      {
+        "category": "sqli_context_candidate",
+        "jaccard": 0.924658,
+        "references": [
+          "input-1/train.jsonl:16331",
+          "input-3/test.jsonl:1024"
+        ],
+        "references_truncated": false
+      },
+      {
+        "category": "sqli_context_candidate",
+        "jaccard": 0.901639,
+        "references": [
+          "input-1/train.jsonl:292",
+          "input-2/val.jsonl:1961"
+        ],
+        "references_truncated": false
+      },
+      {
+        "category": "sqli_context_candidate",
+        "jaccard": 0.92,
+        "references": [
+          "input-1/train.jsonl:9",
+          "input-2/val.jsonl:2742"
+        ],
+        "references_truncated": false
+      },
+      {
+        "category": "sqli_context_candidate",
+        "jaccard": 0.908397,
+        "references": [
+          "input-2/val.jsonl:569",
+          "input-3/test.jsonl:5628"
+        ],
+        "references_truncated": false
+      },
+      {
+        "category": "sqli_context_candidate",
+        "jaccard": 0.913907,
+        "references": [
+          "input-1/train.jsonl:8279",
+          "input-2/val.jsonl:2742"
+        ],
+        "references_truncated": false
+      },
+      {
+        "category": "sqli_context_candidate",
+        "jaccard": 0.92,
+        "references": [
+          "input-1/train.jsonl:4306",
+          "input-2/val.jsonl:2742"
+        ],
+        "references_truncated": false
+      },
+      {
+        "category": "sqli_context_candidate",
+        "jaccard": 0.926174,
+        "references": [
+          "input-1/train.jsonl:13755",
+          "input-2/val.jsonl:2742"
+        ],
+        "references_truncated": false
+      },
+      {
+        "category": "sqli_context_candidate",
+        "jaccard": 0.958824,
+        "references": [
+          "input-1/train.jsonl:13288",
+          "input-3/test.jsonl:627"
+        ],
+        "references_truncated": false
+      },
+      {
+        "category": "sqli_context_candidate",
+        "jaccard": 0.9,
+        "references": [
+          "input-1/train.jsonl:10646",
+          "input-3/test.jsonl:795"
+        ],
+        "references_truncated": false
+      },
+      {
+        "category": "sqli_context_candidate",
+        "jaccard": 0.916667,
+        "references": [
+          "input-1/train.jsonl:5467",
+          "input-2/val.jsonl:1768"
+        ],
+        "references_truncated": false
+      },
+      {
+        "category": "sqli_context_candidate",
+        "jaccard": 0.936842,
+        "references": [
+          "input-1/train.jsonl:1046",
+          "input-3/test.jsonl:2422"
+        ],
+        "references_truncated": false
+      },
+      {
+        "category": "sqli_context_candidate",
+        "jaccard": 0.927083,
+        "references": [
+          "input-1/train.jsonl:4715",
+          "input-3/test.jsonl:2422"
+        ],
+        "references_truncated": false
+      },
+      {
+        "category": "sqli_context_candidate",
+        "jaccard": 0.9,
+        "references": [
+          "input-1/train.jsonl:6618",
+          "input-3/test.jsonl:1543"
+        ],
+        "references_truncated": false
+      },
+      {
+        "category": "sqli_context_candidate",
+        "jaccard": 1.0,
+        "references": [
+          "input-1/train.jsonl:11424",
+          "input-2/val.jsonl:1815"
+        ],
+        "references_truncated": false
+      },
+      {
+        "category": "sqli_context_candidate",
+        "jaccard": 1.0,
+        "references": [
+          "input-1/train.jsonl:11424",
+          "input-2/val.jsonl:4255"
+        ],
+        "references_truncated": false
+      },
+      {
+        "category": "sqli_context_candidate",
+        "jaccard": 1.0,
+        "references": [
+          "input-1/train.jsonl:14028",
+          "input-2/val.jsonl:1815"
+        ],
+        "references_truncated": false
+      },
+      {
+        "category": "sqli_context_candidate",
+        "jaccard": 1.0,
+        "references": [
+          "input-1/train.jsonl:14028",
+          "input-2/val.jsonl:4255"
+        ],
+        "references_truncated": false
+      },
+      {
+        "category": "sqli_context_candidate",
+        "jaccard": 1.0,
+        "references": [
+          "input-1/train.jsonl:11424",
+          "input-2/val.jsonl:4241"
+        ],
+        "references_truncated": false
+      },
+      {
+        "category": "sqli_context_candidate",
+        "jaccard": 1.0,
+        "references": [
+          "input-1/train.jsonl:14028",
+          "input-2/val.jsonl:4241"
+        ],
+        "references_truncated": false
+      },
+      {
+        "category": "sqli_context_candidate",
+        "jaccard": 1.0,
+        "references": [
+          "input-1/train.jsonl:8722",
+          "input-2/val.jsonl:1815"
+        ],
+        "references_truncated": false
+      }
+    ]
+  },
+  "input_files": [
+    {
+      "file_id": "input-1/train.jsonl",
+      "path": "C:\\ChauuLognn\\sqli-data-R1\\sqli-data\\data\\processed\\train.jsonl",
+      "sha256": "9a6722286e773c9d1e307d92f8408d0dccae72a9f13c609d62529b2a8a80b661"
+    },
+    {
+      "file_id": "input-2/val.jsonl",
+      "path": "C:\\ChauuLognn\\sqli-data-R1\\sqli-data\\data\\processed\\val.jsonl",
+      "sha256": "4a258ea147583f8273f833d4774e776d656517baa59e0ddc01561cc7c4c04908"
+    },
+    {
+      "file_id": "input-3/test.jsonl",
+      "path": "C:\\ChauuLognn\\sqli-data-R1\\sqli-data\\data\\processed\\test.jsonl",
+      "sha256": "ebf788caf5ab89bb3755505fb2fdc56e548ac87b63884317582e243e58fb5a62"
+    },
+    {
+      "file_id": "input-4/other_attack.jsonl",
+      "path": "C:\\ChauuLognn\\sqli-data-R1\\sqli-data\\data\\processed\\other_attack.jsonl",
+      "sha256": "29db732dd1df31b14427d0181a4ebc02a03cd094632ecfaabb9ae99687ea3653"
+    }
+  ],
+  "input_integrity": "unchanged"
+}

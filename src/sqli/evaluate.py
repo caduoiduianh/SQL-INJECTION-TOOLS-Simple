@@ -49,6 +49,9 @@ def report(y_true, scores, threshold: float = 0.5, max_fpr: float = 0.02) -> dic
     """Báo cáo đầy đủ tại một ngưỡng, kèm ROC-AUC và Recall tại FPR <= max_fpr."""
     r = metrics_at(y_true, scores, threshold)
     r["roc_auc"] = auc(y_true, scores)
+    if len(set(np.asarray(y_true).tolist())) < 2:  # chỉ một lớp: không có đường ROC
+        r["recall_at_fpr"] = float("nan")
+        return r
     t = best_threshold_at_fpr(y_true, scores, max_fpr)
     r["recall_at_fpr"] = metrics_at(y_true, scores, t)["recall"]
     return r

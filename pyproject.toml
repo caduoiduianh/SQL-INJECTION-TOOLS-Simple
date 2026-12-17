@@ -6,6 +6,11 @@ target-version = "py310"
 # Lỗi thật (cú pháp, tên không dùng, biến chưa định nghĩa). Không ép kiểu trình bày.
 select = ["E4", "E7", "E9", "F"]
 
+[tool.ruff.lint.per-file-ignores]
+# Khối dữ liệu của R1 viết gọn nhiều lệnh trên một dòng. Chỉ bỏ qua lỗi trình bày, vẫn bắt lỗi thật (F, E9).
+"src/sqlidata/**" = ["E701", "E702", "E731", "E741"]
+"tests/sqlidata/**" = ["E701", "E702", "E731", "E741"]
+
 [tool.pytest.ini_options]
 pythonpath = ["src"]
 testpaths = ["tests"]

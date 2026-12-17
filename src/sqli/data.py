@@ -1,15 +1,21 @@
-"""Dữ liệu: đọc CSIC 2010 và payload công khai, lọc chỉ giữ SQLi, loại trùng, chia 70/15/15.
+"""Đọc dữ liệu cho phần đặc trưng / huấn luyện / giao diện.
 
-Quyết định đã chốt:
-- Chỉ SQL Injection. Request thuộc kiểu tấn công khác (XSS, ...) bị LOẠI, không gán nhãn nào.
-- Nhãn 0 = bình thường, nhãn 1 = có dấu hiệu SQLi.
-- Loại trùng TRƯỚC khi chia tập. Chia stratified 70/15/15.
+Dữ liệu THẬT được dựng bằng khối dữ liệu `sqlidata` (của R1), không phải bằng module này:
 
-CẢNH BÁO: bộ lọc "request bất thường nào là SQLi" ở đây dùng luật (looks_like_sqli).
-Dùng luật để gán nhãn rồi huấn luyện mô hình có thể khiến mô hình chỉ học lại luật.
-Phải kiểm tay một mẫu nhãn (xem docs/TASKS.md, mảng Dữ liệu).
+    python -m sqlidata.build --csic-dir data/raw/csic2010 --httpparams ... --srbh ... \
+        --hardneg 4000 --out data/processed
 
-Chạy:  python -m sqli.data prepare --raw data/raw --out data/processed
+Kết quả là data/processed/{train,val,test}.jsonl (chia 60/20/20 theo cụm, đã loại trùng gần đúng,
+đã xóa dấu vân tay nguồn). `load_split` đọc các file đó thành DataFrame với cột
+`request` (request thô), `label` (0/1), `source`, `attack_family`.
+
+`load_split` vẫn đọc được thư mục chứa train/val/test.csv (dữ liệu giả trong data/sample).
+
+Lệnh của module này:
+    python -m sqli.data external --payloads data/raw/payloads --out data/processed/test_external.csv
+        -> tập test từ NGUỒN KHÁC (danh sách payload công khai), compare tự đánh giá thêm trên đó.
+
+Các hàm dedupe / split / looks_like_sqli cũ chỉ còn dùng cho dữ liệu giả và kiểm thử.
 """
 from __future__ import annotations
 
@@ -21,14 +27,9 @@ import pandas as pd
 from sklearn.model_selection import train_test_split
 
 from . import patterns as P
-from .preprocess import normalize_text, prepare, split_requests
+from .preprocess import normalize_text, prepare
 
 SEED = 42
-
-
-def read_requests(path: str | Path, encoding: str = "latin-1") -> list[str]:
-    """Đọc file chứa nhiều request thô (như file CSIC 2010)."""
-    return split_requests(Path(path).read_text(encoding=encoding, errors="replace"))
 
 
 def payload_to_request(payload: str, param: str = "q") -> str:
@@ -51,21 +52,6 @@ def looks_like_sqli(raw: str) -> bool:
     return len(P.STRONG_KW_RE.findall(p.n2)) >= 2 and ("'" in p.low or '"' in p.low)
 
 
-def build_dataset(normal: list[str], anomalous: list[str], payloads: list[str]) -> pd.DataFrame:
-    rows = [(r, 0, "normal") for r in normal]
-    kept = dropped = 0
-    for r in anomalous:
-        if looks_like_sqli(r):
-            rows.append((r, 1, "anomalous_sqli"))
-            kept += 1
-        else:
-            dropped += 1  # kiểu tấn công khác hoặc request lạ: loại khỏi dữ liệu
-    rows += [(r, 1, "payload") for r in payloads]
-    print(f"[data] bình thường={len(normal)}  bất thường giữ(SQLi)={kept}  "
-          f"bất thường loại={dropped}  payload={len(payloads)}")
-    return pd.DataFrame(rows, columns=["request", "label", "source"])
-
-
 def dedupe(df: pd.DataFrame) -> pd.DataFrame:
     """Loại request trùng (sau chuẩn hóa) và loại nhóm trùng nhưng khác nhãn."""
     df = df.copy()
@@ -86,48 +72,72 @@ def split(df: pd.DataFrame, ratios=(0.70, 0.15, 0.15), seed: int = SEED):
     return tr.reset_index(drop=True), va.reset_index(drop=True), te.reset_index(drop=True)
 
 
+COLUMNS = ["request", "label", "source", "attack_family"]
+
+
+def read_jsonl_frame(path: str | Path) -> pd.DataFrame:
+    """Đọc một file JSONL của sqlidata thành DataFrame (request = raw đã scrub)."""
+    from sqlidata.schema import read_jsonl  # nhập trễ: dữ liệu giả không cần datasketch
+
+    rows = [(s.raw, int(s.label), s.source, s.attack_family) for s in read_jsonl(str(path))]
+    df = pd.DataFrame(rows, columns=COLUMNS)
+    bad = set(df["label"].unique()) - {0, 1}
+    if bad:
+        raise ValueError(f"{path}: có nhãn ngoài 0/1: {bad} (other_attack không được vào train/val/test)")
+    return df
+
+
+def _read_any(folder: Path, name: str) -> pd.DataFrame | None:
+    if (folder / f"{name}.jsonl").exists():
+        return read_jsonl_frame(folder / f"{name}.jsonl")
+    if (folder / f"{name}.csv").exists():
+        df = pd.read_csv(folder / f"{name}.csv")
+        for c in ("source", "attack_family"):
+            if c not in df:
+                df[c] = ""
+        return df.fillna({"source": "", "attack_family": ""})
+    return None
+
+
 def load_split(folder: str | Path):
+    """Trả về (train, val, test). Ưu tiên *.jsonl (dữ liệu thật), nếu không có thì *.csv."""
     folder = Path(folder)
-    return tuple(pd.read_csv(folder / f"{n}.csv") for n in ("train", "val", "test"))
+    out = tuple(_read_any(folder, n) for n in ("train", "val", "test"))
+    if any(d is None for d in out):
+        raise SystemExit(f"Thiếu train/val/test (.jsonl hoặc .csv) trong {folder}. Xem data/README.md.")
+    return out
 
 
-def prepare_from_raw(raw_dir: str | Path, out_dir: str | Path) -> None:
-    """Đọc data/raw -> lọc -> loại trùng -> chia -> ghi data/processed/*.csv.
+def load_external(folder: str | Path) -> pd.DataFrame | None:
+    """Tập test từ nguồn khác (test_external.jsonl/.csv) nếu có."""
+    return _read_any(Path(folder), "test_external")
 
-    Quy ước tên file trong raw_dir (đổi trong hàm này nếu file thật khác):
-      *normal*.txt     -> request bình thường (nhãn 0)
-      *anomal*.txt     -> request bất thường (chỉ giữ SQLi)
-      payloads/*.txt   -> mỗi dòng một payload SQLi
-    """
-    raw_dir, out_dir = Path(raw_dir), Path(out_dir)
-    normal, anomalous, payloads = [], [], []
-    for f in sorted(raw_dir.glob("*.txt")):
-        name = f.name.lower()
-        if "normal" in name:
-            normal += read_requests(f)
-        elif "anomal" in name:
-            anomalous += read_requests(f)
-    for f in sorted((raw_dir / "payloads").glob("*.txt")):
-        payloads += read_payloads(f)
-    if not normal:
-        raise SystemExit(f"Không thấy file *normal*.txt trong {raw_dir}. Xem data/README.md.")
-    df = dedupe(build_dataset(normal, anomalous, payloads))
-    tr, va, te = split(df)
-    out_dir.mkdir(parents=True, exist_ok=True)
-    for n, d in (("train", tr), ("val", va), ("test", te)):
-        d.to_csv(out_dir / f"{n}.csv", index=False)
-        print(f"[data] {n}: {len(d)} dòng, SQLi={int(d['label'].sum())} -> {out_dir / (n + '.csv')}")
+
+def build_external(payload_dir: str | Path, out: str | Path) -> pd.DataFrame:
+    """Biến các danh sách payload công khai (mỗi dòng một payload) thành tập test ngoài, nhãn 1."""
+    rows = []
+    for f in sorted(Path(payload_dir).glob("*.txt")):
+        rows += [(r, 1, "payload:" + f.stem, "") for r in read_payloads(f)]
+    if not rows:
+        raise SystemExit(f"Không thấy file .txt nào trong {payload_dir}")
+    df = pd.DataFrame(rows, columns=COLUMNS)
+    df["_k"] = df["request"].map(normalize_text)
+    df = df.drop_duplicates("_k").drop(columns="_k").reset_index(drop=True)
+    Path(out).parent.mkdir(parents=True, exist_ok=True)
+    df.to_csv(out, index=False)
+    print(f"[data] test ngoài: {len(df)} payload SQLi (đã bỏ trùng) -> {out}")
+    return df
 
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawTextHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
-    p = sub.add_parser("prepare", help="tạo data/processed từ data/raw")
-    p.add_argument("--raw", default="data/raw")
-    p.add_argument("--out", default="data/processed")
+    e = sub.add_parser("external", help="tạo tập test từ danh sách payload công khai")
+    e.add_argument("--payloads", default="data/raw/payloads")
+    e.add_argument("--out", default="data/processed/test_external.csv")
     a = ap.parse_args()
-    if a.cmd == "prepare":
-        prepare_from_raw(a.raw, a.out)
+    if a.cmd == "external":
+        build_external(a.payloads, a.out)
 
 
 if __name__ == "__main__":
