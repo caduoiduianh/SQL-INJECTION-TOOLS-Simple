@@ -23,7 +23,7 @@ BENIGN, SQLI, OTHER_ATTACK = 0, 1, -1
 SESSION_COOKIE = re.compile(
     r"^(jsessionid|phpsessid|asp\.net_sessionid|sessionid|sid|csrftoken|_ga.*|wordpress_.*|wp-settings.*)$", re.I)
 
-SOURCES = {"csic2010", "srbh2020", "httpparams", "lab_sqlmap", "lab_benign"}
+SOURCES = {"csic2010", "srbh2020", "httpparams", "lab_sqlmap", "lab_benign", "hardneg"}
 LABEL_TIERS = {"auto", "heuristic", "gold"}  # heuristic = nhãn suy từ regex, chưa kiểm chứng
 
 
