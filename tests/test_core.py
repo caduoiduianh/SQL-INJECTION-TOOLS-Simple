@@ -103,3 +103,36 @@ def test_highlight_escapes_html():
     assert "<script>" not in html and "&lt;script&gt;" in html
     assert any(s["signal"].startswith("Mẫu điều kiện") for s in signals(ATTACK))
     assert normalize_text(OBF)
+
+
+def test_extract_target_includes_cookie_values_only():
+    raw = ("GET /a?x=1 HTTP/1.1\nHost: lab.local\nUser-Agent: sqlmap/1.7\n"
+           "Cookie: sid=x; search=1%27%20or%201%3D1--\n\n")
+    m, t = extract_target(raw)
+    assert m == "GET" and t.split("\n") == ["/a?x=1", "sid=x", "search=1%27%20or%201%3D1--"]
+    assert "sqlmap" not in t and "lab.local" not in t
+
+
+def test_load_split_reads_sqlidata_jsonl(tmp_path):
+    from sqli.data import load_split
+    from sqlidata.rawhttp import build_raw, enc, parse_raw
+    from sqlidata.schema import Sample, write_jsonl
+    for i, name in enumerate(("train", "val", "test")):
+        rows = []
+        for j, (v, y) in enumerate([("laptop", 0), ("1' or 1=1--", 1)]):
+            f = parse_raw(build_raw("GET", "/s", [["q", enc(f"{v}{i}{j}")]], [("Host", "lab.local")]))
+            rows.append(Sample(source="csic2010", label=y, split=name, group_id=f"g{i}{j}", **f))
+        write_jsonl(rows, str(tmp_path / f"{name}.jsonl"))
+    tr, va, te = load_split(tmp_path)
+    assert list(tr.columns) == ["request", "label", "source", "attack_family"]
+    assert tr["label"].tolist() == [0, 1] and tr["request"][1].startswith("GET /s?q=")
+
+
+def test_eval_parts_by_source_and_single_class_report():
+    import pandas as pd
+    from sqli.evaluate import report
+    from sqli.train import eval_parts
+    te = pd.DataFrame({"request": ["a", "b", "c"], "label": [0, 1, 0], "source": ["csic2010", "csic2010", "hardneg"]})
+    assert [n for n, _ in eval_parts(te, None)] == ["test", "test:csic2010", "test:hardneg"]
+    r = report([0, 0, 0], [0.1, 0.9, 0.2], 0.5)
+    assert abs(r["fpr"] - 1 / 3) < 1e-9 and r["recall_at_fpr"] != r["recall_at_fpr"]  # NaN

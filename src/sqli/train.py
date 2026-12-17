@@ -21,7 +21,7 @@ import pandas as pd
 from sklearn.pipeline import Pipeline
 
 from .baseline import RuleBaseline
-from .data import load_split
+from .data import load_external, load_split
 from .evaluate import best_threshold_at_fpr, meets_targets, report
 from .features import build_features
 from .model_io import save_model
@@ -41,16 +41,28 @@ def _row(name, mode, split, rep, fit_s=None):
         "fit_seconds": fit_s}
 
 
+def eval_parts(te: pd.DataFrame, ext: pd.DataFrame | None):
+    """Các phần dùng để chấm: test chung, test tách theo từng nguồn, tập test ngoài (nếu có).
+
+    Báo cáo theo nguồn vì độ khó rất khác nhau (HttpParams quá dễ, SR-BH khó nhất).
+    Nguồn chỉ có một nhãn (ví dụ hardneg toàn bình thường) thì chỉ FPR có nghĩa.
+    """
+    parts = [("test", te)]
+    if "source" in te and te["source"].nunique() > 1:
+        parts += [(f"test:{src}", d) for src, d in te.groupby("source")]
+    if ext is not None:
+        parts.append(("external", ext))
+    return parts
+
+
 def compare(data_dir: str, modes, models, out: str, only_baseline: bool = False):
     tr, va, te = load_split(data_dir)
-    ext_path = Path(data_dir) / "test_external.csv"
-    ext = pd.read_csv(ext_path) if ext_path.exists() else None
+    ext = load_external(data_dir)
+    parts = eval_parts(te, ext)
     rows = []
 
     base = RuleBaseline()
-    for split_name, d in (("test", te), ("external", ext)):
-        if d is None:
-            continue
+    for split_name, d in parts:
         s = base.score(d["request"])
         rows.append(_row("baseline-luật", "-", split_name, report(d["label"], s, 0.5, MAX_FPR)))
 
@@ -63,9 +75,7 @@ def compare(data_dir: str, modes, models, out: str, only_baseline: bool = False)
                 fit_s = round(time.time() - t0, 1)
                 sv = pipe.predict_proba(va["request"])[:, 1]
                 thr = best_threshold_at_fpr(va["label"], sv, MAX_FPR)  # chọn trên VAL
-                for split_name, d in (("test", te), ("external", ext)):
-                    if d is None:
-                        continue
+                for split_name, d in parts:
                     s = pipe.predict_proba(d["request"])[:, 1]
                     rows.append(_row(m, mode, split_name, report(d["label"], s, thr, MAX_FPR), fit_s))
                 print(f"[compare] xong {m} / {mode} ({fit_s}s)")

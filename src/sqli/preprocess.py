@@ -1,7 +1,9 @@
 """Tiền xử lý HTTP request: tách phần cần phân tích, giải mã URL nhiều lớp, chuẩn hóa.
 
-Phạm vi MVP: chỉ phân tích đường dẫn, tham số và body. Header (cookie, user-agent)
+Phạm vi: đường dẫn, tham số, body và GIÁ TRỊ COOKIE. Các header khác (Host, User-Agent...)
 và tên miền KHÔNG được dùng, để mô hình không học theo "dấu vết" của cách tạo dữ liệu.
+Cookie được dùng vì dữ liệu thật có SQLi nằm trong cookie (HttpParams cấy ~1/5 payload vào cookie,
+CSIC/SR-BH cũng có), và khối dữ liệu đã thay giá trị cookie phiên bằng "x" nên không lộ nguồn.
 """
 from __future__ import annotations
 
@@ -29,11 +31,12 @@ class Prepared(NamedTuple):
 
 
 def extract_target(raw: str) -> tuple[str, str]:
-    """Trả về (method, target). Target = đường dẫn + tham số + body.
+    """Trả về (method, target). Target = đường dẫn + tham số + body + giá trị cookie.
 
     - Nếu dòng đầu là request line (GET /a?b=c HTTP/1.1) thì tách đúng phần.
     - Nếu không, coi cả chuỗi là payload / tham số.
     - Bỏ scheme và tên miền khỏi URL tuyệt đối (http://localhost:8080/x -> /x).
+    - Header Cookie: lấy phần giá trị (a=1; b=2), mỗi cookie một dòng, đặt cuối target.
     """
     txt = raw.replace("\r\n", "\n").replace("\r", "\n").strip()
     first = txt.split("\n", 1)[0].strip() if txt else ""
@@ -44,7 +47,12 @@ def extract_target(raw: str) -> tuple[str, str]:
     url = _ABS_URL_RE.sub("", url) or "/"
     parts = re.split(r"\n[ \t]*\n", txt, maxsplit=1)
     body = parts[1].strip() if len(parts) > 1 else ""
-    return method, url + ("\n" + body if body else "")
+    cookies = []
+    for line in parts[0].split("\n")[1:]:
+        name, sep, value = line.partition(":")
+        if sep and name.strip().lower() == "cookie":
+            cookies += [c.strip() for c in value.split(";") if c.strip()]
+    return method, "\n".join([url] + ([body] if body else []) + cookies)
 
 
 def decode_layers(s: str, max_layers: int = 4) -> tuple[str, int]:
