@@ -129,4 +129,4 @@ python -m pytest -q
 ## Riêng với thay đổi mô hình và dữ liệu
 - Ngưỡng chọn trên **validation**, không bao giờ chỉnh bằng **test**.
 - Ghi số liệu thật vào PR (Recall, F1, FPR, ROC-AUC, Recall tại FPR ≤ 2%), kèm lệnh đã chạy. Không bịa số liệu.
-- Quyết định quan trọng ghi vào `sandbox/R4/PROJECT_LOG.md`.
+- Quyết định quan trọng ghi vào mô tả issue hoặc PR liên quan.

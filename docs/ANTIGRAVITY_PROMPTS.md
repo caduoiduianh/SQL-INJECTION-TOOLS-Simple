@@ -17,6 +17,7 @@ Không ghi tên công cụ AI hay dòng Co-Authored-By trong commit. Thêm file 
 Trước khi báo xong: ruff check src app scripts tests và python -m pytest -q phải xanh.
 Chỉ đẩy nhánh lên GitHub, KHÔNG tự mở pull request và KHÔNG merge. Hỏi trước khi xóa file hay làm gì không thể hoàn tác.
 Báo lại những gì đã chạy và kết quả thật, không bịa số liệu.
+Nếu có file PROJECT_LOG.md ở gốc repo: đọc nó trước khi làm, ghi quyết định và vấn đề mới vào mục 6 và 7 (kèm ngày). File này chỉ để trên máy, KHÔNG bao giờ git add hay commit nó.
 ```
 
 Thay `<SỐ ISSUE>` bằng số issue của việc đó trước khi dán.
