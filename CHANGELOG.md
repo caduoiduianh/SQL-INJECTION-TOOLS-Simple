@@ -5,6 +5,7 @@ Ghi theo mẫu Keep a Changelog, mục mới nhất ở trên. Phiên bản theo
 ## [Unreleased]
 ### Added
 - Quy trình làm việc GitHub: `CONTRIBUTING.md`, `SECURITY.md`, mẫu issue và pull request, CI (lint, test, chạy thử pipeline), `CODEOWNERS`.
+- Giấy phép MIT cho mã nguồn (`LICENSE`); dữ liệu bên ngoài theo giấy phép của nguồn gốc.
 
 ## [0.1.0] - 2026-12-17
 ### Added

@@ -64,3 +64,9 @@ sandbox/R1..R4         thư mục cá nhân của từng thành viên
 ## Đọc gì trước?
 1. `docs/TASKS.md`: việc của từng mảng, đã có gì và còn thiếu gì.
 2. `CONTRIBUTING.md`: quy trình issue → nhánh → commit ký số → PR → CI → review → merge.
+
+## Giấy phép
+
+Mã nguồn phát hành theo giấy phép **MIT**, xem file [`LICENSE`](LICENSE).
+Giấy phép này **chỉ áp dụng cho mã nguồn**. Dữ liệu bên ngoài (CSIC 2010, các danh sách payload công khai)
+tuân theo giấy phép của nguồn gốc, không đưa lên repo; xem `data/README.md`.
