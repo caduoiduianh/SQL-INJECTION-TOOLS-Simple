@@ -1,2 +1,66 @@
 # SQL-INJECTION-TOOLS-Simple
-SQL Injection detection tool using machine learning
+
+SQL Injection detection tool using machine learning.
+
+Đề tài: **Nghiên cứu và xây dựng công cụ phát hiện SQL Injection trong HTTP request bằng ML.**
+Phạm vi: **chỉ SQL Injection** (không xử lý XSS hay các lỗ hổng khác).
+
+## Mục tiêu MVP (phải đủ cả 4 + 2 sản phẩm)
+
+| | Nội dung |
+|---|---|
+| a | Xác định và trích xuất đặc trưng của HTTP request liên quan SQLi |
+| b | Mô hình ML phân loại request: bình thường / có dấu hiệu SQLi |
+| c | Thực nghiệm, so sánh, đánh giá một số thuật toán để chọn mô hình |
+| d | Công cụ thử nghiệm phát hiện và cảnh báo SQLi từ HTTP request |
+| Sản phẩm | (1) Mô hình + kết quả so sánh thuật toán. (2) Công cụ demo nhập/thu nhận request và cảnh báo |
+
+Đã chốt: phân loại nhị phân; dữ liệu CSIC 2010 + payload công khai; đặc trưng nhóm A (thủ công) + nhóm B (TF-IDF n-gram ký tự);
+XGBoost là ứng viên chính, so sánh với Logistic Regression, Linear SVM, Random Forest và baseline luật cứng;
+ngưỡng MVP: **Recall ≥ 95%, F1 ≥ 0,95, FPR ≤ 2%**; deadline **18/01/2027**.
+
+## Bắt đầu nhanh (CachyOS / Linux)
+
+```bash
+git clone https://github.com/caduoiduianh/SQL-INJECTION-TOOLS-Simple.git
+cd SQL-INJECTION-TOOLS-Simple
+python -m venv .venv
+source .venv/bin/activate.fish        # bash/zsh: source .venv/bin/activate
+pip install -r requirements.txt
+
+export PYTHONPATH=src                 # fish: set -x PYTHONPATH src
+python -m pytest -q tests             # phải xanh
+python scripts/make_sample_data.py    # sinh dữ liệu GIẢ để chạy thử
+python -m sqli.train compare --data data/sample
+streamlit run app/streamlit_app.py
+```
+
+> Dữ liệu trong `data/sample/` là **dữ liệu giả**, điểm số trên đó (gần 100%) **vô nghĩa**.
+> Chỉ để kiểm tra code chạy được. Kết quả thật phải chạy trên CSIC 2010 (xem `data/README.md`).
+
+## Cấu trúc
+
+```
+src/sqli/        mã nguồn chính
+  patterns.py      mẫu regex SQLi dùng chung
+  preprocess.py    tách request, giải mã URL nhiều lớp, chuẩn hóa
+  data.py          đọc CSIC/payload, lọc SQLi, loại trùng, chia 70/15/15
+  features.py      đặc trưng nhóm A + nhóm B (TF-IDF)
+  baseline.py      baseline luật cứng
+  models.py        XGBoost, Logistic Regression, Linear SVM, Random Forest
+  evaluate.py      Recall, F1, FPR, ROC-AUC, Recall tại FPR <= 2%
+  train.py         lệnh compare / train-xgb
+  explain.py       dấu hiệu + tô sáng đoạn đáng ngờ cho giao diện
+  model_io.py      lưu / nạp mô hình
+app/streamlit_app.py   giao diện demo
+scripts/               sinh dữ liệu giả
+tests/                 kiểm thử
+data/                  raw/ processed/ (không commit) và sample/ (dữ liệu giả)
+docs/                  TASKS.md (việc cần làm), WORKFLOW.md, ANTIGRAVITY_PROMPTS.md
+sandbox/R1..R4         thư mục cá nhân của từng thành viên
+PROJECT_LOG: sandbox/R4/PROJECT_LOG.md
+```
+
+## Đọc gì trước?
+1. `docs/TASKS.md`: việc của từng mảng, đã có gì và còn thiếu gì.
+2. `docs/WORKFLOW.md`: cách tạo nhánh, commit, gộp code.

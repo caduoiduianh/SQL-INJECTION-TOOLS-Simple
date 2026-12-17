@@ -1,0 +1,2851 @@
+request,label,source
+"GET /search?q=1%20OR%201%3D1&page=364 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"POST /comment HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+comment=Can%20tu%20van%20them%20ve%20bao%20hanh&rating=4",0,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=tran.thi.b&password=pw121",0,synthetic
+"GET /product?id=1%20UN/**/ION%20SEL/**/ECT%20username%2Cpassword%20FROM%20users--&ref=427 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /search?q=1%20OR%201%3D1&page=446 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /product?id=77 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /product?id=1%27%20AND%20SLEEP%285%29%23&ref=182 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=O%27Brien&password=pw758",0,synthetic
+"GET /product?id=1%20UNIon%20SeLECt%20UserNAmE%2CpASsWOrd%20fRom%20UsErs--&ref=9949 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /search?q=ban%20phim&page=15 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=O%27Brien&password=pw161",0,synthetic
+"GET /product?id=1%2520UNIoN%2520SeLect%2520UseRnAMe%252CpassWOrD%2520FRom%2520UserS--&ref=2217 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /product?id=1%253B%2520SEL/**/ECT%2520SLEEP%25285%2529--&ref=7281 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /search?q=may%20anh&page=9 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /search?q=1%20OR%201%3D1&page=65 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /search?q=balo&page=5 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /product?id=1%27%20UN/**/ION%20SEL/**/ECT%201%2C%40%40version--&ref=6545 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /search?q=1%20AND%20benchmark%285000000%2Cmd5%281%29%29--&page=75 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /search?q=ao%20thun&page=17 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=nguyen.van.a&password=pw886",0,synthetic
+"GET /search?q=balo&page=8 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=D%27Angelo&password=pw699",0,synthetic
+"GET /product?id=425 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /search?q=laptop&page=6 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /search?q=admin%2527--&page=32 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=tran.thi.b&password=pw148",0,synthetic
+"GET /product?id=236 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /product?id=337 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /search?q=1%2520UN/**/ION%2520SEL/**/ECT%2520username%252Cpassword%2520FROM%2520users--&page=126 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=pham.hoa&password=pw228",0,synthetic
+"GET /search?q=1%3B%20SeleCt%20slEEP%285%29--&page=400 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /product?id=%27%20OR%201%3D1%23&ref=4919 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /product?id=1%3B%20SELECT%20SLEEP%285%29--&ref=2809 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /search?q=den%20ban&page=20 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /product?id=1%20OR%201%3D1&ref=1942 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /product?id=1%20UNION%20SELECT%20username%2Cpassword%20FROM%20users--&ref=1043 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"POST /comment HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+comment=Mau%20dep%2C%20dung%20va%20vua&rating=2",0,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=1%20UN/**/ION%20ALL%20SEL/**/ECT%20NULL%2CNULL%2Ctable_name%20FROM%20information_schema.tables--&password=pw9863",1,synthetic
+"GET /search?q=%27%3B%20DrOP%20tABle%20OrDERs%3B--&page=22 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=pham.hoa&password=pw857",0,synthetic
+"GET /product?id=1%20UNion%20Select%20uSeRnAMe%2CpAssword%20FROm%20uSErs--&ref=3673 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /product?id=%27%3B%20DROP%20TABLE%20orders%3B--&ref=1839 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /product?id=1%253BWAITFOR%2520DELAY%2520%25270%253A0%253A5%2527--&ref=3199 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /search?q=1%27%20OR%20%271%27%3D%271%27%20--&page=354 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=D%27Angelo&password=pw375",0,synthetic
+"GET /search?q=tu%20lanh&page=10 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /product?id=154 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=tran.thi.b&password=pw552",0,synthetic
+"GET /product?id=6 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /search?q=%27%3B%20DROP%20TABLE%20orders%3B--&page=356 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /search?q=1%2527%2520UN/**/ION%2520SEL/**/ECT%25201%252C%2540%2540version--&page=90 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=1%253B%2520SELECT%2520SLEEP%25285%2529--&password=pw8852",1,synthetic
+"GET /product?id=x%2527%2520OR%2520email%2520LIKE%2520%2527%2525admin%2525%2527%2520--&ref=6347 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=le.minh&password=pw451",0,synthetic
+"GET /search?q=admin%27--&page=41 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /product?id=468 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /search?q=dien%20thoai&page=6 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /product?id=x%27%20OR%20email%20LIKE%20%27%25admin%25%27%20--&ref=612 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /product?id=1%27%20OR%20%271%27%3D%271%27%20--&ref=2002 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /search?q=1%3BWaItfor%20DeLay%20%270%3A0%3A5%27--&page=81 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /product?id=%27%3B%20DROP%20TABLE%20orders%3B--&ref=2215 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /search?q=tu%20lanh&page=3 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /product?id=343 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /product?id=%27%3B%20DROP%20TABLE%20orders%3B--&ref=9930 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /product?id=1%3B%20SELECT%20SLEEP%285%29--&ref=447 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /search?q=1%2527%2520AND%2520SLEEP%25285%2529%2523&page=499 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /product?id=103 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /search?q=ban%20phim&page=20 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /product?id=15 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /product?id=1%27%20OR%20%271%27%3D%271%27%20--&ref=4823 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=le.minh&password=pw680",0,synthetic
+"GET /search?q=%27%20OR%201%3D1%23&page=273 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=tran.thi.b&password=pw620",0,synthetic
+"GET /search?q=tu%20lanh&page=1 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /product?id=1%2527%2520UNiON%2520SElECT%25201%252C%2540%2540VerSION--&ref=7857 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=1%27%20AND%20SLEEP%285%29%23&password=pw3263",1,synthetic
+"GET /search?q=sach%20hoc&page=13 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /product?id=45 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /product?id=1%20OR%201%3D1&ref=9815 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=D%27Angelo&password=pw315",0,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=1%20AND%20benchmark%285000000%2Cmd5%281%29%29--&password=pw9348",1,synthetic
+"GET /search?q=admin%27--&page=462 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=x%27%20OR%20email%20LIKE%20%27%25admin%25%27%20--&password=pw9876",1,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=1%3BWAITFOR%20DELAY%20%270%3A0%3A5%27--&password=pw4147",1,synthetic
+"GET /search?q=x%27%20OR%20email%20LIKE%20%27%25admin%25%27%20--&page=204 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /search?q=giay%20the%20thao&page=14 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"POST /comment HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+comment=Mau%20dep%2C%20dung%20va%20vua&rating=3",0,synthetic
+"GET /search?q=noi%20com&page=17 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /search?q=x%27%20OR%20email%20LIKE%20%27%25admin%25%27%20--&page=22 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /product?id=x%27%20OR%20email%20LIKE%20%27%25admin%25%27%20--&ref=6009 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /search?q=noi%20com&page=14 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=nguyen.van.a&password=pw345",0,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=%27%3B%20DROP%20TABLE%20orders%3B--&password=pw6092",1,synthetic
+"GET /search?q=1%27%20AND%20SLEEP%285%29%23&page=261 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /product?id=1%3B%20SEL/**/ECT%20SLEEP%285%29--&ref=8072 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=tran.thi.b&password=pw428",0,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=tran.thi.b&password=pw507",0,synthetic
+"GET /product?id=47 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /search?q=1%20UN/**/ION%20SEL/**/ECT%20username%2Cpassword%20FROM%20users--&page=109 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /product?id=1%3B%20SELECT%20SLEEP%285%29--&ref=6009 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /product?id=182 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /search?q=noi%20com&page=20 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /search?q=admin%27--&page=475 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=nguyen.van.a&password=pw364",0,synthetic
+"GET /product?id=431 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /category?name=sach%20hoc HTTP/1.1
+Host: shop.example.com",0,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=1%2520AND%25200x61646d696e%253D0x61646d696e&password=pw2554",1,synthetic
+"GET /search?q=x%27%20OR%20email%20LIKE%20%27%25admin%25%27%20--&page=441 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /product?id=%27%20OR%20%27a%27%3D%27a&ref=9770 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /search?q=ban%20phim&page=12 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=tran.thi.b&password=pw304",0,synthetic
+"GET /search?q=1%2527%2520UN/**/ION%2520SEL/**/ECT%25201%252C%2540%2540version--&page=451 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /search?q=1%20UNION%20ALL%20SELECT%20NULL%2CNULL%2Ctable_name%20FROM%20information_schema.tables--&page=486 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /search?q=%27%3B%20DROP%20TABLE%20orders%3B--&page=205 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=tran.thi.b&password=pw991",0,synthetic
+"GET /product?id=1%2520aND%25200x61646D696E%253D0x61646D696E&ref=7505 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /search?q=dien%20thoai&page=4 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /search?q=giay%20the%20thao&page=2 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=an&password=pw538",0,synthetic
+"GET /product?id=1%27%20AND%20SLEEP%285%29%23&ref=7746 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /product?id=x%27%20oR%20eMaiL%20like%20%27%25AdmiN%25%27%20--&ref=6712 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /search?q=giay%20the%20thao&page=7 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /search?q=balo&page=6 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /product?id=%27%20OR%201%3D1%23&ref=4127 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /search?q=1%27%20and%20sleep%285%29%23&page=284 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /product?id=324 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"POST /comment HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+comment=Please%20select%20size%20M%20or%20L&rating=3",0,synthetic
+"GET /search?q=tai%20nghe&page=6 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /product?id=414 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /category?name=dong%20ho HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /search?q=admin%27--&page=83 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /product?id=x%27%20OR%20email%20LIKE%20%27%25admin%25%27%20--&ref=949 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /search?q=1%20OR%201%3D1&page=440 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /search?q=1%2520AND%2520benchmark%25285000000%252Cmd5%25281%2529%2529--&page=183 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=tran.thi.b&password=pw360",0,synthetic
+"GET /search?q=noi%20com&page=5 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /product?id=5 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /product?id=328 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=admin%2527--&password=pw1701",1,synthetic
+"GET /search?q=giay%20the%20thao&page=12 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /product?id=1%3B%20SELECT%20SLEEP%285%29--&ref=3942 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=tran.thi.b&password=pw416",0,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=1%20UN/**/ION%20ALL%20SEL/**/ECT%20NULL%2CNULL%2Ctable_name%20FROM%20information_schema.tables--&password=pw8903",1,synthetic
+"GET /search?q=ao%20thun&page=10 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /product?id=1%27%20AND%20SLEEP%285%29%23&ref=1462 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=an&password=pw143",0,synthetic
+"GET /search?q=may%20anh&page=13 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=nguyen.van.a&password=pw119",0,synthetic
+"GET /product?id=%27%20OR%201%3D1%23&ref=7334 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=pham.hoa&password=pw219",0,synthetic
+"GET /search?q=may%20anh&page=15 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /product?id=318 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=tran.thi.b&password=pw189",0,synthetic
+"POST /comment HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+comment=Mau%20dep%2C%20dung%20va%20vua&rating=1",0,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=%2527%2520OR%25201%253D1%2523&password=pw1137",1,synthetic
+"POST /comment HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+comment=San%20pham%20tot%2C%20giao%20hang%20nhanh&rating=2",0,synthetic
+"GET /product?id=1%20OR%201%3D1&ref=4470 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /search?q=quat%20may&page=8 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /search?q=%27%20OR%20%27a%27%3D%27a&page=112 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /search?q=quat%20may&page=14 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /product?id=admin%27--&ref=8053 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=tran.thi.b&password=pw379",0,synthetic
+"GET /product?id=1%20UNION%20SELECT%20username%2Cpassword%20FROM%20users--&ref=5973 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /product?id=1%20AND%200x61646d696e%3D0x61646d696e&ref=4441 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=an&password=pw193",0,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=1%2520UN/**/ION%2520SEL/**/ECT%2520username%252Cpassword%2520FROM%2520users--&password=pw1330",1,synthetic
+"GET /search?q=laptop&page=11 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=nguyen.van.a&password=pw110",0,synthetic
+"GET /search?q=1%2527%2520AND%2520SLEEP%25285%2529%2523&page=444 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /product?id=1%20AND%200x61646d696e%3D0x61646d696e&ref=5098 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /search?q=quat%20may&page=2 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /product?id=1%3B%20DROP%20TABLE%20users%3B--&ref=1532 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /product?id=%27%20OR%20%27a%27%3D%27a&ref=287 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /search?q=1%20AND%200x61646d696e%3D0x61646d696e&page=345 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=%27%20OR%20%27a%27%3D%27a&password=pw7474",1,synthetic
+"GET /search?q=1%20UNION%20SELECT%20username%2Cpassword%20FROM%20users--&page=151 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=tran.thi.b&password=pw336",0,synthetic
+"GET /product?id=%27%20OR%20%27a%27%3D%27a&ref=9489 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /search?q=noi%20com&page=2 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=nguyen.van.a&password=pw497",0,synthetic
+"GET /product?id=1%253B%2520DROP%2520TABLE%2520users%253B--&ref=7311 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /search?q=dong%20ho&page=15 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=%27%20OR%201%3D1%23&password=pw1103",1,synthetic
+"GET /category?name=quat%20may HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /product?id=284 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /product?id=1%20AND%20benchmark%285000000%2Cmd5%281%29%29--&ref=65 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /product?id=%27%20OR%201%3D1%23&ref=8092 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"POST /comment HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+comment=union%20members%20welcome%20here&rating=4",0,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=nguyen.van.a&password=pw419",0,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=O%27Brien&password=pw827",0,synthetic
+"GET /product?id=180 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /product?id=1%2527%2520oR%2520%25271%2527%253D%25271%2527%2520--&ref=1461 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /product?id=%27%3B%20DROP%20TABLE%20orders%3B--&ref=6063 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /product?id=369 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /product?id=474 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /product?id=%27%3B%20DroP%20table%20oRdeRS%3B--&ref=1307 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /search?q=chuot&page=3 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /search?q=ao%20thun&page=13 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=tran.thi.b&password=pw895",0,synthetic
+"GET /search?q=%27%20oR%201%3D1%23&page=414 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /search?q=ao%20thun&page=2 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /product?id=1%20AND%200x61646d696e%3D0x61646d696e&ref=2907 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=nguyen.van.a&password=pw142",0,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=tran.thi.b&password=pw535",0,synthetic
+"GET /product?id=1%3BWAItFOR%20DeLAy%20%270%3A0%3A5%27--&ref=9382 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=%2527%253B%2520DROP%2520TABLE%2520orders%253B--&password=pw4161",1,synthetic
+"GET /search?q=1%27%20AND%20SLEEP%285%29%23&page=131 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /search?q=balo&page=17 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=nguyen.van.a&password=pw958",0,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=le.minh&password=pw634",0,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=1%20UNION%20SELECT%20username%2Cpassword%20FROM%20users--&password=pw4072",1,synthetic
+"GET /product?id=%27%3B%20DROP%20TABLE%20orders%3B--&ref=3364 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /search?q=1%27%20uniON%20SelEct%201%2C%40%40vErsioN--&page=269 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=pham.hoa&password=pw337",0,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=%27%20OR%20%27a%27%3D%27a&password=pw2103",1,synthetic
+"GET /search?q=tu%20lanh&page=8 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=O%27Brien&password=pw723",0,synthetic
+"GET /product?id=405 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /product?id=%2527%253B%2520DROP%2520TABLE%2520orders%253B--&ref=8535 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=%27%20Or%201%3D1%23&password=pw8929",1,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=O%27Brien&password=pw488",0,synthetic
+"GET /search?q=balo&page=1 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /search?q=1%2520OR%25201%253D1&page=273 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=tran.thi.b&password=pw106",0,synthetic
+"GET /product?id=461 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=D%27Angelo&password=pw654",0,synthetic
+"GET /product?id=86 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /product?id=183 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /search?q=%27%3B%20dROp%20tAble%20OrDErS%3B--&page=176 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=1%3B%20SELECT%20SLEEP%285%29--&password=pw2516",1,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=an&password=pw514",0,synthetic
+"GET /search?q=1%20OR%201%3D1&page=195 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /product?id=52 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /search?q=%27%20Or%201%3D1%23&page=306 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /search?q=balo&page=13 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /search?q=admin%27--&page=143 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /search?q=%27%20OR%201%3D1%23&page=237 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /category?name=dien%20thoai HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /search?q=quat%20may&page=12 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /search?q=admin%27--&page=481 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /product?id=226 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=1%2520UNIoN%2520aLl%2520sELEcT%2520null%252Cnull%252CTAbLe_NAMe%2520fRoM%2520InforMatiOn_scheMa.tabLEs--&password=pw9381",1,synthetic
+"GET /product?id=178 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=D%27Angelo&password=pw768",0,synthetic
+"GET /search?q=ban%20phim&page=11 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /product?id=%27%20OR%201%3D1%23&ref=3677 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=1%27%20OR%20%271%27%3D%271%27%20--&password=pw4392",1,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=%27%20OR%20%27a%27%3D%27a&password=pw6250",1,synthetic
+"GET /product?id=1%20aNd%200x61646D696E%3D0x61646d696e&ref=8723 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /product?id=x%27%20OR%20email%20LIKE%20%27%25admin%25%27%20--&ref=701 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=1%3B%20SELECT%20SLEEP%285%29--&password=pw1988",1,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=tran.thi.b&password=pw982",0,synthetic
+"GET /product?id=1%27%20OR%20%271%27%3D%271%27%20--&ref=8629 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /product?id=409 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /search?q=noi%20com&page=15 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=D%27Angelo&password=pw657",0,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=%27%3B%20drOp%20taBLE%20OrDErS%3B--&password=pw7162",1,synthetic
+"GET /product?id=x%27%20OR%20email%20LIKE%20%27%25admin%25%27%20--&ref=2824 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=tran.thi.b&password=pw934",0,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=pham.hoa&password=pw359",0,synthetic
+"GET /search?q=quat%20may&page=19 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /product?id=1%27%20And%20SlEEp%285%29%23&ref=6651 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /search?q=tai%20nghe&page=10 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /product?id=1%27%20AND%20SLEEP%285%29%23&ref=1130 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /product?id=1%3B%20SELECT%20SLEEP%285%29--&ref=2440 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /product?id=admin%27--&ref=1414 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /search?q=tu%20lanh&page=9 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /search?q=admin%2527--&page=436 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /search?q=chuot&page=5 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /search?q=dong%20ho&page=16 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=O%27Brien&password=pw399",0,synthetic
+"GET /search?q=quat%20may&page=6 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /search?q=quat%20may&page=20 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /product?id=%27%20OR%20%27a%27%3D%27a&ref=825 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /product?id=1%253B%2520SELECT%2520SLEEP%25285%2529--&ref=3780 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /search?q=dien%20thoai&page=12 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /product?id=420 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /search?q=may%20anh&page=20 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /category?name=den%20ban HTTP/1.1
+Host: shop.example.com",0,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=nguyen.van.a&password=pw936",0,synthetic
+"GET /search?q=den%20ban&page=1 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /search?q=1%20aNd%200x61646d696e%3D0x61646D696E&page=271 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=1%20UNION%20ALL%20SELECT%20NULL%2CNULL%2Ctable_name%20FROM%20information_schema.tables--&password=pw3139",1,synthetic
+"GET /product?id=1%2520unIOn%2520seLecT%2520uSERnAmE%252CPaSSwOrD%2520frOM%2520USers--&ref=4800 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /product?id=x%27%20OR%20email%20LIKE%20%27%25admin%25%27%20--&ref=7798 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=O%27Brien&password=pw556",0,synthetic
+"GET /product?id=1%20OR%201%3D1&ref=8058 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /product?id=1%27%20OR%20%271%27%3D%271%27%20--&ref=7233 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /product?id=1%20UNION%20ALL%20SELECT%20NULL%2CNULL%2Ctable_name%20FROM%20information_schema.tables--&ref=2060 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /search?q=1%3B%20DROP%20TABLE%20users%3B--&page=435 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=1%3B%20DROP%20TABLE%20users%3B--&password=pw3944",1,synthetic
+"GET /product?id=1%20OR%201%3D1&ref=8663 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /product?id=1%20UNION%20ALL%20SELECT%20NULL%2CNULL%2Ctable_name%20FROM%20information_schema.tables--&ref=6848 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /product?id=%2527%253B%2520DROP%2520TABLE%2520orders%253B--&ref=859 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=O%27Brien&password=pw345",0,synthetic
+"GET /product?id=4 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=1%20UN/**/ION%20ALL%20SEL/**/ECT%20NULL%2CNULL%2Ctable_name%20FROM%20information_schema.tables--&password=pw1435",1,synthetic
+"GET /category?name=ban%20phim HTTP/1.1
+Host: shop.example.com",0,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=O%27Brien&password=pw473",0,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=an&password=pw230",0,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=1%2527%2520UN/**/ION%2520SEL/**/ECT%25201%252C%2540%2540version--&password=pw8811",1,synthetic
+"GET /product?id=187 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /product?id=1%20OR%201%3D1&ref=9466 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /product?id=399 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /product?id=106 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /search?q=%2527%2520OR%2520%2527a%2527%253D%2527a&page=58 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"POST /comment HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+comment=San%20pham%20tot%2C%20giao%20hang%20nhanh&rating=3",0,synthetic
+"GET /search?q=balo&page=15 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /search?q=dong%20ho&page=12 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=O%27Brien&password=pw553",0,synthetic
+"GET /product?id=258 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /product?id=272 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /product?id=363 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /product?id=x%27%20OR%20email%20LIKE%20%27%25admin%25%27%20--&ref=7730 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /product?id=admin%27--&ref=9747 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=tran.thi.b&password=pw244",0,synthetic
+"GET /search?q=x%27%20OR%20email%20LIKE%20%27%25admin%25%27%20--&page=116 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /product?id=85 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /search?q=%27%3B%20DROP%20TABLE%20orders%3B--&page=143 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /search?q=may%20anh&page=16 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /product?id=1%3B%20SELEct%20SLeEp%285%29--&ref=8698 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=1%27%20OR%20%271%27%3D%271%27%20--&password=pw4984",1,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=pham.hoa&password=pw799",0,synthetic
+"GET /product?id=1%2520UNION%2520ALL%2520SELECT%2520NULL%252CNULL%252Ctable_name%2520FROM%2520information_schema.tables--&ref=5662 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /search?q=laptop&page=12 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /search?q=sach%20hoc&page=12 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /search?q=laptop&page=14 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /search?q=ao%20thun&page=5 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=O%27Brien&password=pw751",0,synthetic
+"GET /product?id=1%20OR%201%3D1&ref=9205 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=nguyen.van.a&password=pw627",0,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=le.minh&password=pw353",0,synthetic
+"GET /search?q=laptop&page=2 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /category?name=balo HTTP/1.1
+Host: shop.example.com",0,synthetic
+"POST /comment HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+comment=Great%20price%20from%20this%20shop&rating=2",0,synthetic
+"GET /product?id=1%27%20OR%20%271%27%3D%271%27%20--&ref=665 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=1%27%20UN/**/ION%20SEL/**/ECT%201%2C%40%40version--&password=pw2049",1,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=1%27%20UNION%20SELECT%201%2C%40%40version--&password=pw1011",1,synthetic
+"GET /search?q=giay%20the%20thao&page=19 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=%27%20OR%20%27a%27%3D%27a&password=pw4842",1,synthetic
+"GET /search?q=admin%27--&page=272 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=1%20UN/**/ION%20SEL/**/ECT%20username%2Cpassword%20FROM%20users--&password=pw1435",1,synthetic
+"GET /product?id=aDmin%27--&ref=7107 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /search?q=quat%20may&page=1 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /search?q=may%20anh&page=7 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=%27%3B%20DROP%20TABLE%20orders%3B--&password=pw441",1,synthetic
+"GET /search?q=dong%20ho&page=4 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /search?q=giay%20the%20thao&page=15 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /product?id=1%27%20OR%20%271%27%3D%271%27%20--&ref=5319 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /product?id=1%27%20AND%20SLEEP%285%29%23&ref=2358 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /search?q=1%20UNIon%20ALL%20sEleCT%20nUll%2CNull%2CTABlE_naMe%20froM%20infORMation_ScHeMa.TaBleS--&page=219 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=nguyen.van.a&password=pw765",0,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=1%20AND%20benchmark%285000000%2Cmd5%281%29%29--&password=pw87",1,synthetic
+"GET /product?id=33 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /search?q=tu%20lanh&page=12 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /product?id=1%20AND%200x61646d696e%3D0x61646d696e&ref=9712 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"POST /comment HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+comment=Can%20tu%20van%20them%20ve%20bao%20hanh&rating=2",0,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=1%20AND%20benchmark%285000000%2Cmd5%281%29%29--&password=pw1410",1,synthetic
+"GET /product?id=289 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /product?id=244 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=%27%3B%20DROP%20TABLE%20orders%3B--&password=pw6592",1,synthetic
+"GET /search?q=chuot&page=20 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /product?id=1%3BWAITFOR%20DELAY%20%270%3A0%3A5%27--&ref=48 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /search?q=den%20ban&page=12 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /search?q=den%20ban&page=4 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /product?id=1%3BWaItfor%20DelaY%20%270%3A0%3A5%27--&ref=7651 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=1%3B%20sEleCt%20SLEep%285%29--&password=pw1825",1,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=tran.thi.b&password=pw517",0,synthetic
+"GET /product?id=%27%20OR%201%3D1%23&ref=2195 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /product?id=1%27%20UNION%20SELECT%201%2C%40%40version--&ref=1246 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /product?id=1%3BWaiTFOR%20Delay%20%270%3A0%3A5%27--&ref=7082 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /search?q=admin%27--&page=12 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=admin%27--&password=pw8672",1,synthetic
+"GET /product?id=1%27%20OR%20%271%27%3D%271%27%20--&ref=8308 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /search?q=x%27%20OR%20email%20LIKE%20%27%25admin%25%27%20--&page=104 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"POST /comment HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+comment=Great%20price%20from%20this%20shop&rating=5",0,synthetic
+"GET /product?id=%27%20OR%201%3D1%23&ref=7571 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /search?q=noi%20com&page=10 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /product?id=%2527%2520OR%2520%2527a%2527%253D%2527a&ref=4972 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=1%3B%20DROP%20TABLE%20users%3B--&password=pw1677",1,synthetic
+"GET /product?id=1%27%20AND%20SLEEP%285%29%23&ref=4302 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /product?id=216 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /search?q=dien%20thoai&page=19 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=1%3B%20DROP%20TABLE%20users%3B--&password=pw9673",1,synthetic
+"GET /product?id=2 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /search?q=den%20ban&page=11 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /product?id=1%20UNION%20ALL%20SELECT%20NULL%2CNULL%2Ctable_name%20FROM%20information_schema.tables--&ref=9532 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /product?id=393 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /product?id=327 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /search?q=tu%20lanh&page=17 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /product?id=1%2520UNION%2520SELECT%2520username%252Cpassword%2520FROM%2520users--&ref=7877 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=1%20OR%201%3D1&password=pw5392",1,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=pham.hoa&password=pw434",0,synthetic
+"GET /product?id=1%20OR%201%3D1&ref=273 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /product?id=1%20OR%201%3D1&ref=2905 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /search?q=tai%20nghe&page=14 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /product?id=x%27%20OR%20email%20LIKE%20%27%25admin%25%27%20--&ref=9794 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=x%27%20OR%20email%20LIKE%20%27%25admin%25%27%20--&password=pw3021",1,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=le.minh&password=pw180",0,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=1%27%20AND%20SLEEP%285%29%23&password=pw794",1,synthetic
+"GET /search?q=1%27%20uNIoN%20SeleCt%201%2C%40%40verSIoN--&page=69 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /product?id=389 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /search?q=balo&page=20 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /product?id=1%27%20UNION%20SELECT%201%2C%40%40version--&ref=6203 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /search?q=tai%20nghe&page=1 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /product?id=1%20anD%20BeNCHmArk%285000000%2CMD5%281%29%29--&ref=1912 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"POST /comment HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+comment=union%20members%20welcome%20here&rating=3",0,synthetic
+"GET /product?id=1%2527%2520OR%2520%25271%2527%253D%25271%2527%2520--&ref=9677 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /search?q=1%20AND%200x61646d696e%3D0x61646d696e&page=400 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=le.minh&password=pw242",0,synthetic
+"GET /search?q=giay%20the%20thao&page=13 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /search?q=laptop&page=10 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /search?q=%27%20or%20%27a%27%3D%27A&page=200 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /search?q=x%27%20OR%20email%20LIKE%20%27%25admin%25%27%20--&page=148 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=1%27%20OR%20%271%27%3D%271%27%20--&password=pw4171",1,synthetic
+"GET /search?q=dien%20thoai&page=15 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /product?id=%27%3B%20DROP%20TABLE%20orders%3B--&ref=9634 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=%27%3B%20DROP%20TABLE%20orders%3B--&password=pw3782",1,synthetic
+"GET /search?q=1%20AND%200x61646d696e%3D0x61646d696e&page=84 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /product?id=1%2520OR%25201%253D1&ref=2036 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /search?q=ban%20phim&page=9 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /search?q=dien%20thoai&page=3 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /product?id=500 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /product?id=1%20UN/**/ION%20SEL/**/ECT%20username%2Cpassword%20FROM%20users--&ref=8221 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=tran.thi.b&password=pw310",0,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=D%27Angelo&password=pw463",0,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=1%27%20OR%20%271%27%3D%271%27%20--&password=pw1480",1,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=1%2520UNION%2520ALL%2520SELECT%2520NULL%252CNULL%252Ctable_name%2520FROM%2520information_schema.tables--&password=pw3574",1,synthetic
+"GET /product?id=1%20Or%201%3D1&ref=1315 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /search?q=noi%20com&page=18 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /search?q=1%3B%20SEL/**/ECT%20SLEEP%285%29--&page=231 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /product?id=1%27%20OR%20%271%27%3D%271%27%20--&ref=4533 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=nguyen.van.a&password=pw377",0,synthetic
+"GET /product?id=370 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=D%27Angelo&password=pw279",0,synthetic
+"GET /search?q=1%2520UNION%2520SELECT%2520username%252Cpassword%2520FROM%2520users--&page=78 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /product?id=1%20OR%201%3D1&ref=447 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /search?q=ao%20thun&page=18 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=pham.hoa&password=pw530",0,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=%27%20OR%20%27a%27%3D%27a&password=pw8477",1,synthetic
+"GET /product?id=1%20UNION%20SELECT%20username%2Cpassword%20FROM%20users--&ref=8889 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /product?id=%2527%2520OR%25201%253D1%2523&ref=7464 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"POST /comment HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+comment=Hang%20chinh%20hang%2C%20se%20mua%20lai&rating=5",0,synthetic
+"GET /product?id=204 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /product?id=372 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /product?id=1%3B%20DROP%20TABLE%20users%3B--&ref=9193 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /product?id=1%2527%2520UN/**/ION%2520SEL/**/ECT%25201%252C%2540%2540version--&ref=1025 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=pham.hoa&password=pw685",0,synthetic
+"GET /search?q=tu%20lanh&page=16 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /search?q=1%20UN/**/ION%20SEL/**/ECT%20username%2Cpassword%20FROM%20users--&page=14 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /product?id=53 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /product?id=admin%27--&ref=3033 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /search?q=noi%20com&page=9 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=D%27Angelo&password=pw198",0,synthetic
+"GET /search?q=noi%20com&page=12 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=1%20AND%200x61646d696e%3D0x61646d696e&password=pw3854",1,synthetic
+"GET /search?q=laptop&page=16 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /product?id=1%20AND%20benchmark%285000000%2Cmd5%281%29%29--&ref=2839 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=pham.hoa&password=pw272",0,synthetic
+"GET /search?q=laptop&page=15 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /product?id=380 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /search?q=chuot&page=2 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /search?q=1%27%20AND%20SLEEP%285%29%23&page=23 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /product?id=%27%20OR%20%27a%27%3D%27a&ref=3761 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=tran.thi.b&password=pw700",0,synthetic
+"GET /product?id=446 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /search?q=%27%20OR%20%27a%27%3D%27a&page=305 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=pham.hoa&password=pw747",0,synthetic
+"GET /product?id=92 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /search?q=balo&page=18 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /search?q=admin%27--&page=59 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /search?q=1%20UNION%20SELECT%20username%2Cpassword%20FROM%20users--&page=226 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /search?q=1%3B%20seLeCt%20sLEep%285%29--&page=179 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /search?q=quat%20may&page=11 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=%27%20OR%20%27a%27%3D%27a&password=pw3803",1,synthetic
+"GET /product?id=1%20UNION%20SELECT%20username%2Cpassword%20FROM%20users--&ref=657 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /search?q=1%27%20AND%20SLEEP%285%29%23&page=87 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=O%27Brien&password=pw554",0,synthetic
+"GET /product?id=404 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /search?q=giay%20the%20thao&page=5 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=1%20uNiOn%20All%20SelEcT%20null%2CNULL%2CTABle_NaMe%20fRom%20iNFormATiOn_sCHema.TABLeS--&password=pw5842",1,synthetic
+"GET /search?q=1%20UN/**/ION%20SEL/**/ECT%20username%2Cpassword%20FROM%20users--&page=150 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /product?id=7 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /product?id=1%20UNION%20SELECT%20username%2Cpassword%20FROM%20users--&ref=650 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /search?q=dong%20ho&page=13 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /search?q=tai%20nghe&page=20 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /product?id=%2527%253B%2520Drop%2520taBLE%2520ORDErs%253B--&ref=6701 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /product?id=317 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /product?id=1%20AND%200x61646d696e%3D0x61646d696e&ref=6824 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /search?q=1%20UNION%20ALL%20SELECT%20NULL%2CNULL%2Ctable_name%20FROM%20information_schema.tables--&page=374 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=pham.hoa&password=pw696",0,synthetic
+"GET /product?id=x%27%20OR%20email%20LIKE%20%27%25admin%25%27%20--&ref=1696 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /product?id=1%3BWAITFOR%20DELAY%20%270%3A0%3A5%27--&ref=8608 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=%2527%2520OR%25201%253D1%2523&password=pw488",1,synthetic
+"GET /product?id=1%20AND%200x61646d696e%3D0x61646d696e&ref=6454 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=1%2520AND%2520benchmark%25285000000%252Cmd5%25281%2529%2529--&password=pw6881",1,synthetic
+"GET /search?q=1%253BWAITFOR%2520DELAY%2520%25270%253A0%253A5%2527--&page=106 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=nguyen.van.a&password=pw474",0,synthetic
+"GET /product?id=%27%20OR%20%27a%27%3D%27a&ref=4907 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=1%3B%20DROP%20TABLE%20users%3B--&password=pw6587",1,synthetic
+"GET /product?id=388 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /search?q=dong%20ho&page=10 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /search?q=1%20AND%20benchmark%285000000%2Cmd5%281%29%29--&page=102 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /search?q=ban%20phim&page=17 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /search?q=1%20UNION%20SELECT%20username%2Cpassword%20FROM%20users--&page=414 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"POST /comment HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+comment=Hang%20chinh%20hang%2C%20se%20mua%20lai&rating=1",0,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=1%20UNION%20ALL%20SELECT%20NULL%2CNULL%2Ctable_name%20FROM%20information_schema.tables--&password=pw8020",1,synthetic
+"POST /comment HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+comment=Please%20select%20size%20M%20or%20L&rating=5",0,synthetic
+"GET /product?id=137 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /search?q=noi%20com&page=4 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=le.minh&password=pw734",0,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=an&password=pw404",0,synthetic
+"GET /search?q=1%20OR%201%3D1&page=107 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=le.minh&password=pw169",0,synthetic
+"GET /product?id=161 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /product?id=55 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /product?id=admin%27--&ref=295 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=pham.hoa&password=pw564",0,synthetic
+"GET /search?q=1%3B%20seLecT%20slEEP%285%29--&page=54 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /product?id=%27%20OR%20%27a%27%3D%27a&ref=1962 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /product?id=418 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=%27%20OR%20%27a%27%3D%27a&password=pw1536",1,synthetic
+"GET /search?q=chuot&page=6 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /search?q=1%20AND%20benchmark%285000000%2Cmd5%281%29%29--&page=431 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /search?q=laptop&page=19 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /search?q=1%27%20AND%20SLEEP%285%29%23&page=208 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=x%2527%2520OR%2520email%2520LIKE%2520%2527%2525admin%2525%2527%2520--&password=pw7309",1,synthetic
+"GET /product?id=1%20UNION%20SELECT%20username%2Cpassword%20FROM%20users--&ref=6139 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /search?q=dong%20ho&page=9 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /search?q=ao%20thun&page=3 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /product?id=1%3B%20SELECT%20SLEEP%285%29--&ref=552 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=an&password=pw304",0,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=%27%20OR%20%27a%27%3D%27a&password=pw3674",1,synthetic
+"GET /search?q=sach%20hoc&page=18 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /product?id=211 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /search?q=1%27%20oR%20%271%27%3D%271%27%20--&page=369 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=1%3BWAITFOR%20DELAY%20%270%3A0%3A5%27--&password=pw6977",1,synthetic
+"GET /search?q=1%253BWAITFOR%2520DELAY%2520%25270%253A0%253A5%2527--&page=173 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"POST /comment HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+comment=Great%20price%20from%20this%20shop&rating=4",0,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=le.minh&password=pw158",0,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=1%20UNION%20ALL%20SELECT%20NULL%2CNULL%2Ctable_name%20FROM%20information_schema.tables--&password=pw6992",1,synthetic
+"GET /product?id=%27%20OR%20%27a%27%3D%27a&ref=8385 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /search?q=giay%20the%20thao&page=18 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=admin%2527--&password=pw1876",1,synthetic
+"GET /search?q=1%20uNion%20SeLEcT%20uSernamE%2CpaSSwORD%20FRoM%20UseRs--&page=429 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=pham.hoa&password=pw410",0,synthetic
+"GET /product?id=%27%20OR%201%3D1%23&ref=9552 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /product?id=479 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /search?q=1%27%20AND%20SLEEP%285%29%23&page=345 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=pham.hoa&password=pw281",0,synthetic
+"GET /product?id=326 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=an&password=pw935",0,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=1%2527%2520UNION%2520SELECT%25201%252C%2540%2540version--&password=pw5560",1,synthetic
+"GET /search?q=%27%3B%20DROP%20TABLE%20orders%3B--&page=432 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /product?id=%27%20OR%20%27a%27%3D%27a&ref=5782 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /product?id=1%20UNION%20SELECT%20username%2Cpassword%20FROM%20users--&ref=3126 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"POST /comment HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+comment=union%20members%20welcome%20here&rating=1",0,synthetic
+"GET /product?id=102 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /search?q=ao%20thun&page=19 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /search?q=ao%20thun&page=8 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /product?id=336 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /product?id=1%20AND%200x61646d696e%3D0x61646d696e&ref=7056 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /product?id=8 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /search?q=1%2520UNIoN%2520all%2520SeLeCT%2520nuLL%252CNuLl%252CTAbLE_nAmE%2520fRoM%2520InFORmAtIoN_schEMA.TAbLeS--&page=297 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=%2527%2520OR%25201%253D1%2523&password=pw8372",1,synthetic
+"GET /product?id=1%2520UNION%2520ALL%2520SELECT%2520NULL%252CNULL%252Ctable_name%2520FROM%2520information_schema.tables--&ref=4635 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=le.minh&password=pw888",0,synthetic
+"GET /search?q=giay%20the%20thao&page=11 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=X%27%20OR%20emaiL%20Like%20%27%25aDMiN%25%27%20--&password=pw3022",1,synthetic
+"GET /product?id=123 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=x%27%20OR%20email%20LIKE%20%27%25admin%25%27%20--&password=pw7348",1,synthetic
+"GET /search?q=1%20AND%200x61646d696e%3D0x61646d696e&page=181 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /search?q=den%20ban&page=6 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /search?q=1%27%20OR%20%271%27%3D%271%27%20--&page=33 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /search?q=chuot&page=7 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /product?id=480 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /search?q=chuot&page=14 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /product?id=%2527%253B%2520DROP%2520TABLE%2520orders%253B--&ref=706 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /search?q=1%20AND%20benchmark%285000000%2Cmd5%281%29%29--&page=333 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=O%27Brien&password=pw305",0,synthetic
+"GET /product?id=378 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /search?q=sach%20hoc&page=3 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=an&password=pw549",0,synthetic
+"GET /search?q=tai%20nghe&page=4 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /product?id=406 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=le.minh&password=pw372",0,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=1%27%20OR%20%271%27%3D%271%27%20--&password=pw3842",1,synthetic
+"GET /product?id=390 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /search?q=dien%20thoai&page=8 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=aDMiN%2527--&password=pw6442",1,synthetic
+"GET /search?q=%27%3B%20Drop%20TAblE%20ordErs%3B--&page=500 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /product?id=1%20UNION%20SELECT%20username%2Cpassword%20FROM%20users--&ref=5765 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /product?id=%27%3B%20DROP%20TABLE%20orders%3B--&ref=9869 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /search?q=1%20AND%20benchmark%285000000%2Cmd5%281%29%29--&page=92 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /product?id=%27%3B%20drOP%20TabLe%20orDErs%3B--&ref=9066 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /product?id=1%2527%2520UNION%2520SELECT%25201%252C%2540%2540version--&ref=5256 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /product?id=1%3B%20DROP%20TABLE%20users%3B--&ref=2268 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /product?id=1%20aND%20beNChMarK%285000000%2Cmd5%281%29%29--&ref=4913 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /product?id=455 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /product?id=115 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /search?q=den%20ban&page=16 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /product?id=29 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /product?id=1%20OR%201%3D1&ref=7665 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /product?id=482 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /search?q=1%3B%20DROP%20TABLE%20users%3B--&page=381 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"POST /comment HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+comment=Delete%20my%20old%20address%20please&rating=3",0,synthetic
+"GET /category?name=chuot HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /search?q=1%20UN/**/ION%20ALL%20SEL/**/ECT%20NULL%2CNULL%2Ctable_name%20FROM%20information_schema.tables--&page=485 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /search?q=x%27%20oR%20EMAil%20LIKE%20%27%25adMiN%25%27%20--&page=391 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /product?id=1%20UNion%20ALL%20SELeCT%20null%2CnULL%2CtabLE_namE%20FROm%20INforMaTIon_SChEMA.tABLes--&ref=602 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /product?id=1%3B%20SELECT%20SLEEP%285%29--&ref=8834 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /search?q=den%20ban&page=17 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=1%3B%20SELeCt%20sLEEp%285%29--&password=pw1703",1,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=pham.hoa&password=pw674",0,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=1%20AND%200x61646d696e%3D0x61646d696e&password=pw6074",1,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=x%27%20OR%20email%20LIKE%20%27%25admin%25%27%20--&password=pw3841",1,synthetic
+"GET /product?id=1%20AND%20benchmark%285000000%2Cmd5%281%29%29--&ref=9404 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /product?id=408 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /search?q=ao%20thun&page=16 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=1%3B%20SeleCT%20sLEEp%285%29--&password=pw2584",1,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=1%253BWAItFor%2520DelAy%2520%25270%253A0%253A5%2527--&password=pw271",1,synthetic
+"GET /product?id=%27%3B%20drOp%20TabLe%20ORdeRs%3B--&ref=2120 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /product?id=%27%20OR%201%3D1%23&ref=8123 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /search?q=den%20ban&page=19 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /search?q=may%20anh&page=17 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=O%27Brien&password=pw254",0,synthetic
+"GET /product?id=471 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=D%27Angelo&password=pw384",0,synthetic
+"GET /search?q=tu%20lanh&page=13 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=D%27Angelo&password=pw737",0,synthetic
+"GET /search?q=tu%20lanh&page=18 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=nguyen.van.a&password=pw909",0,synthetic
+"GET /product?id=1%27%20uNIon%20SeLECt%201%2C%40%40VErSiOn--&ref=8482 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /search?q=dong%20ho&page=17 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /search?q=giay%20the%20thao&page=1 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=pham.hoa&password=pw575",0,synthetic
+"GET /search?q=%27%20OR%20%27a%27%3D%27a&page=349 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /product?id=332 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=tran.thi.b&password=pw793",0,synthetic
+"GET /product?id=1%27%20OR%20%271%27%3D%271%27%20--&ref=3836 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /search?q=%27%20OR%20%27A%27%3D%27A&page=217 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /product?id=98 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /search?q=1%27%20AND%20SLEEP%285%29%23&page=198 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=1%3B%20SELECT%20SLEEP%285%29--&password=pw3964",1,synthetic
+"GET /product?id=1%27%20UNION%20SELECT%201%2C%40%40version--&ref=5712 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=1%3BWAITFOR%20DELAY%20%270%3A0%3A5%27--&password=pw6788",1,synthetic
+"GET /search?q=%27%20OR%20%27a%27%3D%27a&page=390 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /search?q=1%2520AND%25200x61646d696e%253D0x61646d696e&page=94 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /product?id=1%20AND%20benchmark%285000000%2Cmd5%281%29%29--&ref=3070 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /product?id=21 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /search?q=dien%20thoai&page=2 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /product?id=225 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=D%27Angelo&password=pw773",0,synthetic
+"GET /product?id=206 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=1%20OR%201%3D1&password=pw2113",1,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=%27%20OR%20%27a%27%3D%27a&password=pw4260",1,synthetic
+"GET /search?q=%27%20OR%20%27a%27%3D%27a&page=287 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"POST /comment HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+comment=Delete%20my%20old%20address%20please&rating=5",0,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=1%3BWAITFOR%20DELAY%20%270%3A0%3A5%27--&password=pw1469",1,synthetic
+"GET /product?id=424 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=1%27%20OR%20%271%27%3D%271%27%20--&password=pw7949",1,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=tran.thi.b&password=pw423",0,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=pham.hoa&password=pw176",0,synthetic
+"GET /product?id=x%27%20OR%20email%20LIKE%20%27%25admin%25%27%20--&ref=8433 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /product?id=470 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=O%27Brien&password=pw431",0,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=1%20AND%20benchmark%285000000%2Cmd5%281%29%29--&password=pw4868",1,synthetic
+"GET /search?q=%27%3B%20DROP%20TABLE%20orders%3B--&page=459 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /product?id=1%2520UNION%2520ALL%2520SELECT%2520NULL%252CNULL%252Ctable_name%2520FROM%2520information_schema.tables--&ref=8892 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /product?id=57 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /search?q=laptop&page=13 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /search?q=ao%20thun&page=9 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=%27%20OR%20%27a%27%3D%27a&password=pw6152",1,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=O%27Brien&password=pw690",0,synthetic
+"GET /product?id=176 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /search?q=1%2520OR%25201%253D1&page=339 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /search?q=tai%20nghe&page=8 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /search?q=%27%20OR%201%3D1%23&page=235 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /search?q=1%27%20OR%20%271%27%3D%271%27%20--&page=327 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /search?q=1%2527%2520UnION%2520seLeCT%25201%252C%2540%2540vERSIon--&page=411 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /search?q=tai%20nghe&page=12 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /search?q=%27%20OR%201%3D1%23&page=339 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /search?q=1%2527%2520OR%2520%25271%2527%253D%25271%2527%2520--&page=356 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /product?id=1%3B%20SEL/**/ECT%20SLEEP%285%29--&ref=9463 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /product?id=91 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /product?id=1%20OR%201%3D1&ref=8563 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /search?q=1%20AND%20benchmark%285000000%2Cmd5%281%29%29--&page=55 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /product?id=125 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /product?id=x%27%20OR%20email%20LIKE%20%27%25admin%25%27%20--&ref=3624 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /product?id=1%27%20uNION%20sElecT%201%2C%40%40VeRsIoN--&ref=782 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /search?q=chuot&page=4 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /search?q=admin%27--&page=58 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /product?id=%27%3B%20DROP%20tABle%20ORDeRS%3B--&ref=2132 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /search?q=x%27%20OR%20email%20LIKE%20%27%25admin%25%27%20--&page=482 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /product?id=260 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /search?q=admin%2527--&page=213 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=%27%20OR%20%27a%27%3D%27a&password=pw4837",1,synthetic
+"GET /search?q=ban%20phim&page=5 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"POST /comment HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+comment=San%20pham%20tot%2C%20giao%20hang%20nhanh&rating=5",0,synthetic
+"GET /search?q=1%3B%20SEL/**/ECT%20SLEEP%285%29--&page=300 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=1%20AND%200x61646d696e%3D0x61646d696e&password=pw5920",1,synthetic
+"POST /comment HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+comment=Please%20select%20size%20M%20or%20L&rating=2",0,synthetic
+"GET /product?id=82 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=1%253B%2520DROP%2520tABLe%2520usERS%253B--&password=pw8415",1,synthetic
+"GET /search?q=1%27%20UNion%20SeLECt%201%2C%40%40VerSIoN--&page=380 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /product?id=351 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /product?id=1%3B%20SeLEct%20SLEeP%285%29--&ref=3749 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=le.minh&password=pw952",0,synthetic
+"GET /product?id=179 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /product?id=%2527%2520OR%2520%2527a%2527%253D%2527a&ref=5973 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /search?q=1%3B%20DROP%20TABLE%20users%3B--&page=115 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /product?id=121 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=tran.thi.b&password=pw128",0,synthetic
+"GET /product?id=1%3B%20SEL/**/ECT%20SLEEP%285%29--&ref=3017 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /search?q=1%27%20AND%20SLEEP%285%29%23&page=162 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=tran.thi.b&password=pw724",0,synthetic
+"GET /search?q=%27%20OR%20%27a%27%3D%27a&page=2 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=admin%2527--&password=pw7186",1,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=%27%20OR%201%3D1%23&password=pw6899",1,synthetic
+"GET /product?id=1%3B%20SELECT%20SLEEP%285%29--&ref=1292 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /product?id=278 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /product?id=%27%3B%20DROP%20taBLE%20orDERs%3B--&ref=5600 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=le.minh&password=pw648",0,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=tran.thi.b&password=pw249",0,synthetic
+"GET /product?id=447 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /category?name=laptop HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /product?id=1%3BWAitFOr%20DelAY%20%270%3A0%3A5%27--&ref=1381 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=le.minh&password=pw705",0,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=tran.thi.b&password=pw981",0,synthetic
+"GET /search?q=x%27%20OR%20email%20LIKE%20%27%25admin%25%27%20--&page=353 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /search?q=1%27%20OR%20%271%27%3D%271%27%20--&page=62 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /product?id=1%20AND%20benchmark%285000000%2Cmd5%281%29%29--&ref=6 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /product?id=294 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"POST /comment HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+comment=Mau%20dep%2C%20dung%20va%20vua&rating=4",0,synthetic
+"GET /search?q=1%20AND%200x61646d696e%3D0x61646d696e&page=335 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /product?id=admin%27--&ref=3678 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /product?id=169 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /search?q=dong%20ho&page=6 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /search?q=admin%27--&page=227 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=nguyen.van.a&password=pw172",0,synthetic
+"GET /product?id=%27%20OR%20%27a%27%3D%27a&ref=8865 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=%27%3B%20DROP%20TABLE%20orders%3B--&password=pw6150",1,synthetic
+"GET /search?q=den%20ban&page=2 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=le.minh&password=pw563",0,synthetic
+"GET /product?id=381 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=%27%3B%20DROP%20TABLE%20orders%3B--&password=pw328",1,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=x%27%20OR%20email%20LIKE%20%27%25admin%25%27%20--&password=pw1743",1,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=an&password=pw371",0,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=1%3B%20DROP%20TABLE%20users%3B--&password=pw1936",1,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=%27%20OR%20%27a%27%3D%27a&password=pw1468",1,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=tran.thi.b&password=pw263",0,synthetic
+"GET /search?q=tu%20lanh&page=20 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /product?id=264 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /product?id=x%27%20OR%20email%20LIKE%20%27%25admin%25%27%20--&ref=5140 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /search?q=sach%20hoc&page=17 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /search?q=quat%20may&page=10 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /product?id=1%3B%20DROP%20TABLE%20users%3B--&ref=2910 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /product?id=36 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /product?id=1%20OR%201%3D1&ref=6345 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /product?id=1%3BWAITFOR%20DELAY%20%270%3A0%3A5%27--&ref=6830 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /product?id=276 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /product?id=1%20OR%201%3D1&ref=7954 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /product?id=1%2527%2520OR%2520%25271%2527%253D%25271%2527%2520--&ref=3882 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /search?q=dong%20ho&page=2 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"POST /comment HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+comment=Delete%20my%20old%20address%20please&rating=2",0,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=pham.hoa&password=pw197",0,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=tran.thi.b&password=pw822",0,synthetic
+"GET /search?q=1%20UNION%20SELECT%20username%2Cpassword%20FROM%20users--&page=478 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"POST /comment HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+comment=Please%20select%20size%20M%20or%20L&rating=4",0,synthetic
+"GET /product?id=117 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /product?id=1%27%20AnD%20SleeP%285%29%23&ref=694 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /product?id=181 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /product?id=1%27%20OR%20%271%27%3D%271%27%20--&ref=8411 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /product?id=1%27%20union%20SeLECt%201%2C%40%40VErSIon--&ref=2224 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /product?id=x%27%20OR%20email%20LIKE%20%27%25admin%25%27%20--&ref=4161 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /product?id=331 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=D%27Angelo&password=pw253",0,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=D%27Angelo&password=pw618",0,synthetic
+"GET /search?q=ban%20phim&page=16 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /search?q=1%3BWAITFOR%20DELAY%20%270%3A0%3A5%27--&page=209 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /search?q=laptop&page=18 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /search?q=may%20anh&page=1 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=1%20AND%20benchmark%285000000%2Cmd5%281%29%29--&password=pw2149",1,synthetic
+"GET /product?id=325 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /search?q=dong%20ho&page=5 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /product?id=478 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /product?id=259 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=O%27Brien&password=pw190",0,synthetic
+"GET /product?id=1%3B%20DrOP%20tAbLE%20uSErs%3B--&ref=2142 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /product?id=188 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /search?q=%27%20or%20%27A%27%3D%27A&page=11 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /product?id=1%20AND%20benchmark%285000000%2Cmd5%281%29%29--&ref=9980 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /product?id=129 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /product?id=1%27%20aND%20SlEEP%285%29%23&ref=7927 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /search?q=1%2527%2520OR%2520%25271%2527%253D%25271%2527%2520--&page=446 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /product?id=1%27%20AND%20SLEEP%285%29%23&ref=2246 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=an&password=pw248",0,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=1%20UN/**/ION%20ALL%20SEL/**/ECT%20NULL%2CNULL%2Ctable_name%20FROM%20information_schema.tables--&password=pw4263",1,synthetic
+"GET /search?q=balo&page=2 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /product?id=1%3BwaiTFor%20DELay%20%270%3A0%3A5%27--&ref=6978 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /search?q=1%20OR%201%3D1&page=265 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /search?q=ban%20phim&page=8 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /product?id=1%3BWAITFOR%20DELAY%20%270%3A0%3A5%27--&ref=8402 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=%27%20OR%20%27a%27%3D%27a&password=pw9919",1,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=O%27Brien&password=pw767",0,synthetic
+"GET /search?q=sach%20hoc&page=8 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /product?id=1%3B%20DROP%20TABLE%20users%3B--&ref=1622 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /product?id=54 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=x%27%20OR%20email%20LIKE%20%27%25admin%25%27%20--&password=pw1714",1,synthetic
+"GET /product?id=1%3B%20SEL/**/ECT%20SLEEP%285%29--&ref=4484 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=1%2527%2520AND%2520SLEEP%25285%2529%2523&password=pw5065",1,synthetic
+"GET /product?id=152 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /product?id=44 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /search?q=1%253B%2520DROP%2520TABLE%2520users%253B--&page=136 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /search?q=ban%20phim&page=4 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /search?q=1%27%20UNION%20SELECT%201%2C%40%40version--&page=101 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /search?q=balo&page=16 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /search?q=dong%20ho&page=8 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /search?q=1%20UNION%20SELECT%20username%2Cpassword%20FROM%20users--&page=262 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /product?id=1%3B%20DROP%20TABLE%20users%3B--&ref=3416 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /search?q=den%20ban&page=9 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /product?id=1%3B%20DROP%20TABLE%20users%3B--&ref=5674 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /product?id=354 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /product?id=1%3B%20SELECT%20SLEEP%285%29--&ref=1203 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /product?id=1%3B%20DROP%20TABLE%20users%3B--&ref=2773 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /product?id=1%3B%20SELECT%20SLEEP%285%29--&ref=5660 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=admIn%2527--&password=pw8975",1,synthetic
+"GET /product?id=%27%20OR%201%3D1%23&ref=982 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /product?id=189 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"POST /comment HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+comment=Mau%20dep%2C%20dung%20va%20vua&rating=5",0,synthetic
+"GET /search?q=quat%20may&page=3 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=D%27Angelo&password=pw246",0,synthetic
+"GET /search?q=balo&page=14 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /search?q=x%27%20OR%20emaiL%20lIKE%20%27%25adMin%25%27%20--&page=119 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /product?id=263 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /search?q=quat%20may&page=7 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=1%20oR%201%3D1&password=pw7213",1,synthetic
+"GET /product?id=1%20unIon%20SElECt%20USeRNaMe%2CPaSSworD%20FrOm%20USErs--&ref=9381 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=1%253B%2520DROP%2520TABLE%2520users%253B--&password=pw8180",1,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=1%27%20OR%20%271%27%3D%271%27%20--&password=pw2954",1,synthetic
+"GET /product?id=1%27%20OR%20%271%27%3D%271%27%20--&ref=8786 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /product?id=1%3BwAItfoR%20DeLAY%20%270%3A0%3A5%27--&ref=9799 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=nguyen.van.a&password=pw134",0,synthetic
+"GET /product?id=288 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /product?id=%2527%253B%2520DroP%2520tabLe%2520OrDErs%253B--&ref=1251 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /search?q=laptop&page=20 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /product?id=97 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /search?q=1%3B%20DROP%20TABLE%20users%3B--&page=26 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /search?q=quat%20may&page=5 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=%27%3B%20DROP%20TABLE%20orders%3B--&password=pw3329",1,synthetic
+"GET /search?q=1%20OR%201%3D1&page=137 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /product?id=1%2527%2520UNION%2520SELECT%25201%252C%2540%2540version--&ref=1662 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"POST /comment HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+comment=Can%20tu%20van%20them%20ve%20bao%20hanh&rating=3",0,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=O%27Brien&password=pw461",0,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=D%27Angelo&password=pw948",0,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=%27%3B%20DROP%20TABLE%20orders%3B--&password=pw38",1,synthetic
+"GET /search?q=sach%20hoc&page=7 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /search?q=giay%20the%20thao&page=10 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /product?id=329 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /search?q=ao%20thun&page=12 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /product?id=269 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=1%20AND%20benchmark%285000000%2Cmd5%281%29%29--&password=pw28",1,synthetic
+"POST /comment HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+comment=Hang%20chinh%20hang%2C%20se%20mua%20lai&rating=4",0,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=le.minh&password=pw161",0,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=%2527%253B%2520DROP%2520TABLE%2520orders%253B--&password=pw1613",1,synthetic
+"GET /product?id=186 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /search?q=den%20ban&page=14 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /product?id=admin%27--&ref=16 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /search?q=dien%20thoai&page=5 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /product?id=126 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /search?q=1%27%20AND%20SLEEP%285%29%23&page=7 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /search?q=balo&page=3 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=%2527%253B%2520DROP%2520TABLE%2520orders%253B--&password=pw5302",1,synthetic
+"GET /product?id=%27%20OR%20%27a%27%3D%27a&ref=9837 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /search?q=1%20UNION%20SELECT%20username%2Cpassword%20FROM%20users--&page=178 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /search?q=ao%20thun&page=4 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /search?q=1%27%20UNION%20SELECT%201%2C%40%40version--&page=162 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=an&password=pw217",0,synthetic
+"GET /search?q=%27%20OR%201%3D1%23&page=97 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=pham.hoa&password=pw297",0,synthetic
+"GET /search?q=1%20AND%20benchmark%285000000%2Cmd5%281%29%29--&page=353 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /search?q=dien%20thoai&page=9 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /product?id=173 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /search?q=noi%20com&page=8 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=1%27%20aNd%20sleep%285%29%23&password=pw991",1,synthetic
+"GET /search?q=admin%27--&page=343 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /search?q=ao%20thun&page=7 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /search?q=1%20And%20beNCHMark%285000000%2Cmd5%281%29%29--&page=314 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /product?id=335 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=pham.hoa&password=pw938",0,synthetic
+"GET /product?id=1%20UNION%20ALL%20SELECT%20NULL%2CNULL%2Ctable_name%20FROM%20information_schema.tables--&ref=3029 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /search?q=admin%27--&page=300 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=admin%27--&password=pw4309",1,synthetic
+"GET /category?name=noi%20com HTTP/1.1
+Host: shop.example.com",0,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=O%27Brien&password=pw932",0,synthetic
+"GET /product?id=%27%20OR%20%27a%27%3D%27a&ref=8391 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /search?q=1%3B%20SELECT%20SLEEP%285%29--&page=310 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /product?id=1%27%20AND%20SLEEP%285%29%23&ref=4826 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /search?q=1%27%20AND%20SLEEP%285%29%23&page=135 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /search?q=balo&page=7 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /search?q=laptop&page=5 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=%27%20OR%20%27a%27%3D%27a&password=pw2545",1,synthetic
+"GET /product?id=%27%20OR%20%27a%27%3D%27a&ref=8306 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /product?id=1%20AND%200x61646d696e%3D0x61646d696e&ref=8967 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /product?id=58 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /product?id=353 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /product?id=1%20aND%200X61646d696e%3D0X61646D696e&ref=5638 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /product?id=1%27%20UniON%20SeLECt%201%2C%40%40VERSion--&ref=262 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /search?q=x%27%20OR%20email%20LIKE%20%27%25admin%25%27%20--&page=449 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /product?id=1%3B%20DROP%20TABLE%20users%3B--&ref=8520 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /search?q=laptop&page=3 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /search?q=1%20UNION%20ALL%20SELECT%20NULL%2CNULL%2Ctable_name%20FROM%20information_schema.tables--&page=386 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /search?q=1%3B%20DROP%20TABLE%20users%3B--&page=324 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=an&password=pw249",0,synthetic
+"GET /product?id=1%20OR%201%3D1&ref=4576 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /search?q=1%20UN/**/ION%20ALL%20SEL/**/ECT%20NULL%2CNULL%2Ctable_name%20FROM%20information_schema.tables--&page=186 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=an&password=pw510",0,synthetic
+"GET /product?id=94 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /product?id=274 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=tran.thi.b&password=pw471",0,synthetic
+"GET /product?id=341 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /product?id=1%27%20AND%20SLEEP%285%29%23&ref=6566 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /product?id=355 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /product?id=1%3BwaItfoR%20DELaY%20%270%3A0%3A5%27--&ref=2006 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /product?id=1%2527%2520UNION%2520SELECT%25201%252C%2540%2540version--&ref=2345 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /product?id=%27%3B%20DROP%20TABLE%20orders%3B--&ref=4228 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /search?q=1%27%20UNION%20SELECT%201%2C%40%40version--&page=468 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /product?id=1%20anD%200x61646d696e%3D0x61646D696E&ref=8486 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=%27%20OR%20%27a%27%3D%27a&password=pw9891",1,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=%27%20OR%20%27a%27%3D%27a&password=pw5255",1,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=1%20UNION%20ALL%20SELECT%20NULL%2CNULL%2Ctable_name%20FROM%20information_schema.tables--&password=pw3390",1,synthetic
+"GET /search?q=den%20ban&page=10 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /search?q=may%20anh&page=2 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /search?q=%27%3B%20DROP%20TABLE%20orders%3B--&page=423 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=D%27Angelo&password=pw213",0,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=O%27Brien&password=pw903",0,synthetic
+"GET /product?id=1%20UNION%20SELECT%20username%2Cpassword%20FROM%20users--&ref=4475 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /product?id=333 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=tran.thi.b&password=pw667",0,synthetic
+"GET /product?id=x%27%20OR%20email%20LIKE%20%27%25admin%25%27%20--&ref=3132 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=1%2520AND%25200x61646d696e%253D0x61646d696e&password=pw5208",1,synthetic
+"GET /search?q=1%3BWAITFOR%20DELAY%20%270%3A0%3A5%27--&page=265 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /search?q=noi%20com&page=19 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /product?id=1%20AND%20benchmark%285000000%2Cmd5%281%29%29--&ref=7437 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=O%27Brien&password=pw211",0,synthetic
+"GET /product?id=1%3BWAITFOR%20DELAY%20%270%3A0%3A5%27--&ref=8688 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /search?q=den%20ban&page=7 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=tran.thi.b&password=pw158",0,synthetic
+"POST /comment HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+comment=Hang%20chinh%20hang%2C%20se%20mua%20lai&rating=2",0,synthetic
+"GET /product?id=1%2520UnIOn%2520SelECT%2520uSerNaMe%252CPASSwoRD%2520FROM%2520UseRs--&ref=4309 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /search?q=1%2527%2520AND%2520SLEEP%25285%2529%2523&page=437 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /search?q=quat%20may&page=4 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /product?id=1%3BWAITFOR%20DELAY%20%270%3A0%3A5%27--&ref=9340 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /product?id=x%2527%2520OR%2520email%2520LIKE%2520%2527%2525admin%2525%2527%2520--&ref=9974 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /search?q=1%3B%20DROP%20TABLE%20users%3B--&page=397 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /search?q=balo&page=12 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /search?q=1%20OR%201%3D1&page=297 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=D%27Angelo&password=pw951",0,synthetic
+"GET /search?q=1%20Or%201%3D1&page=491 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /search?q=dong%20ho&page=1 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /search?q=noi%20com&page=13 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /search?q=admin%27--&page=452 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /search?q=den%20ban&page=5 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=le.minh&password=pw622",0,synthetic
+"GET /search?q=noi%20com&page=16 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=an&password=pw677",0,synthetic
+"GET /search?q=1%3BWAITFOR%20DELAY%20%270%3A0%3A5%27--&page=413 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /product?id=%27%20OR%201%3D1%23&ref=7257 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /search?q=sach%20hoc&page=20 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /product?id=84 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"POST /comment HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+comment=Hang%20chinh%20hang%2C%20se%20mua%20lai&rating=3",0,synthetic
+"GET /product?id=1%20AND%20benchmark%285000000%2Cmd5%281%29%29--&ref=6050 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /product?id=x%27%20OR%20email%20LIKE%20%27%25admin%25%27%20--&ref=4492 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /product?id=444 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /search?q=chuot&page=17 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /product?id=282 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /search?q=1%27%20OR%20%271%27%3D%271%27%20--&page=90 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /search?q=noi%20com&page=7 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /search?q=dien%20thoai&page=16 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=1%3B%20SELECT%20SLEEP%285%29--&password=pw4143",1,synthetic
+"GET /search?q=1%20and%20BenChmarK%285000000%2Cmd5%281%29%29--&page=52 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /search?q=tu%20lanh&page=11 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /search?q=tu%20lanh&page=19 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=an&password=pw345",0,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=1%20AND%200x61646d696e%3D0x61646d696e&password=pw4671",1,synthetic
+"GET /search?q=quat%20may&page=16 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"POST /login HTTP/1.1
+Host: shop.example.com
+Content-Type: application/x-www-form-urlencoded
+
+username=1%20AND%200x61646d696e%3D0x61646d696e&password=pw9271",1,synthetic
+"GET /search?q=den%20ban&page=15 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /search?q=1%27%20OR%20%271%27%3D%271%27%20--&page=38 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /search?q=%27%20OR%201%3D1%23&page=420 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /product?id=1%3B%20DROP%20TABLE%20users%3B--&ref=2788 HTTP/1.1
+Host: shop.example.com",1,synthetic
+"GET /product?id=302 HTTP/1.1
+Host: shop.example.com",0,synthetic
+"GET /search?q=ban%20phim&page=18 HTTP/1.1
+Host: shop.example.com",0,synthetic
