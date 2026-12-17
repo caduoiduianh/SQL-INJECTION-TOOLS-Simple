@@ -1,0 +1,5 @@
+# Người được tự gán review theo thư mục.
+# Thêm tài khoản GitHub của các thành viên khi đã được mời vào repo, ví dụ:
+# /src/sqli/data.py      @tai-khoan-long
+# /src/sqli/features.py  @tai-khoan-cuong
+* @caduoiduianh

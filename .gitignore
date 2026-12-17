@@ -5,6 +5,11 @@ __pycache__/
 .ipynb_checkpoints/
 .DS_Store
 
+# Bí mật
+.env
+.env.*
+!.env.example
+
 # Dữ liệu thật và mô hình đã huấn luyện: KHÔNG commit (ghi cách tạo lại vào README)
 data/raw/*
 !data/raw/.gitkeep

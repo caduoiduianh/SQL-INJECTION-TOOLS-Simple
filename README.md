@@ -29,7 +29,8 @@ source .venv/bin/activate.fish        # bash/zsh: source .venv/bin/activate
 pip install -r requirements.txt
 
 export PYTHONPATH=src                 # fish: set -x PYTHONPATH src
-python -m pytest -q tests             # phải xanh
+ruff check src app scripts tests
+python -m pytest -q                   # phải xanh
 python scripts/make_sample_data.py    # sinh dữ liệu GIẢ để chạy thử
 python -m sqli.train compare --data data/sample
 streamlit run app/streamlit_app.py
@@ -63,4 +64,4 @@ PROJECT_LOG: sandbox/R4/PROJECT_LOG.md
 
 ## Đọc gì trước?
 1. `docs/TASKS.md`: việc của từng mảng, đã có gì và còn thiếu gì.
-2. `docs/WORKFLOW.md`: cách tạo nhánh, commit, gộp code.
+2. `CONTRIBUTING.md`: quy trình issue → nhánh → commit ký số → PR → CI → review → merge.
