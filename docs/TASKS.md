@@ -103,4 +103,4 @@ Chưa có mô hình thì app dùng baseline luật và hiện cảnh báo rõ.
 ## Giai đoạn 4 (15–17/01/2027): cả nhóm
 - [ ] Kiểm thử đầu cuối: từ file dữ liệu thô đến cảnh báo trên giao diện.
 - [ ] Mỗi người viết phần báo cáo của mình (dữ liệu, đặc trưng, so sánh thuật toán, mô hình và giao diện).
-- [ ] Ghi kết quả cuối và bài học vào `sandbox/R4/PROJECT_LOG.md`.
+- [ ] Ghi kết quả cuối và bài học vào báo cáo.

@@ -59,7 +59,6 @@ tests/                 kiểm thử
 data/                  raw/ processed/ (không commit) và sample/ (dữ liệu giả)
 docs/                  TASKS.md (việc cần làm), WORKFLOW.md, ANTIGRAVITY_PROMPTS.md
 sandbox/R1..R4         thư mục cá nhân của từng thành viên
-PROJECT_LOG: sandbox/R4/PROJECT_LOG.md
 ```
 
 ## Đọc gì trước?

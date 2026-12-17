@@ -14,4 +14,4 @@ Thứ tự phụ thuộc:
 1. Dữ liệu thật (Mảng 1) là điều kiện để có kết quả thật. Trong lúc chờ, các mảng khác dùng `data/sample/` (giả).
 2. Đặc trưng (Mảng 2) → so sánh thuật toán (Mảng 3) → XGBoost chính thức và giao diện (Mảng 4).
 
-Quyết định quan trọng và vấn đề gặp phải ghi vào `sandbox/R4/PROJECT_LOG.md`, kèm ngày.
+Quyết định quan trọng và vấn đề gặp phải ghi vào issue hoặc PR liên quan, kèm ngày.
