@@ -22,4 +22,10 @@ models/*.joblib
 # Kết quả chạy thử và bộ kiểm thử lớn: không commit (tạo lại bằng lệnh)
 results/*
 !results/.gitkeep
+!results/kiem_tay_nhan.md
 data/stress/
+
+# Bản R1 được copy để tham khảo; dữ liệu nguồn/kết quả vẫn không commit
+sandbox/R1/SQL-INJECTION-data/sqli-data/data/raw/*
+sandbox/R1/SQL-INJECTION-data/sqli-data/data/processed/*
+sandbox/R1/SQL-INJECTION-data/sqli-data/data/stress/
