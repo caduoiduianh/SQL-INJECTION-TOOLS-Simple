@@ -40,6 +40,14 @@ def score_in_batches(det, requests: list[str], batch_size: int = 5000) -> tuple[
     return scores, time.perf_counter() - t0
 
 
+def _extract_vi_tri(bien_the: str) -> str:
+    """Tách giá trị vi_tri từ chuỗi bien_the (ví dụ 'vi_tri=get;ma_hoa=url1')."""
+    for part in str(bien_the).split(";"):
+        if part.startswith("vi_tri="):
+            return part.split("=", 1)[1] or "khac"
+    return "khac"
+
+
 def _fmt_overall_row(scope: str, label: str, rep: dict) -> str:
     return (
         f"| {scope} | {label} | {rep['precision']:.4f} | {rep['recall']:.4f} | "
@@ -57,6 +65,7 @@ def evaluate_stress(df: pd.DataFrame, det, thr_model: float, batch_size: int = 5
     work = df.copy()
     scores, elapsed = score_in_batches(det, work["request"].astype(str).tolist(), batch_size=batch_size)
     work["score"] = scores
+    work["vi_tri"] = work["bien_the"].map(_extract_vi_tri)
     y = work["label"].astype(int).values
     thr_half = 0.5
 
@@ -127,6 +136,30 @@ def evaluate_stress(df: pd.DataFrame, det, thr_model: float, batch_size: int = 5
         f_h = float((g["score"] >= thr_half).mean())
         note = "Giới hạn đã biết (câu SQL hoàn chỉnh)" if val == "ma_sql_hop_le" else ""
         lines.append(f"| `{val}` | {len(g)} | {f_m:.4f} | {f_h:.4f} | {g['score'].mean():.4f} | {note} |")
+
+    lines += [
+        "",
+        "## 5. Recall theo `vi_tri` (nhãn 1)",
+        "",
+        f"| vi_tri | Số mẫu | Recall @ {thr_model:.4f} | Recall @ 0.5000 | Điểm TB |",
+        "|---|---:|---:|---:|---:|",
+    ]
+    for val, g in sqli.groupby("vi_tri"):
+        r_m = float((g["score"] >= thr_model).mean())
+        r_h = float((g["score"] >= thr_half).mean())
+        lines.append(f"| `{val}` | {len(g)} | {r_m:.4f} | {r_h:.4f} | {g['score'].mean():.4f} |")
+
+    lines += [
+        "",
+        "## 6. FPR theo `vi_tri` (nhãn 0)",
+        "",
+        f"| vi_tri | Số mẫu | FPR @ {thr_model:.4f} | FPR @ 0.5000 | Điểm TB |",
+        "|---|---:|---:|---:|---:|",
+    ]
+    for val, g in benign.groupby("vi_tri"):
+        f_m = float((g["score"] >= thr_model).mean())
+        f_h = float((g["score"] >= thr_half).mean())
+        lines.append(f"| `{val}` | {len(g)} | {f_m:.4f} | {f_h:.4f} | {g['score'].mean():.4f} |")
 
     return "\n".join(lines) + "\n"
 

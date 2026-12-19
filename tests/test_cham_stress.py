@@ -44,6 +44,10 @@ def test_evaluate_stress_20_fake_rows(tmp_path):
     assert "| `time` | 5 |" in md
     assert "| `thuong` | 4 |" in md
     assert "| `ma_sql_hop_le` | 3 |" in md
+    assert "## 5. Recall theo `vi_tri` (nhãn 1)" in md
+    assert "## 6. FPR theo `vi_tri` (nhãn 0)" in md
+    assert "| `get` | 10 |" in md
+    assert "| `form` | 3 |" in md
     assert "0.4000" in md and "0.5000" in md
 
     out_md = tmp_path / "stress_fake.md"
