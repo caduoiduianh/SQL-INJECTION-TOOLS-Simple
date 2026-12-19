@@ -20,6 +20,7 @@ Các hàm dedupe / split / looks_like_sqli cũ chỉ còn dùng cho dữ liệu 
 from __future__ import annotations
 
 import argparse
+import re
 from pathlib import Path
 from urllib.parse import quote
 
@@ -35,6 +36,67 @@ SEED = 42
 def payload_to_request(payload: str, param: str = "q") -> str:
     """Biến một payload SQLi thành request GET để huấn luyện cùng định dạng."""
     return f"GET /search?{param}={quote(payload.strip(), safe='')} HTTP/1.1"
+
+
+_SQL_QUOTE_RE = re.compile(r"['\"`]")
+_SQL_OP_RE = re.compile(r"\b(?:or|and)\b|=|\|\||!=|<>", re.I)
+_SQL_EXTRA_KW_RE = re.compile(
+    r"\b(?:pg_sleep|extractvalue|updatexml|convert|cast|order\s+by|group\s+by|"
+    r"declare|create\s+table|alter\s+table|randomblob)\b",
+    re.I,
+)
+_SQL_COMMENT_RE = re.compile(r"--|#|/\*")
+
+
+def has_sql_syntax(payload: str) -> bool:
+    """Kiểm tra payload có chứa cú pháp SQL thật (nháy, toán tử, từ khóa, comment)."""
+    s = payload.strip()
+    if not s:
+        return False
+    p = prepare(s)
+    for txt in (p.decoded, p.n1, p.n2):
+        if (
+            _SQL_QUOTE_RE.search(txt)
+            or _SQL_OP_RE.search(txt)
+            or P.STRONG_KW_RE.search(txt)
+            or _SQL_EXTRA_KW_RE.search(txt)
+            or P.INFO_SCHEMA_RE.search(txt)
+            or P.HEX_RE.search(txt)
+            or _SQL_COMMENT_RE.search(txt)
+        ):
+            return True
+    return False
+
+
+def filter_payload_dir(
+    payload_dir: str | Path,
+    skip_names: tuple[str, ...] = ("NoSQL.txt", "LICENSE", "README.md"),
+) -> dict:
+    """Đọc và lọc tất cả file .txt trong thư mục payload, trả về thống kê chi tiết."""
+    root = Path(payload_dir)
+    kept: list[tuple[str, str]] = []
+    dropped: list[tuple[str, str]] = []
+    by_file: dict[str, dict[str, int]] = {}
+    total_raw = 0
+
+    for path in sorted(root.rglob("*.txt")):
+        if path.name in skip_names:
+            continue
+        rel = str(path.relative_to(root))
+        lines = [ln.strip() for ln in path.read_text(encoding="utf-8", errors="replace").splitlines() if ln.strip()]
+        f_kept = [(ln, rel) for ln in lines if has_sql_syntax(ln)]
+        f_drop = [(ln, rel) for ln in lines if not has_sql_syntax(ln)]
+        kept.extend(f_kept)
+        dropped.extend(f_drop)
+        total_raw += len(lines)
+        by_file[rel] = {"total": len(lines), "kept": len(f_kept), "dropped": len(f_drop)}
+
+    return {
+        "total_raw": total_raw,
+        "kept": kept,
+        "dropped": dropped,
+        "by_file": by_file,
+    }
 
 
 def read_payloads(path: str | Path) -> list[str]:
