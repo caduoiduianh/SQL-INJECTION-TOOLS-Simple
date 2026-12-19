@@ -55,9 +55,36 @@ if det.is_baseline:
 else:
     st.info(f"Đang dùng: {det.name}")
 
+# Ngưỡng mặc định của bộ phát hiện
 default_thr = int(round(min(max(det.threshold, 0.05), 0.95) * 100))
-thr = st.sidebar.slider("Ngưỡng cảnh báo (%)", 5, 95, default_thr) / 100
-st.sidebar.caption("Hạ ngưỡng: bắt nhiều tấn công hơn, báo nhầm nhiều hơn. Nâng ngưỡng: ngược lại.")
+
+st.sidebar.header("Cấu hình phát hiện")
+
+# Hiển thị ngưỡng đề xuất
+st.sidebar.info(f"Ngưỡng đề xuất: {default_thr}%")
+
+# Đặt lại ngưỡng
+if st.sidebar.button("Đặt lại ngưỡng đề xuất"):
+    st.session_state["threshold"] = default_thr
+
+if "threshold" not in st.session_state:
+    st.session_state["threshold"] = default_thr
+
+# Điều chỉnh ngưỡng với bước nhảy 1%
+thr = st.sidebar.slider(
+    "Ngưỡng cảnh báo (%)",
+    min_value=5,
+    max_value=95,
+    step=1,
+    format="%d%%",
+    key="threshold",
+) / 100
+
+st.sidebar.caption(
+    "Giảm ngưỡng giúp phát hiện nhiều trường hợp nghi ngờ hơn "
+    "nhưng có thể tăng cảnh báo sai. "
+    "Tăng ngưỡng giúp giảm cảnh báo sai nhưng có thể bỏ sót."
+)
 
 tab_one, tab_file = st.tabs(["Một request", "File log"])
 
