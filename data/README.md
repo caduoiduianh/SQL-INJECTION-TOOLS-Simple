@@ -22,7 +22,8 @@ Tấn công không phải SQLi (XSS, ...) nằm riêng ở `other_attack.jsonl`,
 | HttpParamsDataset | `git clone https://github.com/Morzeux/HttpParamsDataset` | `data/raw/HttpParamsDataset/` | Dùng `payload_full.csv`. Quá dễ, đừng tin điểm số riêng của nguồn này |
 | hardneg (tự sinh) | tham số `--hardneg` | (không cần file) | Request bình thường trông giống tấn công: O'Brien, tên sách có 's và and/or, tiếng Việt chen or/--, ký hiệu, mật khẩu, giá trị mã hóa 2 lớp. KHÔNG có code SQL hợp lệ (giới hạn đã biết) |
 | sqli_aug (tự sinh) | tham số `--sqli-aug` | (không cần file) | SQLi dò tìm còn thiếu trong nguồn: `ORDER BY n` / `GROUP BY n`, con số + dấu nháy (`21010456'`) |
-| Payload công khai | SecLists (`Fuzzing/Databases/SQLi/`), PayloadsAllTheThings (`SQL Injection/Intruder/`) | `data/raw/payloads/{seclists,payloadsallthethings}/` | Chỉ dùng làm **tập test nguồn khác** (bỏ `NoSQL.txt`) |
+| Payload công khai | SecLists (`Fuzzing/Databases/SQLi/`), PayloadsAllTheThings (`SQL Injection/Intruder/`) | `data/raw/payloads/{seclists,payloadsallthethings}/` | Chỉ dùng làm **tập test nguồn khác** (nhãn 1, bỏ `NoSQL.txt`) |
+| Benign công khai | SecLists (`Usernames/`, `Discovery/Web-Content/`, không lấy `Fuzzing/`, `Passwords/`, SQL/XSS/inject) | `data/raw/benign/seclists/` | Nhãn 0 cho tập test nguồn khác (lấy mẫu cân bằng với nhãn 1) |
 
 **Việc phải làm khi tải:** đọc điều khoản sử dụng của từng nguồn, ghi link và giấy phép vào bảng dưới.
 
@@ -33,6 +34,7 @@ Tấn công không phải SQLi (XSS, ...) nằm riêng ở `other_attack.jsonl`,
 | HttpParamsDataset | https://github.com/Morzeux/HttpParamsDataset | MIT License |
 | SecLists (SQLi) | https://github.com/danielmiessler/SecLists/tree/master/Fuzzing/Databases/SQLi (`Generic-BlindSQLi.fuzzdb.txt`, `Generic-SQLi.txt`, `MSSQL.fuzzdb.txt`, `MySQL.fuzzdb.txt`, `MySQL-SQLi-Login-Bypass.fuzzdb.txt`, `Oracle.fuzzdb.txt`, `quick-SQLi.txt`, `sqli.auth.bypass.txt`, `SQLi-Polyglots.txt`, `sqlmap-risk-classified/{Low,Medium,High}-Risk-Payloads/*.txt`) | MIT License (Copyright 2018 Daniel Miessler) |
 | PayloadsAllTheThings (SQLi Intruder) | https://github.com/swisskyrepo/PayloadsAllTheThings/tree/master/SQL%20Injection/Intruder (`Auth_Bypass.txt`, `Auth_Bypass2.txt`, `FUZZDB_*.txt`, `Generic_ErrorBased.txt`, `Generic_Fuzz.txt`, `Generic_TimeBased.txt`, `Generic_UnionSelect.txt`, `payloads-sql-blind-*`, `SQL-Injection`, `SQLi_Polyglots.txt`) | MIT License (Copyright 2019 Swissky) |
+| SecLists (Benign, commit `9e869e944d309a0e779d73be15ad9aae8797601f`) | `Usernames/Names/names.txt` (10.735 dòng), `Usernames/top-usernames-shortlist.txt` (17 dòng), `Discovery/Web-Content/common.txt` (4.751 dòng), `Discovery/Web-Content/burp-parameter-names.txt` (6.453 dòng) | MIT License (Copyright 2018 Daniel Miessler) |
 
 ## Dựng dữ liệu
 ```bash
@@ -44,7 +46,7 @@ python -m sqlidata.build \
     --hardneg 6000 --sqli-aug 2000 \
     --out data/processed
 python -m sqlidata.audit --dir data/processed                    # kiểm tra rò rỉ và tương quan giả
-python -m sqli.data external --payloads data/raw/payloads        # tập test nguồn khác (đọc đệ quy seclists/, payloadsallthethings/ và file không đuôi)
+python -m sqli.data external --payloads data/raw/payloads --benign data/raw/benign --out data/processed/test_external.csv  # tập test nguồn khác (nhãn 1 + nhãn 0 cân bằng)
 ```
 Nguồn nào chưa có thì bỏ tham số tương ứng. Chạy lại ra đúng SHA-256 (ghi trong `manifest.json`).
 Đủ 3 nguồn với trần mặc định cần vài GB RAM và chạy khá lâu (loại trùng gần đúng bằng MinHash).
