@@ -44,7 +44,7 @@ python -m sqlidata.build \
     --hardneg 6000 --sqli-aug 2000 \
     --out data/processed
 python -m sqlidata.audit --dir data/processed                    # kiểm tra rò rỉ và tương quan giả
-python -m sqli.data external --payloads data/raw/payloads        # tập test nguồn khác (tùy chọn)
+python -m sqli.data external --payloads data/raw/payloads        # tập test nguồn khác (đọc đệ quy seclists/, payloadsallthethings/ và file không đuôi)
 ```
 Nguồn nào chưa có thì bỏ tham số tương ứng. Chạy lại ra đúng SHA-256 (ghi trong `manifest.json`).
 Đủ 3 nguồn với trần mặc định cần vài GB RAM và chạy khá lâu (loại trùng gần đúng bằng MinHash).
