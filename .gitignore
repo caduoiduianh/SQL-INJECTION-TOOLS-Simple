@@ -18,6 +18,7 @@ data/processed/*
 data/external/*
 !data/external/.gitkeep
 models/*.joblib
+models/*.json
 
 # Kết quả chạy thử và bộ kiểm thử lớn: không commit (tạo lại bằng lệnh)
 results/*
