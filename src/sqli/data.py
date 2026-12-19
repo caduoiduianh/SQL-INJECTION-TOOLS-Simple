@@ -115,11 +115,22 @@ def load_external(folder: str | Path) -> pd.DataFrame | None:
 
 def build_external(payload_dir: str | Path, out: str | Path) -> pd.DataFrame:
     """Biến các danh sách payload công khai (mỗi dòng một payload) thành tập test ngoài, nhãn 1."""
+    skip_names = {"NoSQL.txt", "LICENSE", "README.md"}
+    sql_filter = globals().get("has_sql_syntax")
     rows = []
-    for f in sorted(Path(payload_dir).glob("*.txt")):
-        rows += [(r, 1, "payload:" + f.stem, "") for r in read_payloads(f)]
+    for f in sorted(Path(payload_dir).rglob("*")):
+        if not f.is_file() or f.name in skip_names or f.suffix not in (".txt", ""):
+            continue
+        lines = f.read_text(encoding="utf-8", errors="replace").splitlines()
+        for raw_line in lines:
+            s = raw_line.strip()
+            if not s or s.startswith("#"):
+                continue
+            if sql_filter is not None and not sql_filter(s):
+                continue
+            rows.append((payload_to_request(s), 1, "payload:" + f.stem, ""))
     if not rows:
-        raise SystemExit(f"Không thấy file .txt nào trong {payload_dir}")
+        raise SystemExit(f"Không thấy file payload nào trong {payload_dir}")
     df = pd.DataFrame(rows, columns=COLUMNS)
     df["_k"] = df["request"].map(normalize_text)
     df = df.drop_duplicates("_k").drop(columns="_k").reset_index(drop=True)
