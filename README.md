@@ -34,6 +34,7 @@ python -m pytest -q                   # phải xanh
 python scripts/make_sample_data.py    # sinh dữ liệu GIẢ để chạy thử
 python -m sqli.train compare --data data/sample
 # Khi chạy với dữ liệu thật (đã dựng data/processed theo data/README.md):
+# python -m sqli.data external --payloads data/raw/payloads --benign data/raw/benign
 # python -m sqli.train train-xgb --data data/processed --mode AB
 streamlit run app/streamlit_app.py
 ```

@@ -20,6 +20,7 @@ Các hàm dedupe / split / looks_like_sqli cũ chỉ còn dùng cho dữ liệu 
 from __future__ import annotations
 
 import argparse
+import random
 import re
 from pathlib import Path
 from urllib.parse import quote
@@ -197,30 +198,99 @@ def load_external(folder: str | Path) -> pd.DataFrame | None:
     return _read_any(Path(folder), "test_external")
 
 
-def build_external(payload_dir: str | Path, out: str | Path) -> pd.DataFrame:
-    """Biến các danh sách payload công khai (mỗi dòng một payload) thành tập test ngoài, nhãn 1."""
-    skip_names = {"NoSQL.txt", "LICENSE", "README.md"}
-    sql_filter = globals().get("has_sql_syntax")
-    rows = []
-    for f in sorted(Path(payload_dir).rglob("*")):
-        if not f.is_file() or f.name in skip_names or f.suffix not in (".txt", ""):
+def _iter_payload_lines(folder: Path, skip_names: set[str] | None = None):
+    """Đọc đệ quy mọi file .txt hoặc không đuôi, bỏ dòng rỗng và dòng '#'."""
+    skip = skip_names or {"NoSQL.txt", "LICENSE", "README.md"}
+    for f in sorted(folder.rglob("*")):
+        if not f.is_file() or f.name in skip or f.suffix not in (".txt", ""):
             continue
-        lines = f.read_text(encoding="utf-8", errors="replace").splitlines()
-        for raw_line in lines:
+        for raw_line in f.read_text(encoding="utf-8", errors="replace").splitlines():
             s = raw_line.strip()
-            if not s or s.startswith("#"):
-                continue
-            if sql_filter is not None and not sql_filter(s):
-                continue
-            rows.append((payload_to_request(s), 1, "payload:" + f.stem, ""))
+            if s and not s.startswith("#"):
+                yield f.stem, s
+
+
+def _sample_balanced_benign(df_neg: pd.DataFrame, target: int, seed: int = SEED) -> pd.DataFrame:
+    """Lấy mẫu đều theo từng file source hết mức có thể cho đủ `target` dòng."""
+    if len(df_neg) <= target:
+        return df_neg
+    rng = random.Random(seed)
+    buckets = []
+    for _, grp in sorted(df_neg.groupby("source", sort=True), key=lambda x: x[0]):
+        idxs = list(grp.index)
+        rng.shuffle(idxs)
+        buckets.append(idxs)
+
+    chosen: list[int] = []
+    pos = 0
+    while len(chosen) < target:
+        added = False
+        for b in buckets:
+            if pos < len(b):
+                chosen.append(b[pos])
+                added = True
+                if len(chosen) == target:
+                    break
+        if not added:
+            break
+        pos += 1
+    return df_neg.loc[chosen]
+
+
+def build_external(
+    payload_dir: str | Path,
+    out: str | Path,
+    benign_dir: str | Path | None = "data/raw/benign",
+    seed: int = SEED,
+) -> pd.DataFrame:
+    """Biến danh sách payload SQLi (nhãn 1) và từ điển lành tính (nhãn 0) thành tập test ngoài."""
+    rows: list[tuple[str, int, str, str]] = []
+    for stem, s in _iter_payload_lines(Path(payload_dir)):
+        if not has_sql_syntax(s):
+            continue
+        rows.append((payload_to_request(s), 1, "payload:" + stem, ""))
     if not rows:
         raise SystemExit(f"Không thấy file payload nào trong {payload_dir}")
+
+    b_path = Path(benign_dir) if benign_dir is not None else None
+    if b_path is None or not b_path.exists():
+        print(f"[data] CẢNH BÁO: không thấy thư mục benign ({benign_dir}), chỉ tạo nhãn 1")
+    else:
+        benign_items = list(_iter_payload_lines(b_path))
+        if not benign_items:
+            print(f"[data] CẢNH BÁO: không có dòng hợp lệ trong {b_path}, chỉ tạo nhãn 1")
+        else:
+            sql_like = sum(1 for _, s in benign_items if has_sql_syntax(s))
+            print(f"[data] benign có {sql_like} dòng khớp has_sql_syntax (giữ nguyên không lọc)")
+            for stem, s in benign_items:
+                rows.append((payload_to_request(s), 0, "benign:" + stem, ""))
+
     df = pd.DataFrame(rows, columns=COLUMNS)
     df["_k"] = df["request"].map(normalize_text)
-    df = df.drop_duplicates("_k").drop(columns="_k").reset_index(drop=True)
+    conflict = df.groupby("_k")["label"].nunique()
+    conflict_keys = set(conflict[conflict > 1].index)
+    df = df[~df["_k"].isin(conflict_keys)].drop_duplicates("_k")
+
+    split_dir = Path(out).parent
+    split_keys: set[str] = set()
+    for name in ("train", "val", "test"):
+        sp = _read_any(split_dir, name)
+        if sp is not None and len(sp) > 0:
+            split_keys.update(sp["request"].astype(str).map(normalize_text))
+    if split_keys:
+        before = len(df)
+        df = df[~df["_k"].isin(split_keys)]
+        print(f"[data] đã bỏ {before - len(df)} dòng trùng với train/val/test")
+
+    df_pos = df[df["label"] == 1]
+    df_neg = _sample_balanced_benign(df[df["label"] == 0], len(df_pos), seed=seed)
+    df = pd.concat([df_pos, df_neg], ignore_index=True).drop(columns="_k").reset_index(drop=True)
+
     Path(out).parent.mkdir(parents=True, exist_ok=True)
     df.to_csv(out, index=False)
-    print(f"[data] test ngoài: {len(df)} payload SQLi (đã bỏ trùng) -> {out}")
+    print(f"[data] test ngoài: {len(df)} dòng -> {out}")
+    print(f"[data] theo nhãn : {df['label'].value_counts().to_dict()}")
+    print(f"[data] theo source: {df['source'].value_counts().to_dict()}")
     return df
 
 
@@ -229,12 +299,13 @@ def main():
     sub = ap.add_subparsers(dest="cmd", required=True)
     e = sub.add_parser("external", help="tạo tập test từ danh sách payload công khai")
     e.add_argument("--payloads", default="data/raw/payloads")
+    e.add_argument("--benign", default="data/raw/benign")
     e.add_argument("--out", default="data/processed/test_external.csv")
     fp = sub.add_parser("filter-payloads", help="lọc và in thống kê danh sách payload công khai")
     fp.add_argument("--payloads", default="data/raw/payloads")
     a = ap.parse_args()
     if a.cmd == "external":
-        build_external(a.payloads, a.out)
+        build_external(a.payloads, a.out, benign_dir=a.benign)
     elif a.cmd == "filter-payloads":
         print_filter_stats(a.payloads)
 
