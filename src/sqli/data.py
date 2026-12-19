@@ -72,18 +72,22 @@ def filter_payload_dir(
     payload_dir: str | Path,
     skip_names: tuple[str, ...] = ("NoSQL.txt", "LICENSE", "README.md"),
 ) -> dict:
-    """Đọc và lọc tất cả file .txt trong thư mục payload, trả về thống kê chi tiết."""
+    """Đọc và lọc tất cả file .txt hoặc không đuôi trong thư mục payload, trả về thống kê."""
     root = Path(payload_dir)
     kept: list[tuple[str, str]] = []
     dropped: list[tuple[str, str]] = []
     by_file: dict[str, dict[str, int]] = {}
     total_raw = 0
 
-    for path in sorted(root.rglob("*.txt")):
-        if path.name in skip_names:
+    for path in sorted(root.rglob("*")):
+        if not path.is_file() or path.name in skip_names or path.suffix not in (".txt", ""):
             continue
         rel = str(path.relative_to(root))
-        lines = [ln.strip() for ln in path.read_text(encoding="utf-8", errors="replace").splitlines() if ln.strip()]
+        lines = [
+            ln.strip()
+            for ln in path.read_text(encoding="utf-8", errors="replace").splitlines()
+            if ln.strip() and not ln.strip().startswith("#")
+        ]
         f_kept = [(ln, rel) for ln in lines if has_sql_syntax(ln)]
         f_drop = [(ln, rel) for ln in lines if not has_sql_syntax(ln)]
         kept.extend(f_kept)
@@ -97,6 +101,24 @@ def filter_payload_dir(
         "dropped": dropped,
         "by_file": by_file,
     }
+
+
+def print_filter_stats(payload_dir: str | Path) -> dict:
+    """In thống kê lọc payload: tổng trước/sau, theo file nguồn và 20 ví dụ bị loại."""
+    res = filter_payload_dir(payload_dir)
+    uniq_before = len(dict.fromkeys(p for p, _ in res["kept"] + res["dropped"]))
+    uniq_after = len(dict.fromkeys(p for p, _ in res["kept"]))
+    print(f"Tổng payload trước: {res['total_raw']} (duy nhất: {uniq_before})")
+    print(f"Tổng payload sau  : {len(res['kept'])} (duy nhất: {uniq_after})")
+    print(f"Tổng bị loại      : {len(res['dropped'])}")
+    print("\nSố bị loại theo file nguồn:")
+    for rel, st in res["by_file"].items():
+        if st["dropped"] > 0:
+            print(f"  {rel}: {st['dropped']}/{st['total']} (giữ {st['kept']})")
+    print("\n20 ví dụ bị loại:")
+    for i, (p, rel) in enumerate(res["dropped"][:20], 1):
+        print(f"  {i:2d}. [{rel}] {p!r}")
+    return res
 
 
 def read_payloads(path: str | Path) -> list[str]:
@@ -197,9 +219,13 @@ def main():
     e = sub.add_parser("external", help="tạo tập test từ danh sách payload công khai")
     e.add_argument("--payloads", default="data/raw/payloads")
     e.add_argument("--out", default="data/processed/test_external.csv")
+    fp = sub.add_parser("filter-payloads", help="lọc và in thống kê danh sách payload công khai")
+    fp.add_argument("--payloads", default="data/raw/payloads")
     a = ap.parse_args()
     if a.cmd == "external":
         build_external(a.payloads, a.out)
+    elif a.cmd == "filter-payloads":
+        print_filter_stats(a.payloads)
 
 
 if __name__ == "__main__":
