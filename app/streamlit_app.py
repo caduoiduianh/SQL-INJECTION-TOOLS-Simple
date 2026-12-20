@@ -9,6 +9,7 @@ Bản demo giao diện đã duyệt: xem docs/TASKS.md (mảng 4).
 """
 import sys
 from pathlib import Path
+from datetime import datetime
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
 
@@ -16,7 +17,7 @@ import pandas as pd  # noqa: E402
 import streamlit as st  # noqa: E402
 
 from sqli.explain import highlight_html, signals  # noqa: E402
-from sqli.model_io import load_detector  # noqa: E402
+from sqli.model_io import DEFAULT_MODEL_PATH, load_detector  # noqa: E402
 from sqli.preprocess import prepare, split_requests  # noqa: E402
 
 SAMPLES = {
@@ -33,13 +34,41 @@ HIGH = 0.75  # mức cao; sẽ định lại theo điểm số thật của mô 
 st.set_page_config(page_title="Phát hiện SQL Injection", layout="wide")
 
 
-@st.cache_resource
-def get_detector():
-    return load_detector()
+# Kiểm tra phiên bản file mô hình
+def model_version(path):
+    try:
+        info = path.stat()
+    except FileNotFoundError:
+        return None
+    return info.st_mtime_ns, info.st_size
 
 
-det = get_detector()
+# Chỉ lưu một phiên bản mô hình trong cache
+@st.cache_resource(max_entries=1)
+def get_detector(path, version):
+    return load_detector(path)
 
+
+model_path = Path(DEFAULT_MODEL_PATH)
+version = model_version(model_path)
+
+# Nạp lại mô hình khi phiên bản thay đổi
+det = get_detector(str(model_path), version)
+# Tự động kiểm tra mô hình mỗi 5 giây
+@st.fragment(run_every=5)
+def watch_model():
+    current_version = model_version(model_path)
+
+    if current_version != version:
+        st.rerun()
+
+    st.caption(
+        f"Kiểm tra mô hình lúc: {datetime.now():%H:%M:%S}"
+    )
+
+
+with st.sidebar:
+    watch_model()
 
 def level(score, thr):
     if score < thr:
@@ -67,8 +96,13 @@ st.sidebar.info(f"Ngưỡng đề xuất: {default_thr}%")
 if st.sidebar.button("Đặt lại ngưỡng đề xuất"):
     st.session_state["threshold"] = default_thr
 
-if "threshold" not in st.session_state:
+# Tự động đồng bộ ngưỡng khi thay đổi mô hình
+if (
+    "model_version" not in st.session_state
+    or st.session_state["model_version"] != version
+):
     st.session_state["threshold"] = default_thr
+    st.session_state["model_version"] = version
 
 # Điều chỉnh ngưỡng với bước nhảy 1%
 thr = st.sidebar.slider(
@@ -87,13 +121,66 @@ st.sidebar.caption(
 )
 
 tab_one, tab_file = st.tabs(["Một request", "File log"])
+# Hiển thị thông tin và giới hạn của công cụ
+st.sidebar.divider()
+
+with st.sidebar.expander("⚠️ Giới hạn của công cụ"):
+    st.markdown("""
+    **1. Phạm vi phát hiện**
+
+    Công cụ hỗ trợ phát hiện dấu hiệu SQL Injection
+    trong HTTP request và dữ liệu đầu vào.
+
+    **2. Độ chính xác**
+
+    Kết quả có thể xuất hiện hai loại sai số:
+
+    - False Positive: Cảnh báo nhầm dữ liệu bình thường.
+    - False Negative: Bỏ sót dữ liệu tấn công.
+
+    **3. Giới hạn mô hình**
+
+    Khả năng phát hiện của mô hình ML phụ thuộc vào
+    chất lượng và mức độ đa dạng của dữ liệu huấn luyện.
+
+    **4. Kỹ thuật mã hóa**
+
+    Các dữ liệu được mã hóa nhiều lớp hoặc biến đổi
+    phức tạp có thể làm giảm khả năng phát hiện.
+
+    **5. Ý nghĩa điểm nghi ngờ**
+
+    Điểm nghi ngờ phản ánh mức đánh giá của bộ phát hiện,
+    không đảm bảo xác suất tấn công thực tế.
+
+    **6. Mục đích sử dụng**
+
+    Công cụ phục vụ nghiên cứu và hỗ trợ phân tích
+    an toàn thông tin. Kết quả cần được kiểm chứng
+    trước khi đưa ra quyết định bảo mật.
+    """)
+
+    if det.is_baseline:
+        st.warning(
+            "Đang sử dụng bộ luật cơ sở. "
+            "Kết quả hiện tại chưa được đánh giá "
+            "bằng mô hình Machine Learning."
+        )
+    else:
+        st.info(f"Bộ phát hiện hiện tại: {det.name}")
 
 with tab_one:
-    st.write("Mẫu có sẵn:")
-    cols = st.columns(len(SAMPLES))
-    for c, (name, text) in zip(cols, SAMPLES.items()):
-        if c.button(name, key=f"s_{name}"):
-            st.session_state["raw"] = text
+       # Hiển thị các mẫu với bố cục tự động xuống dòng
+    st.markdown("#### Mẫu có sẵn")
+
+    with st.container(horizontal=True, gap="small"):
+        for name, text in SAMPLES.items():
+            if st.button(
+                name,
+                key=f"s_{name}",
+                help=f"Sử dụng mẫu: {name}",
+            ):
+                st.session_state["raw"] = text
     st.session_state.setdefault("raw", SAMPLES["SQLi cơ bản"])
     raw = st.text_area("Dán HTTP request thô, hoặc chỉ một đoạn tham số / payload",
                        key="raw", height=220)
