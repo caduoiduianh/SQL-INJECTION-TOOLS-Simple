@@ -83,7 +83,7 @@ def filter_payload_dir(
     for path in sorted(root.rglob("*")):
         if not path.is_file() or path.name in skip_names or path.suffix not in (".txt", ""):
             continue
-        rel = str(path.relative_to(root))
+        rel = path.relative_to(root).as_posix()
         lines = [
             ln.strip()
             for ln in path.read_text(encoding="utf-8", errors="replace").splitlines()
