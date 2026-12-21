@@ -1,0 +1,128 @@
+{
+  "caps": {
+    "-1": 20000,
+    "0": 60000,
+    "1": 60000
+  },
+  "dedup": {
+    "by_label_out": {
+      "-1": 28748,
+      "0": 78425,
+      "1": 54385
+    },
+    "by_source_in": {
+      "csic2010": 82284,
+      "hardneg": 4640,
+      "httpparams": 31067,
+      "sqli_aug": 1820,
+      "srbh2020": 145597
+    },
+    "by_source_out": {
+      "csic2010": 26362,
+      "hardneg": 4640,
+      "httpparams": 31037,
+      "sqli_aug": 1820,
+      "srbh2020": 97699
+    },
+    "cluster_thr": 0.7,
+    "clusters": 61118,
+    "exact_removed": 61909,
+    "input": 265408,
+    "label_conflict_removed": 13210,
+    "largest_cluster_share": 0.0793,
+    "largest_clusters": [
+      12806,
+      2438,
+      2223,
+      1805,
+      1709
+    ],
+    "near_label_conflict_removed": 7217,
+    "near_removed": 21514,
+    "near_thr": 0.9,
+    "output": 161558,
+    "removed_total": 103850
+  },
+  "files": {
+    "other_attack.jsonl": "b9fd7f035832838e7f164000e683ae59afa47d13f1d4aad600ac88f920a82399",
+    "test.jsonl": "077d14d1b062187fcce8b665e2eea73b2092313c69b7a6065fa48b6aa5201f2c",
+    "train.jsonl": "dfbc8e499d2d2d83785fae4aa4db8dd56b6f5bef715a3af81536572b5574f077",
+    "val.jsonl": "b87679334e3fe5f731b1cd236166ed56c14c4c821fb0b64530e106a9a51c5a56"
+  },
+  "loaders": {
+    "csic2010": {
+      "cap": {
+        "-1": {
+          "after": 20000,
+          "before": 22567
+        },
+        "0": {
+          "after": 60000,
+          "before": 72000
+        },
+        "1": {
+          "after": 2284,
+          "before": 2284
+        }
+      },
+      "loader": {
+        "anomalousTrafficTest.txt:label=-1": 22567,
+        "anomalousTrafficTest.txt:label=1": 2284,
+        "normalTrafficTest.txt:label=0": 36000,
+        "normalTrafficTraining.txt:label=0": 36000,
+        "skipped_bad_target": 214
+      }
+    },
+    "hardneg": {
+      "loaded": 4640
+    },
+    "httpparams": {
+      "loaded": 31067
+    },
+    "sqli_aug": {
+      "loaded": 1820
+    },
+    "srbh2020": {
+      "loader": {
+        "caps": {
+          "-1": 20000,
+          "0": 60000,
+          "1": 60000
+        },
+        "conflict_representatives_preserved": 5597,
+        "conflicting_keys": 2724,
+        "exact_dup_skipped": 432587,
+        "kept_label=-1": 21058,
+        "kept_label=0": 62623,
+        "kept_label=1": 61916,
+        "rows": 907815,
+        "skipped_malformed": 468,
+        "unique_label=-1": 111143,
+        "unique_label=0": 128567,
+        "unique_label=1": 235050
+      }
+    }
+  },
+  "scrubbed": true,
+  "seed": 42,
+  "split": {
+    "test": {
+      "benign": 15681,
+      "n": 26555,
+      "sqli": 10874,
+      "sqli_rate": 0.4095
+    },
+    "train": {
+      "benign": 47060,
+      "n": 79694,
+      "sqli": 32634,
+      "sqli_rate": 0.4095
+    },
+    "val": {
+      "benign": 15684,
+      "n": 26561,
+      "sqli": 10877,
+      "sqli_rate": 0.4095
+    }
+  }
+}
