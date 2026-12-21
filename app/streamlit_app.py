@@ -29,7 +29,7 @@ SAMPLES = {
     "Lách bằng mã hóa": "GET /search?q=1%2527%2520UN/**/ION%2520SEL/**/ECT%2520NULL-- HTTP/1.1\nHost: shop.example.com",
     "Mẫu khó": "POST /login HTTP/1.1\nHost: shop.example.com\nContent-Type: application/x-www-form-urlencoded\n\nusername=admin%27--&password=x",
 }
-HIGH = 0.75  # mức cao; sẽ định lại theo điểm số thật của mô hình
+HIGH = 0.75  # mức cao; sẽ định lại theo điểm số thật của mô hình  # TODO #13: chốt sau khi có mô hình cuối (#12)
 
 st.set_page_config(
     page_title="SQLi Detection | Security Dashboard",
@@ -180,7 +180,7 @@ else:
     )
 
 # Ngưỡng mặc định của bộ phát hiện
-default_thr = int(round(min(max(det.threshold, 0.05), 0.95) * 100))
+default_thr = int(round(min(max(det.threshold, 0.01), 0.95) * 100))
 
 # Cấu hình sidebar
 st.sidebar.header("Cấu hình phát hiện")
@@ -211,7 +211,7 @@ def reset_threshold():
 # Thanh điều chỉnh ngưỡng
 thr = st.sidebar.slider(
     "Ngưỡng cảnh báo (%)",
-    min_value=5,
+    min_value=1,
     max_value=95,
     step=1,
     format="%d%%",
@@ -248,6 +248,10 @@ with st.sidebar.expander("⚠️ Giới hạn của công cụ"):
     Công cụ hỗ trợ phát hiện dấu hiệu SQL Injection
     trong HTTP request và dữ liệu đầu vào.
 
+    Chỉ kiểm tra đường dẫn, tham số, body và giá trị Cookie.
+    **Không** kiểm tra các header khác (User-Agent, Referer...),
+    nên SQL Injection nằm trong các header đó sẽ bị bỏ sót.
+
     **2. Độ chính xác**
 
     Kết quả có thể xuất hiện hai loại sai số:
@@ -259,6 +263,10 @@ with st.sidebar.expander("⚠️ Giới hạn của công cụ"):
 
     Khả năng phát hiện của mô hình ML phụ thuộc vào
     chất lượng và mức độ đa dạng của dữ liệu huấn luyện.
+
+    Đoạn code SQL hợp lệ do người dùng gửi (ví dụ câu hỏi
+    hoặc bài tập SQL) sẽ bị **báo nhầm** là tấn công, vì nội
+    dung giống hệt SQL Injection.
 
     **4. Kỹ thuật mã hóa**
 
