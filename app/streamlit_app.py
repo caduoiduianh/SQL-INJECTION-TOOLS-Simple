@@ -9,6 +9,7 @@ Bản demo giao diện đã duyệt: xem docs/TASKS.md (mảng 4).
 """
 import sys
 from pathlib import Path
+from datetime import datetime
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
 
@@ -16,7 +17,7 @@ import pandas as pd  # noqa: E402
 import streamlit as st  # noqa: E402
 
 from sqli.explain import highlight_html, signals  # noqa: E402
-from sqli.model_io import load_detector  # noqa: E402
+from sqli.model_io import DEFAULT_MODEL_PATH, load_detector  # noqa: E402
 from sqli.preprocess import prepare, split_requests  # noqa: E402
 
 SAMPLES = {
@@ -28,17 +29,124 @@ SAMPLES = {
     "Lách bằng mã hóa": "GET /search?q=1%2527%2520UN/**/ION%2520SEL/**/ECT%2520NULL-- HTTP/1.1\nHost: shop.example.com",
     "Mẫu khó": "POST /login HTTP/1.1\nHost: shop.example.com\nContent-Type: application/x-www-form-urlencoded\n\nusername=admin%27--&password=x",
 }
-HIGH = 0.75  # mức cao; sẽ định lại theo điểm số thật của mô hình
+HIGH = 0.75  # mức cao; sẽ định lại theo điểm số thật của mô hình  # TODO #13: chốt sau khi có mô hình cuối (#12)
 
-st.set_page_config(page_title="Phát hiện SQL Injection", layout="wide")
+st.set_page_config(
+    page_title="SQLi Detection | Security Dashboard",
+    page_icon="🛡️",
+    layout="wide",
+    initial_sidebar_state="expanded",
+)
+# Thiết lập giao diện tổng thể
+st.markdown("""
+<style>
+    /* Khoảng cách nội dung chính */
+    .block-container {
+        padding-top: 3.5rem;
+        padding-bottom: 2rem;
+        max-width: 1500px;
+    }
+
+    /* Tiêu đề chính */
+    .dashboard-title {
+        font-size: clamp(24px, 2.5vw, 34px);
+        font-weight: 700;
+        line-height: 1.3;
+        margin-bottom: 6px;
+    }
+
+    /* Mô tả đề tài */
+    .dashboard-subtitle {
+        font-size: 15px;
+        opacity: 0.75;
+        line-height: 1.6;
+        margin-bottom: 18px;
+    }
+
+    /* Nút chức năng */
+    div.stButton > button {
+        border-radius: 8px;
+        font-weight: 500;
+        transition: border-color 0.2s ease;
+    }
+
+    div.stButton > button:hover {
+        border-color: #3B82F6;
+    }
+
+    /* Khung nhập dữ liệu */
+    .stTextArea textarea {
+        font-family: Consolas, monospace;
+        font-size: 14px;
+        line-height: 1.6;
+    }
+
+    /* Thẻ thống kê */
+    /* Thẻ thống kê */
+[data-testid="stMetric"] {
+    background: rgba(128, 128, 128, 0.06);
+    border: 1px solid rgba(128, 128, 128, 0.22);
+    border-radius: 14px;
+    padding: 18px;
+    transition: border-color 0.2s ease;
+}
+
+/* Hiệu ứng khi đưa chuột vào */
+[data-testid="stMetric"]:hover {
+    border-color: #3B82F6;
+}
+
+/* Tiêu đề thẻ */
+[data-testid="stMetricLabel"] p {
+    font-size: 14px;
+    font-weight: 500;
+}
+
+/* Giá trị thống kê */
+[data-testid="stMetricValue"] {
+    font-size: clamp(20px, 2vw, 30px);
+    font-weight: 700;
+}
+
+    /* Khoảng cách sidebar */
+    [data-testid="stSidebar"] .stMarkdown p {
+        line-height: 1.55;
+    }
+</style>
+""", unsafe_allow_html=True)
+
+# Kiểm tra phiên bản file mô hình
+def model_version(path):
+    try:
+        info = path.stat()
+    except FileNotFoundError:
+        return None
+    return info.st_mtime_ns, info.st_size
 
 
-@st.cache_resource
-def get_detector():
-    return load_detector()
+# Chỉ lưu một phiên bản mô hình trong cache
+@st.cache_resource(max_entries=1)
+def get_detector(path, version):
+    return load_detector(path)
 
 
-det = get_detector()
+model_path = Path(DEFAULT_MODEL_PATH)
+version = model_version(model_path)
+
+# Nạp lại mô hình khi phiên bản thay đổi
+det = get_detector(str(model_path), version)
+# Tự động kiểm tra mô hình mỗi 5 giây
+@st.fragment(run_every=5)
+def watch_model():
+    current_version = model_version(model_path)
+
+    if current_version != version:
+        st.rerun()
+
+    st.caption(
+        f"Kiểm tra mô hình lúc: {datetime.now():%H:%M:%S}"
+    )
+
 
 
 def level(score, thr):
@@ -47,41 +155,323 @@ def level(score, thr):
     return ("Nghi SQLi, mức cao", "bad") if score >= HIGH else ("Nghi SQLi, mức trung bình", "warn")
 
 
-st.title("Phát hiện SQL Injection trong HTTP request")
-st.caption("Nghiên cứu và xây dựng công cụ phát hiện SQL Injection bằng Machine Learning")
-if det.is_baseline:
-    st.warning("Chưa có file mô hình (models/xgb_sqli.joblib). Đang dùng baseline luật, "
-               "chưa phải mô hình ML. Huấn luyện bằng: python -m sqli.train train-xgb")
-else:
-    st.info(f"Đang dùng: {det.name}")
+# Tiêu đề dashboard
+st.markdown("""
+<div class="dashboard-title">
+    Phát hiện SQL Injection
+</div>
 
-default_thr = int(round(min(max(det.threshold, 0.05), 0.95) * 100))
-thr = st.sidebar.slider("Ngưỡng cảnh báo (%)", 5, 95, default_thr) / 100
-st.sidebar.caption("Hạ ngưỡng: bắt nhiều tấn công hơn, báo nhầm nhiều hơn. Nâng ngưỡng: ngược lại.")
+<div class="dashboard-subtitle">
+    Hệ thống phân tích HTTP request và phát hiện dấu hiệu
+    SQL Injection bằng Machine Learning
+</div>
+""", unsafe_allow_html=True)
+# Trạng thái bộ phát hiện
+if det.is_baseline:
+    st.warning(
+        "**Chế độ Baseline** — Đang sử dụng bộ luật cơ sở. "
+        "Chưa nạp mô hình Machine Learning.",
+        icon="⚠️",
+    )
+else:
+    st.success(
+        f"**Mô hình đang hoạt động** — {det.name}",
+        icon="✅",
+    )
+
+# Ngưỡng mặc định của bộ phát hiện
+default_thr = int(round(min(max(det.threshold, 0.01), 0.95) * 100))
+
+# Cấu hình sidebar
+st.sidebar.header("Cấu hình phát hiện")
+
+# Trạng thái bộ phát hiện
+if det.is_baseline:
+    st.sidebar.caption("Bộ phát hiện: Baseline luật")
+else:
+    st.sidebar.caption(f"Bộ phát hiện: {det.name}")
+
+# Hiển thị ngưỡng đề xuất
+st.sidebar.info(f"Ngưỡng đề xuất: **{default_thr}%**")
+
+# Đồng bộ ngưỡng khi mô hình thay đổi
+if (
+    "model_version" not in st.session_state
+    or st.session_state["model_version"] != version
+):
+    st.session_state["threshold"] = default_thr
+    st.session_state["model_version"] = version
+
+
+# Hàm đặt lại ngưỡng
+def reset_threshold():
+    st.session_state["threshold"] = default_thr
+
+
+# Thanh điều chỉnh ngưỡng
+thr = st.sidebar.slider(
+    "Ngưỡng cảnh báo (%)",
+    min_value=1,
+    max_value=95,
+    step=1,
+    format="%d%%",
+    key="threshold",
+) / 100
+
+# Nút đặt lại ngưỡng
+st.sidebar.button(
+    "↺ Đặt lại ngưỡng đề xuất",
+    on_click=reset_threshold,
+    width="stretch",
+)
+
+# Giải thích ngưỡng
+with st.sidebar.expander("Giải thích ngưỡng"):
+    st.markdown("""
+    **Ngưỡng thấp**
+    - Tăng độ nhạy phát hiện.
+    - Có thể tăng cảnh báo nhầm.
+
+    **Ngưỡng cao**
+    - Giảm cảnh báo nhầm.
+    - Có thể bỏ sót tấn công.
+    """)
 
 tab_one, tab_file = st.tabs(["Một request", "File log"])
+# Hiển thị thông tin và giới hạn của công cụ
 
+
+with st.sidebar.expander("⚠️ Giới hạn của công cụ"):
+    st.markdown("""
+    **1. Phạm vi phát hiện**
+
+    Công cụ hỗ trợ phát hiện dấu hiệu SQL Injection
+    trong HTTP request và dữ liệu đầu vào.
+
+    Chỉ kiểm tra đường dẫn, tham số, body và giá trị Cookie.
+    **Không** kiểm tra các header khác (User-Agent, Referer...),
+    nên SQL Injection nằm trong các header đó sẽ bị bỏ sót.
+
+    **2. Độ chính xác**
+
+    Kết quả có thể xuất hiện hai loại sai số:
+
+    - False Positive: Cảnh báo nhầm dữ liệu bình thường.
+    - False Negative: Bỏ sót dữ liệu tấn công.
+
+    **3. Giới hạn mô hình**
+
+    Khả năng phát hiện của mô hình ML phụ thuộc vào
+    chất lượng và mức độ đa dạng của dữ liệu huấn luyện.
+
+    Đoạn code SQL hợp lệ do người dùng gửi (ví dụ câu hỏi
+    hoặc bài tập SQL) sẽ bị **báo nhầm** là tấn công, vì nội
+    dung giống hệt SQL Injection.
+
+    **4. Kỹ thuật mã hóa**
+
+    Các dữ liệu được mã hóa nhiều lớp hoặc biến đổi
+    phức tạp có thể làm giảm khả năng phát hiện.
+
+    **5. Ý nghĩa điểm nghi ngờ**
+
+    Điểm nghi ngờ phản ánh mức đánh giá của bộ phát hiện,
+    không đảm bảo xác suất tấn công thực tế.
+
+    **6. Mục đích sử dụng**
+
+    Công cụ phục vụ nghiên cứu và hỗ trợ phân tích
+    an toàn thông tin. Kết quả cần được kiểm chứng
+    trước khi đưa ra quyết định bảo mật.
+    """)
+
+    if det.is_baseline:
+        st.warning(
+            "Đang sử dụng bộ luật cơ sở. "
+            "Kết quả hiện tại chưa được đánh giá "
+            "bằng mô hình Machine Learning."
+        )
+    else:
+        st.info(f"Bộ phát hiện hiện tại: {det.name}")
+# Thông tin cập nhật hệ thống
+with st.sidebar:
+    st.divider()
+    watch_model()
+    st.caption("Tự động kiểm tra mỗi 5 giây")
 with tab_one:
-    st.write("Mẫu có sẵn:")
-    cols = st.columns(len(SAMPLES))
-    for c, (name, text) in zip(cols, SAMPLES.items()):
-        if c.button(name, key=f"s_{name}"):
-            st.session_state["raw"] = text
+       # Hiển thị các mẫu với bố cục tự động xuống dòng
+    st.markdown("#### Mẫu có sẵn")
+
+    with st.container(horizontal=True, gap="small"):
+        for name, text in SAMPLES.items():
+            if st.button(
+                name,
+                key=f"s_{name}",
+                help=f"Sử dụng mẫu: {name}",
+            ):
+                st.session_state["raw"] = text
+    # Khởi tạo nội dung mặc định
     st.session_state.setdefault("raw", SAMPLES["SQLi cơ bản"])
-    raw = st.text_area("Dán HTTP request thô, hoặc chỉ một đoạn tham số / payload",
-                       key="raw", height=220)
+
+    # Các chức năng hỗ trợ nhập liệu
+    def clear_input():
+        st.session_state["raw"] = ""
+
+    def reset_input():
+        st.session_state["raw"] = SAMPLES["SQLi cơ bản"]
+
+    st.markdown("#### Dữ liệu đầu vào")
+
+    with st.container(horizontal=True, gap="small"):
+        st.button(
+            "Xóa nội dung",
+            on_click=clear_input,
+            key="clear_input",
+        )
+
+        st.button(
+            "Khôi phục mẫu",
+            on_click=reset_input,
+            key="reset_input",
+        )
+
+    # Khung nhập HTTP request
+    raw = st.text_area(
+        "HTTP Request / Payload",
+        key="raw",
+        height=180,
+        placeholder="Dán HTTP request hoặc dữ liệu cần phân tích...",
+        label_visibility="collapsed",
+    )
+
+    # Thống kê dữ liệu đầu vào
+    char_count = len(raw)
+    line_count = raw.count("\n") + 1 if raw else 0
+
+    st.caption(
+        f"Số ký tự: {char_count:,}  •  "
+        f"Số dòng: {line_count}"
+    )
+
+    if not raw.strip():
+        st.info("Nhập dữ liệu hoặc chọn một mẫu để bắt đầu phân tích.")
     if raw.strip():
+                # Tính điểm và phân loại
         score = float(det.score([raw])[0])
         label, kind = level(score, thr)
         pct = round(score * 100)
-        {"ok": st.success, "warn": st.warning, "bad": st.error}[kind](
-            f"**{label}** · điểm nghi ngờ {pct}% · ngưỡng {round(thr * 100)}%")
+        threshold_pct = round(thr * 100)
+
+        # Xác định mức cảnh báo
+        risk_levels = {
+            "ok": "Bình thường",
+            "warn": "Trung bình",
+            "bad": "Cao",
+        }
+
+        risk_level = risk_levels[kind]
+
+        # Khu vực kết quả phân tích
+        st.markdown("### Kết quả phân tích")
+
+        col1, col2, col3 = st.columns(3)
+
+        with col1:
+            st.metric(
+                label="Điểm nghi ngờ",
+                value=f"{pct}%",
+                help="Điểm nghi ngờ do bộ phát hiện trả về.",
+            )
+
+        with col2:
+            st.metric(
+                label="Ngưỡng cảnh báo",
+                value=f"{threshold_pct}%",
+                help="Ngưỡng đang được sử dụng để phân loại.",
+            )
+
+        with col3:
+            st.metric(
+                label="Mức cảnh báo",
+                value=risk_level,
+                help="Mức cảnh báo dựa trên điểm và ngưỡng.",
+            )
+
+        # Thanh biểu diễn điểm nghi ngờ
         st.progress(min(max(score, 0.0), 1.0))
+
+        # Hiển thị kết luận theo mức cảnh báo
+        if kind == "bad":
+            st.error(
+                "**Cảnh báo cao** — Phát hiện dấu hiệu "
+                "SQL Injection đáng nghi trong yêu cầu.",
+                icon="🚨",
+            )
+
+        elif kind == "warn":
+            st.warning(
+                "**Cảnh báo trung bình** — Yêu cầu có "
+                "dấu hiệu bất thường, cần kiểm tra thêm.",
+                icon="⚠️",
+            )
+
+        else:
+            st.success(
+                "**Bình thường** — Điểm nghi ngờ "
+                "thấp hơn ngưỡng cảnh báo.",
+                icon="✅",
+            )
+                # Phân tích và đánh dấu dữ liệu
         html_text, layers = highlight_html(raw)
-        st.markdown("**Phần được phân tích**" + (f" (đã giải mã {layers} lớp)" if layers else ""))
-        st.markdown(f'<pre style="white-space:pre-wrap;overflow-wrap:anywhere">{html_text}</pre>',
-                    unsafe_allow_html=True)
-        st.caption("Đỏ: mẫu tấn công. Vàng: ký tự / từ khóa cần chú ý.")
+
+        st.divider()
+        st.markdown("#### Phân tích chi tiết")
+
+        if layers > 0:
+            st.caption(f"Đã giải mã {layers} lớp mã hóa")
+        else:
+            st.caption("Dữ liệu không cần giải mã")
+
+        # Khung hiển thị kết quả
+        st.markdown(
+            f"""
+            <div style="
+                background: rgba(128,128,128,0.07);
+                border: 1px solid rgba(128,128,128,0.25);
+                border-radius: 12px;
+                padding: 18px;
+                font-family: Consolas, monospace;
+                font-size: 15px;
+                line-height: 1.8;
+                white-space: pre-wrap;
+                overflow-wrap: anywhere;
+            ">{html_text}</div>
+            """,
+            unsafe_allow_html=True,
+        )
+
+        # Chú thích màu sắc
+        st.markdown(
+            """
+            <div style="
+                display: flex;
+                flex-wrap: wrap;
+                gap: 18px;
+                font-size: 13px;
+                margin-top: 8px;
+            ">
+                <span>
+                    <span style="color:#FF7875;">■</span>
+                    Dấu hiệu tấn công
+                </span>
+                <span>
+                    <span style="color:#E5AD22;">■</span>
+                    Ký tự hoặc từ khóa cần chú ý
+                </span>
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
         sig = signals(raw)
         st.markdown("**Dấu hiệu phát hiện**")
         if sig:

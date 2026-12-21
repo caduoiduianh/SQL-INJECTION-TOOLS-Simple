@@ -65,9 +65,15 @@ def highlight_html(raw: str) -> tuple[str, int]:
             j += 1
         part = html.escape(s[i:j])
         if lv[i] == 2:
-            out.append(f'<mark style="background:#FFC9C3;color:inherit">{part}</mark>')
+            out.append(
+                f'<mark style="background:#FFC9C3;color:#1A1A1A;'
+                f'font-weight:700;border-radius:4px;">{part}</mark>'
+            )
         elif lv[i] == 1:
-            out.append(f'<mark style="background:#FFEBB5;color:inherit">{part}</mark>')
+            out.append(
+                f'<mark style="background:#FFEBB5;color:#1A1A1A;'
+                f'font-weight:600;border-radius:4px;">{part}</mark>'
+            )
         else:
             out.append(part)
         i = j
