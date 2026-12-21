@@ -1,0 +1,19 @@
+# Mục lục kết quả (`results/`)
+
+Quy tắc (quyết định #22): mỗi lần chạy lại thì **thêm file mới, tên có mã commit**, không ghi đè file cũ. Ghi đường dẫn file vào issue liên quan.
+
+| File | Nội dung | Trạng thái |
+|---|---|---|
+| `compare_5b703f7.csv` / `.log` | So sánh 4 mô hình × 3 cấu hình đặc trưng, theo nguồn và external (18/12) | **Dùng** cho mô hình ML. Dòng baseline và dòng external đã cũ (xem dưới) |
+| `baseline_0767c35.csv` | Baseline luật, ngưỡng chọn trên val (sau PR #34) | **Dùng** thay dòng baseline trong `compare_5b703f7.csv` |
+| `compare_cu_17-12_1114.csv` | So sánh trước khi thêm SR-BH, hardneg, sqli_aug | Cũ, chỉ để đối chiếu trước/sau |
+| `xgb_AB_17-12_1232.json` | Mô hình XGBoost AB hiện tại: ngưỡng 0,0348, kết quả test | **Dùng** (tái tạo được giống hệt từng byte, 21/12) |
+| `stress_v2.md` | Chấm bộ stress 100k (`data/stress/bo_100k_v2.csv`) | **Dùng** |
+| `stress_v2_check.md` | Chạy lại `stress_v2` để kiểm tra tái lập | Khớp `stress_v2.md` |
+| `stress_v1.md` | Bộ stress bản 1 | Cũ, chỉ để so v1/v2 |
+| `external_v2.md` | Tập external có nhãn 0 (quyết định #21) | **Dùng** |
+| `external_moi_vs_cu.md` | So tập external mới với cũ | Lịch sử (#18) |
+| `fresh_setup_report.md` | Cài đặt và chạy lại từ đầu trên máy sạch (19/12) | Tham khảo cho #14 |
+| `khung_bao_cao_tong_ket.md` | Khung báo cáo tổng kết | Đang dùng (#23) |
+
+Chỉ số `recall_at_fpr` trong các file CSV là số tham khảo (oracle, ngưỡng chọn lại trên chính tập đó). Không đưa vào bảng kết quả chính.
