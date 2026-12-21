@@ -48,10 +48,10 @@ Luật gán nhãn CSIC chỉ đánh dấu những request nó nhận ra là SQLi
 3. Rà 50 mẫu nhãn 1 và 50 mẫu nhãn 0 của SR-BH, theo phép thử ở mục 2 của `quy_tac_gan_nhan.md`.
 4. Rà 50 mẫu CSIC trong `other_attack.jsonl`: có SQLi nào bị luật bỏ sót không.
 5. Rà lại HttpParams trên bản vừa dựng (bản 18/12 là bản v0 khác).
-6. Ghi kết quả vào `results/kiem_tay_nhan.md`: số rà, số nghi sai, tỉ lệ kèm cận trên (0/50 → dưới ~6%), seed lấy mẫu, danh sách ID nghi sai.
-7. Dọn nhánh: bỏ thư mục `sandbox/R1/SQL-INJECTION-data/` (repo chỉ giữ một bản `src/sqlidata`), trả `.gitignore` về như main (chỉ giữ dòng `!results/kiem_tay_nhan.md`), sửa link quy tắc trỏ về `docs/du-lieu/quy_tac_gan_nhan.md`.
-8. Đưa câu hỏi "dấu backtick đứng sau con số (ví dụ `keyword=2026` kèm một backtick) có tính là dò tìm không" vào issue #4.
-9. Mở PR, dòng đầu ghi `Closes #5`.
+6. Kết quả rà nằm ở `docs/du-lieu/kiem_tay_nhan.md` (PR #31, nhánh `long/5-kiem-tay-nhan`): thêm phần SR-BH vào đó (số rà, số nghi sai, tỉ lệ kèm cận trên, seed, danh sách ID nghi sai).
+7. Câu backtick đã chốt ở #4 (Câu 4): tính là SQLi dò tìm. Cập nhật `docs/du-lieu/quy_tac_gan_nhan.md` theo 4 câu đã chốt, có thể gộp vào PR #31.
+8. Ghi giấy phép CSIC 2010 vào bảng nguồn trong `data/README.md` (chuyển từ #18).
+9. Push lên nhánh `long/5-kiem-tay-nhan`, đổi mô tả PR #31 thành `Closes #5`.
 
 | Mục | Nội dung |
 |---|---|
