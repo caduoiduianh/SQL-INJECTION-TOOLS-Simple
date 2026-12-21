@@ -1,7 +1,7 @@
 # Việc cần làm theo từng người
 
 > Cập nhật 18/12/2026. Thay bản phân công nháp ngày 17/12.
-> Hướng dẫn chi tiết từng bước nằm trong `docs/giao-viec/`: `00_Ke_hoach_tong.md` cho cả nhóm, `01`–`04` cho từng người. Bản Word cùng nội dung nằm cạnh, cùng tên đuôi `.docx`.
+> Hướng dẫn chi tiết từng bước nằm trong `docs/giao-viec/`: `00_Ke_hoach_tong.md` cho cả nhóm, `01`–`04` cho từng người. Trạng thái mới nhất xem trên issue của từng việc.
 
 ## Lịch
 
@@ -21,7 +21,7 @@
 | Long | #7 | Tập vàng ~600 mẫu gán tay | 29/12 | Linh chấm trên tập vàng 30/12 |
 | Cường | #8 | So sánh đặc trưng A/B/AB, chọn cấu hình TF-IDF | 23/12 | Cường làm #9 trên cấu hình này |
 | Cường | #9 | Giảm báo nhầm: ký hiệu, mật khẩu, dấu nháy, từ khóa SQL; SQLi trong cookie | 27/12 | Đóng băng 28/12; Linh và Duy Anh chờ |
-| Cường | #13 | Giao diện: ngưỡng từ 1%, ngưỡng đề xuất, tự nạp lại mô hình | 30/12 | Duy Anh ghép mô hình cuối 31/12 |
+| Cường | #13 | Giao diện: ngưỡng từ 1%, ngưỡng đề xuất, tự nạp lại mô hình | Xong 21/12 (PR #30) | Duy Anh ghép mô hình cuối 31/12 |
 | Linh | #11 | Bản 1: đọc hiểu bảng so sánh chạy lại ngày 18/12 | 22/12 |  |
 | Linh | #10 | Sửa cách chọn ngưỡng (val 2% nhưng test 5%) | 26/12 | Duy Anh dùng cho mô hình cuối |
 | Linh | #11 | Bản cuối: so sánh nhiều seed, biểu đồ, kết luận chọn mô hình | 30/12 | Chờ đóng băng 28/12 và tập vàng 29/12 |

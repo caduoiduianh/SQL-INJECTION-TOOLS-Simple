@@ -1,6 +1,6 @@
 """Read-only leakage audit. No model fitting, relabeling, grouping or split changes.
 
-python -m sqlidata.leakage_audit --input-dir data/processed --output docs/R1-DATA-02.json
+python -m sqlidata.leakage_audit --input-dir data/processed --output docs/du-lieu/R1-DATA-02.json
 Only aggregate counts and source-file/line references are exported, never values,
 parameter names, raw requests or content fingerprints. Thresholds are audit
 constants declared in Config, not learned from any split.

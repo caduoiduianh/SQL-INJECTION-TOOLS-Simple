@@ -1,18 +1,37 @@
-"""Thước đo đã chốt: Recall, F1, FPR, ROC-AUC, Recall tại FPR <= 2%.
+"""Thước đo đã chốt: Recall, F1, FPR, ROC-AUC, PR-AUC, Recall tại FPR <= 2%.
 
-Mục tiêu MVP: Recall >= 95%, F1 >= 0.95, FPR <= 2% trên tập test giữ riêng.
+Mục tiêu MVP: Recall >= 95%, F1 >= 0.95, FPR <= 2% trên tập test giữ riêng,
+tại ngưỡng chọn trên VALIDATION rồi giữ cố định.
+
+``recall_at_fpr`` là chỉ số tham khảo (oracle): ngưỡng được chọn lại trên chính
+tập đang chấm, nên KHÔNG phải recall đạt được khi triển khai. So sánh mô hình
+dùng ``recall`` và ``fpr`` tại ``threshold``.
 """
 from __future__ import annotations
 
 import numpy as np
-from sklearn.metrics import roc_auc_score, roc_curve
+from sklearn.metrics import average_precision_score, roc_auc_score, roc_curve
 
 TARGETS = {"recall": 0.95, "f1": 0.95, "fpr": 0.02}
 
 
+def _arrays(y_true, scores):
+    y = np.asarray(y_true)
+    s = np.asarray(scores, dtype=float)
+    if y.ndim != 1 or s.ndim != 1 or len(y) != len(s) or not len(y):
+        raise ValueError("Nhãn và điểm phải là mảng 1 chiều, cùng độ dài, không rỗng")
+    if not np.all(np.isin(y, [0, 1])):
+        raise ValueError("Nhãn chỉ được là 0 hoặc 1")
+    if not np.all(np.isfinite(s)):
+        raise ValueError("Điểm phải là số hữu hạn (không NaN/Inf)")
+    return y.astype(int), s
+
+
 def metrics_at(y_true, scores, threshold: float) -> dict:
-    y = np.asarray(y_true).astype(int)
-    pred = (np.asarray(scores) >= threshold).astype(int)
+    y, s = _arrays(y_true, scores)
+    if np.isnan(threshold):
+        raise ValueError("Ngưỡng không được là NaN")
+    pred = (s >= threshold).astype(int)
     tp = int(((pred == 1) & (y == 1)).sum())
     fp = int(((pred == 1) & (y == 0)).sum())
     tn = int(((pred == 0) & (y == 0)).sum())
@@ -26,34 +45,44 @@ def metrics_at(y_true, scores, threshold: float) -> dict:
 
 
 def auc(y_true, scores) -> float:
-    y = np.asarray(y_true)
-    if len(set(y.tolist())) < 2:
-        return float("nan")
-    return float(roc_auc_score(y, scores))
+    y, s = _arrays(y_true, scores)
+    return float(roc_auc_score(y, s)) if len(np.unique(y)) == 2 else float("nan")
 
 
 def best_threshold_at_fpr(y_true, scores, max_fpr: float = 0.02) -> float:
-    """Ngưỡng cho Recall cao nhất mà FPR vẫn <= max_fpr.
+    """Ngưỡng cho Recall cao nhất mà FPR vẫn <= max_fpr. Chỉ dùng trên VALIDATION.
 
-    Dùng trên tập VALIDATION để chọn ngưỡng, rồi áp ngưỡng đó lên tập test.
+    Hòa thì ưu tiên FPR thấp hơn, rồi ngưỡng cao hơn. Nếu không có ngưỡng nào
+    cảnh báo được mà vẫn giữ FPR, trả về số ngay trên max(score), để cả điểm
+    đúng bằng 1.0 cũng không bị cảnh báo.
     """
-    y = np.asarray(y_true)
-    fpr, tpr, thr = roc_curve(y, scores)
-    ok = np.where(fpr <= max_fpr)[0]
-    i = ok[np.argmax(tpr[ok])]
-    t = float(thr[i])
-    return 1.0 if np.isinf(t) else t
+    y, s = _arrays(y_true, scores)
+    if len(np.unique(y)) != 2:
+        raise ValueError("Chọn ngưỡng cần validation có đủ cả hai lớp (both classes)")
+    if not 0 <= max_fpr <= 1:
+        raise ValueError("max_fpr phải nằm trong [0, 1]")
+    fpr, tpr, thr = roc_curve(y, s, drop_intermediate=False)
+    possible = np.flatnonzero(fpr <= max_fpr + 1e-12)
+    # Ưu tiên TPR cao nhất, rồi FPR thấp nhất, rồi ngưỡng cao nhất.
+    idx = min(possible, key=lambda i: (-tpr[i], fpr[i], -thr[i]))
+    chosen = float(thr[idx])
+    if np.isinf(chosen):
+        return float(np.nextafter(s.max(), np.inf))
+    return chosen
 
 
 def report(y_true, scores, threshold: float = 0.5, max_fpr: float = 0.02) -> dict:
-    """Báo cáo đầy đủ tại một ngưỡng, kèm ROC-AUC và Recall tại FPR <= max_fpr."""
-    r = metrics_at(y_true, scores, threshold)
-    r["roc_auc"] = auc(y_true, scores)
-    if len(set(np.asarray(y_true).tolist())) < 2:  # chỉ một lớp: không có đường ROC
-        r["recall_at_fpr"] = float("nan")
-        return r
-    t = best_threshold_at_fpr(y_true, scores, max_fpr)
-    r["recall_at_fpr"] = metrics_at(y_true, scores, t)["recall"]
+    """Báo cáo tại một ngưỡng cố định, kèm ROC-AUC, PR-AUC và recall_at_fpr.
+
+    ``recall_at_fpr`` chọn lại ngưỡng trên chính tập này (oracle), giữ lại để
+    so với kết quả cũ. Không dùng nó để chọn ngưỡng hay chọn mô hình.
+    """
+    y, s = _arrays(y_true, scores)
+    r = metrics_at(y, s, threshold)
+    r["roc_auc"] = auc(y, s)
+    r["pr_auc"] = float(average_precision_score(y, s)) if len(np.unique(y)) == 2 else float("nan")
+    r["recall_at_fpr"] = (metrics_at(y, s, best_threshold_at_fpr(y, s, max_fpr))["recall"]
+                          if len(np.unique(y)) == 2 else float("nan"))
     return r
 
 

@@ -1,7 +1,7 @@
 # Khung báo cáo tổng kết đề tài
 
 > **Đề tài:** Nghiên cứu và xây dựng công cụ phát hiện SQL Injection trong HTTP request bằng Machine Learning  
-> **Lưu ý:** Đây là **khung sườn (outline)**, chưa viết nội dung chi tiết. Các file số liệu trỏ tới được lưu trên thư mục chung của nhóm (xem issue #23). Lưu ý `docs/giao-viec/*.md` đã có trên `main`.
+> **Lưu ý:** Đây là **khung sườn (outline)**, chưa viết nội dung chi tiết. Các file số liệu trỏ tới nằm trong thư mục `results/` trên nhánh `main` (quyết định #22). Lưu ý `docs/giao-viec/*.md` đã có trên `main`.
 
 ---
 
@@ -40,9 +40,9 @@
   - Quy trình làm sạch và chống rò rỉ dữ liệu (`sqlidata`): xóa dấu vân tay nguồn (Host, User-Agent, session cookie), loại trùng chính xác và gần đúng bằng MinHash, chia 60/20/20 theo cụm (`group_id`).
   - Kiểm định chất lượng dữ liệu (`sqlidata.audit`): kiểm tra rò rỉ cụm, tương quan nguồn–nhãn (`source-only AUC`), và tương quan khuôn request (`meta-only AUC`).
 - **Số liệu / bảng / hình cần có:**
-  - Bảng thống kê số lượng mẫu theo từng nguồn trước/sau loại trùng, tỷ lệ nhãn và kích thước `train / val / test` (lấy từ `data/processed/manifest.json` và `results/compare_5b703f7.log` (trên thư mục chung của nhóm, xem issue #23)).
+  - Bảng thống kê số lượng mẫu theo từng nguồn trước/sau loại trùng, tỷ lệ nhãn và kích thước `train / val / test` (lấy từ `data/processed/manifest.json` và `results/compare_5b703f7.log`).
   - Kết quả kiểm tra rò rỉ `sqlidata.audit` và phân tích chất lượng/xung đột nhãn (tham chiếu `docs/du-lieu/data_card.md`, `docs/du-lieu/R1-DATA-02.md`, `docs/du-lieu/R1-DATA-03A.md`).
-  - Đối chiếu tập `external` mới và cũ sau khi sửa đọc đệ quy và lọc cú pháp SQL (lấy từ `results/external_moi_vs_cu.md` (trên thư mục chung của nhóm, xem issue #23)).
+  - Đối chiếu tập `external` mới và cũ sau khi sửa đọc đệ quy và lọc cú pháp SQL (lấy từ `results/external_moi_vs_cu.md`).
   - Biểu đồ phân bố nhãn theo nguồn và kích thước cụm sau MinHash.
 
 ---
@@ -56,7 +56,7 @@
   - Đặc trưng nhóm B (TF-IDF char n-gram) và 3 cấu hình thử nghiệm (`A`, `B`, `AB`).
 - **Số liệu / bảng / hình cần có:**
   - Bảng mô tả 16 đặc trưng nhóm A và cấu hình TF-IDF nhóm B.
-  - Bảng/biểu đồ so sánh hiệu năng giữa 3 cấu hình đặc trưng `A`, `B`, `AB` (lấy từ `results/compare_5b703f7.csv` và `results/compare_cu_17-12_1114.csv` (trên thư mục chung của nhóm, xem issue #23)).
+  - Bảng/biểu đồ so sánh hiệu năng giữa 3 cấu hình đặc trưng `A`, `B`, `AB` (lấy từ `results/compare_5b703f7.csv` và `results/compare_cu_17-12_1114.csv`).
   - Hình minh họa quá trình chuẩn hóa chuỗi bị làm rối nhiều lớp.
 
 ---
@@ -69,9 +69,9 @@
   - Phân tích kết quả tách theo từng nguồn (`test:csic2010`, `test:httpparams`, `test:srbh2020`, `test:hardneg`), tập ngoài (`external`) và tập vàng (~600 mẫu gán tay, issue #7) để tránh ảo giác điểm cao trên CSIC 2010.
   - Kết luận lựa chọn mô hình cuối: mô hình được chọn theo kết luận issue #11, ngưỡng chọn trên validation và đối chiếu với tiêu chí MVP.
 - **Số liệu / bảng / hình cần có:**
-  - Bảng so sánh 5 mô hình × 3 cấu hình (`A`, `B`, `AB`) trên `test`, các `test:<nguồn>` và `external` (lấy từ `results/compare_5b703f7.csv` và `results/compare_5b703f7.log` (trên thư mục chung của nhóm, xem issue #23)).
-  - Bảng kết quả trên tập vàng (~600 mẫu gán tay, issue #7) (nguồn: file Linh tạo ở #11 (trên thư mục chung của nhóm, xem issue #23)).
-  - Kết quả mô hình cuối cùng của mô hình được chọn theo kết luận issue #11 (lấy từ file Linh tạo ở #11 và `results/xgb_AB_17-12_1232.json` (trên thư mục chung của nhóm, xem issue #23)).
+  - Bảng so sánh 5 mô hình × 3 cấu hình (`A`, `B`, `AB`) trên `test`, các `test:<nguồn>` và `external` (lấy từ `results/compare_5b703f7.csv` và `results/compare_5b703f7.log`).
+  - Bảng kết quả trên tập vàng (~600 mẫu gán tay, issue #7) (nguồn: file Linh tạo ở #11).
+  - Kết quả mô hình cuối cùng của mô hình được chọn theo kết luận issue #11 (lấy từ file Linh tạo ở #11 và `results/xgb_AB_17-12_1232.json`).
   - Biểu đồ ROC / PR-AUC và biểu đồ so sánh `Recall` & `FPR` giữa các thuật toán theo từng nguồn.
 
 ---
@@ -84,7 +84,7 @@
   - Kiểm thử cài đặt và chạy đầu cuối từ bản clone mới theo `README.md` và `data/README.md`.
 - **Số liệu / bảng / hình cần có:**
   - Ảnh chụp màn hình giao diện Streamlit (chức năng kiểm tra 1 request, tải file log, tô sáng dấu hiệu).
-  - Bảng kết quả và thời gian chạy kiểm thử cài đặt từ đầu (lấy từ `results/fresh_setup_report.md` (trên thư mục chung của nhóm, xem issue #23)).
+  - Bảng kết quả và thời gian chạy kiểm thử cài đặt từ đầu (lấy từ `results/fresh_setup_report.md`).
 
 ---
 
@@ -96,10 +96,10 @@
   - Phân tích tiến bộ từ `stress_v1` sang `stress_v2` (có và không gồm nhóm `ma_sql_hop_le`) theo từng nhóm payload, vị trí HTTP, kiểu mã hóa và nhóm benign khó.
   - Phân tích các ca bỏ sót (false negative) và báo nhầm (false positive) tiêu biểu để rút ra hướng cải thiện.
 - **Số liệu / bảng / hình cần có:**
-  - Bảng so sánh kết quả `external` trước và sau khi bổ sung dữ liệu (lấy từ `results/compare_cu_17-12_1114.csv`, `results/compare_5b703f7.csv` và `results/external_moi_vs_cu.md` (trên thư mục chung của nhóm, xem issue #23)).
-  - Bảng kết quả trên tập vàng (~600 mẫu gán tay, issue #7) (nguồn: file Linh tạo ở #11 (trên thư mục chung của nhóm, xem issue #23)).
-  - Bảng tổng hợp `stress_v1` và `stress_v2`, bảng so sánh `v1 vs v2` (có/không gồm `ma_sql_hop_le`, theo `nhom_payload`, `vi_tri`, `ma_hoa`, `tien_to`, và FPR từng nhóm nhãn 0) (lấy từ `results/stress_v1.md`, `results/stress_v2.md` và `results/stress_v2_check.md` (trên thư mục chung của nhóm, xem issue #23)).
-  - Bảng trích dẫn các ca bỏ sót và báo nhầm điển hình (lấy từ mục Top 20 trong `results/stress_v1.md` và `results/stress_v2.md` (trên thư mục chung của nhóm, xem issue #23)).
+  - Bảng so sánh kết quả `external` trước và sau khi bổ sung dữ liệu (lấy từ `results/compare_cu_17-12_1114.csv`, `results/compare_5b703f7.csv` và `results/external_moi_vs_cu.md`).
+  - Bảng kết quả trên tập vàng (~600 mẫu gán tay, issue #7) (nguồn: file Linh tạo ở #11).
+  - Bảng tổng hợp `stress_v1` và `stress_v2`, bảng so sánh `v1 vs v2` (có/không gồm `ma_sql_hop_le`, theo `nhom_payload`, `vi_tri`, `ma_hoa`, `tien_to`, và FPR từng nhóm nhãn 0) (lấy từ `results/stress_v1.md`, `results/stress_v2.md` và `results/stress_v2_check.md`).
+  - Bảng trích dẫn các ca bỏ sót và báo nhầm điển hình (lấy từ mục Top 20 trong `results/stress_v1.md` và `results/stress_v2.md`).
 
 ---
 
@@ -111,8 +111,8 @@
   - **Giới hạn dữ liệu & khuôn mẫu:** cảnh báo `meta-only AUC 0,638` (issue #6) cho thấy khuôn HTTP giữa các nguồn còn khác nhau; tập `external` trước đây không tái tạo được từ lệnh tài liệu (issue #18, đã sửa ở PR #21); nhóm `ky_hieu` chứa ký tự `; -- '` dày đặc và một số payload ngắn trong `Cookie` vẫn còn tỷ lệ nhầm/sót.
   - **Giới hạn triển khai:** hệ thống dừng ở công cụ thử nghiệm offline (không phải WAF inline).
 - **Số liệu / bảng / hình cần có:**
-  - Số liệu FPR riêng của nhóm `ma_sql_hop_le` và nhóm `ky_hieu` (lấy từ `results/stress_v1.md` và `results/stress_v2.md` (trên thư mục chung của nhóm, xem issue #23)).
-  - Số liệu `meta-only AUC 0,638` (issue #6) và đối chiếu tập `external` cũ/mới (issue #18, PR #21, lấy từ `results/external_moi_vs_cu.md` và `results/fresh_setup_report.md` (trên thư mục chung của nhóm, xem issue #23)).
+  - Số liệu FPR riêng của nhóm `ma_sql_hop_le` và nhóm `ky_hieu` (lấy từ `results/stress_v1.md` và `results/stress_v2.md`).
+  - Số liệu `meta-only AUC 0,638` (issue #6) và đối chiếu tập `external` cũ/mới (issue #18, PR #21, lấy từ `results/external_moi_vs_cu.md` và `results/fresh_setup_report.md`).
 
 ---
 
@@ -124,4 +124,4 @@
   - Bài học kinh nghiệm về làm sạch dữ liệu, tránh học vẹt theo nguồn (`CSIC 2010`), và giá trị của kiểm thử độc lập (`external`, `stress`).
   - Hướng phát triển tiếp theo (mở rộng tập vàng gán tay sau mốc ~600 mẫu ở issue #7, tinh chỉnh phân biệt code SQL hợp lệ, tối ưu hóa đặc trưng/ngưỡng cho FPR ≤ 2%).
 - **Số liệu / bảng / hình cần có:**
-  - Bảng tổng kết đối chiếu tiêu chí MVP (`Recall ≥ 95%`, `F1 ≥ 0,95`, `FPR ≤ 2%`) với kết quả thực tế của mô hình được chọn theo kết luận issue #11 (lấy từ file Linh tạo ở #11, `results/compare_5b703f7.csv` và `results/stress_v2.md` (trên thư mục chung của nhóm, xem issue #23)).
+  - Bảng tổng kết đối chiếu tiêu chí MVP (`Recall ≥ 95%`, `F1 ≥ 0,95`, `FPR ≤ 2%`) với kết quả thực tế của mô hình được chọn theo kết luận issue #11 (lấy từ file Linh tạo ở #11, `results/compare_5b703f7.csv` và `results/stress_v2.md`).
