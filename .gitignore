@@ -15,6 +15,11 @@ data/raw/*
 !data/raw/.gitkeep
 data/processed/*
 !data/processed/.gitkeep
+# Bản nén của train/val/test (xz, ~10 MB) để cả nhóm dùng chung; giải nén: xz -dk data/processed/*.jsonl.xz
+!data/processed/train.jsonl.xz
+!data/processed/val.jsonl.xz
+!data/processed/test.jsonl.xz
+!data/processed/manifest.json
 data/external/*
 !data/external/.gitkeep
 !data/external/test_external.csv
