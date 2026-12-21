@@ -1,0 +1,112 @@
+/home/caduoiduianh/Documents/SQL-INJECTION-TOOLS-Simple/.venv/lib/python3.14/site-packages/sklearn/linear_model/_logistic.py:99: FutureWarning: The solver 'liblinear' was deprecated in version 1.10 and will be removed in 1.12. For 'l1_ratio > 0', the new solvers 'newton-cd' and 'newton-cd-gram' are good replacements.
+  warnings.warn(
+/home/caduoiduianh/Documents/SQL-INJECTION-TOOLS-Simple/.venv/lib/python3.14/site-packages/sklearn/linear_model/_logistic.py:99: FutureWarning: The solver 'liblinear' was deprecated in version 1.10 and will be removed in 1.12. For 'l1_ratio > 0', the new solvers 'newton-cd' and 'newton-cd-gram' are good replacements.
+  warnings.warn(
+/home/caduoiduianh/Documents/SQL-INJECTION-TOOLS-Simple/.venv/lib/python3.14/site-packages/sklearn/linear_model/_logistic.py:99: FutureWarning: The solver 'liblinear' was deprecated in version 1.10 and will be removed in 1.12. For 'l1_ratio > 0', the new solvers 'newton-cd' and 'newton-cd-gram' are good replacements.
+  warnings.warn(
+[compare] xong logreg / A (6.7s)
+[compare] xong linsvm / A (6.9s)
+[compare] xong rf / A (8.3s)
+[compare] xong xgb / A (8.6s)
+[compare] xong logreg / B (32.4s)
+[compare] xong linsvm / B (45.8s)
+[compare] xong rf / B (70.9s)
+[compare] xong xgb / B (650.5s)
+[compare] xong logreg / AB (47.9s)
+[compare] xong linsvm / AB (71.4s)
+[compare] xong rf / AB (75.4s)
+[compare] xong xgb / AB (637.3s)
+        model features           split  precision  recall     f1    fpr  roc_auc  recall_at_fpr  fit_seconds
+baseline-luật        -            test     0.8853  0.6062 0.7197 0.0545   0.8277         0.3942          NaN
+baseline-luật        -   test:csic2010     1.0000  0.8127 0.8967 0.0000   0.9063         0.8127          NaN
+baseline-luật        -    test:hardneg     0.0000  0.0000 0.0000 0.0012      NaN            NaN          NaN
+baseline-luật        - test:httpparams     1.0000  0.6053 0.7542 0.0000   0.8912         0.7824          NaN
+baseline-luật        -   test:sqli_aug     1.0000  0.1383 0.2430 0.0000      NaN            NaN          NaN
+baseline-luật        -   test:srbh2020     0.8512  0.6206 0.7178 0.1027   0.8008         0.4239          NaN
+baseline-luật        -        external     0.9519  0.6600 0.7795 0.0333   0.8574         0.6133          NaN
+       logreg        A            test     0.9578  0.8259 0.8870 0.0253   0.9499         0.8111          6.7
+       logreg        A   test:csic2010     0.9898  0.9206 0.9539 0.0016   0.9641         0.9238          6.7
+       logreg        A    test:hardneg     0.0000  0.0000 0.0000 0.1622      NaN            NaN          6.7
+       logreg        A test:httpparams     0.9996  0.9681 0.9836 0.0002   0.9936         0.9819          6.7
+       logreg        A   test:sqli_aug     1.0000  0.6277 0.7712 0.0000      NaN            NaN          6.7
+       logreg        A   test:srbh2020     0.9610  0.7896 0.8669 0.0303   0.9225         0.7656          6.7
+       logreg        A        external     0.8571  0.7600 0.8057 0.1267   0.8675         0.3867          6.7
+       linsvm        A            test     0.9598  0.8251 0.8874 0.0240   0.9494         0.8151          6.9
+       linsvm        A   test:csic2010     0.9898  0.9206 0.9539 0.0016   0.9637         0.9206          6.9
+       linsvm        A    test:hardneg     0.0000  0.0000 0.0000 0.1460      NaN            NaN          6.9
+       linsvm        A test:httpparams     1.0000  0.9668 0.9831 0.0000   0.9935         0.9828          6.9
+       linsvm        A   test:sqli_aug     1.0000  0.6277 0.7712 0.0000      NaN            NaN          6.9
+       linsvm        A   test:srbh2020     0.9617  0.7889 0.8667 0.0297   0.9221         0.7602          6.9
+       linsvm        A        external     0.8387  0.6933 0.7591 0.1333   0.8580         0.2467          6.9
+           rf        A            test     0.9560  0.9468 0.9513 0.0302   0.9908         0.9335          8.3
+           rf        A   test:csic2010     0.9905  0.9905 0.9905 0.0016   0.9999         1.0000          8.3
+           rf        A    test:hardneg     0.0000  0.0000 0.0000 0.1251      NaN            NaN          8.3
+           rf        A test:httpparams     0.9970  0.9931 0.9950 0.0015   0.9997         0.9987          8.3
+           rf        A   test:sqli_aug     1.0000  0.8112 0.8957 0.0000      NaN            NaN          8.3
+           rf        A   test:srbh2020     0.9539  0.9378 0.9458 0.0429   0.9865         0.9077          8.3
+           rf        A        external     0.8355  0.8467 0.8411 0.1667   0.9042         0.3667          8.3
+          xgb        A            test     0.9541  0.9476 0.9508 0.0316   0.9924         0.9361          8.6
+          xgb        A   test:csic2010     0.9904  0.9873 0.9889 0.0016   0.9999         1.0000          8.6
+          xgb        A    test:hardneg     0.0000  0.0000 0.0000 0.1518      NaN            NaN          8.6
+          xgb        A test:httpparams     0.9983  0.9918 0.9950 0.0009   0.9999         0.9991          8.6
+          xgb        A   test:sqli_aug     1.0000  0.8404 0.9133 0.0000      NaN            NaN          8.6
+          xgb        A   test:srbh2020     0.9537  0.9381 0.9458 0.0431   0.9882         0.9152          8.6
+          xgb        A        external     0.8113  0.8600 0.8350 0.2000   0.9005         0.2933          8.6
+       logreg        B            test     0.9605  0.9907 0.9754 0.0283   0.9977         0.9827         32.4
+       logreg        B   test:csic2010     1.0000  0.9810 0.9904 0.0000   1.0000         1.0000         32.4
+       logreg        B    test:hardneg     0.0000  0.0000 0.0000 0.0127      NaN            NaN         32.4
+       logreg        B test:httpparams     1.0000  0.9996 0.9998 0.0000   1.0000         1.0000         32.4
+       logreg        B   test:sqli_aug     1.0000  0.9229 0.9599 0.0000      NaN            NaN         32.4
+       logreg        B   test:srbh2020     0.9475  0.9917 0.9691 0.0520   0.9965         0.9629         32.4
+       logreg        B        external     0.9067  0.9067 0.9067 0.0933   0.9609         0.6867         32.4
+       linsvm        B            test     0.9592  0.9960 0.9772 0.0294   0.9992         0.9941         45.8
+       linsvm        B   test:csic2010     1.0000  1.0000 1.0000 0.0000   1.0000         1.0000         45.8
+       linsvm        B    test:hardneg     0.0000  0.0000 0.0000 0.0162      NaN            NaN         45.8
+       linsvm        B test:httpparams     0.9987  1.0000 0.9994 0.0006   1.0000         1.0000         45.8
+       linsvm        B   test:sqli_aug     1.0000  0.9628 0.9810 0.0000      NaN            NaN         45.8
+       linsvm        B   test:srbh2020     0.9464  0.9962 0.9706 0.0535   0.9987         0.9914         45.8
+       linsvm        B        external     0.9045  0.9467 0.9251 0.1000   0.9773         0.7800         45.8
+           rf        B            test     0.9569  0.9856 0.9710 0.0308   0.9977         0.9773         70.9
+           rf        B   test:csic2010     1.0000  1.0000 1.0000 0.0000   1.0000         1.0000         70.9
+           rf        B    test:hardneg     0.0000  0.0000 0.0000 0.0081      NaN            NaN         70.9
+           rf        B test:httpparams     0.9996  0.9991 0.9994 0.0002   1.0000         1.0000         70.9
+           rf        B   test:sqli_aug     1.0000  0.9362 0.9670 0.0000      NaN            NaN         70.9
+           rf        B   test:srbh2020     0.9421  0.9833 0.9623 0.0572   0.9954         0.9573         70.9
+           rf        B        external     0.9037  0.8133 0.8561 0.0867   0.9359         0.3800         70.9
+          xgb        B            test     0.9547  0.9976 0.9757 0.0328   0.9994         0.9970        650.5
+          xgb        B   test:csic2010     1.0000  1.0000 1.0000 0.0000   1.0000         1.0000        650.5
+          xgb        B    test:hardneg     0.0000  0.0000 0.0000 0.0463      NaN            NaN        650.5
+          xgb        B test:httpparams     0.9881  1.0000 0.9940 0.0060   1.0000         1.0000        650.5
+          xgb        B   test:sqli_aug     1.0000  0.9681 0.9838 0.0000      NaN            NaN        650.5
+          xgb        B   test:srbh2020     0.9461  0.9982 0.9715 0.0538   0.9994         0.9966        650.5
+          xgb        B        external     0.8553  0.9067 0.8803 0.1533   0.9518         0.5933        650.5
+       logreg       AB            test     0.9586  0.9891 0.9737 0.0296   0.9981         0.9846         47.9
+       logreg       AB   test:csic2010     1.0000  0.9873 0.9936 0.0000   1.0000         1.0000         47.9
+       logreg       AB    test:hardneg     0.0000  0.0000 0.0000 0.0800      NaN            NaN         47.9
+       logreg       AB test:httpparams     0.9961  0.9991 0.9976 0.0019   1.0000         1.0000         47.9
+       logreg       AB   test:sqli_aug     1.0000  0.9335 0.9656 0.0000      NaN            NaN         47.9
+       logreg       AB   test:srbh2020     0.9527  0.9889 0.9705 0.0465   0.9969         0.9724         47.9
+       logreg       AB        external     0.8693  0.8867 0.8779 0.1333   0.9332         0.3667         47.9
+       linsvm       AB            test     0.9623  0.9958 0.9788 0.0270   0.9993         0.9950         71.4
+       linsvm       AB   test:csic2010     0.9906  1.0000 0.9953 0.0016   1.0000         1.0000         71.4
+       linsvm       AB    test:hardneg     0.0000  0.0000 0.0000 0.0869      NaN            NaN         71.4
+       linsvm       AB test:httpparams     0.9953  0.9996 0.9974 0.0024   1.0000         1.0000         71.4
+       linsvm       AB   test:sqli_aug     1.0000  0.9761 0.9879 0.0000      NaN            NaN         71.4
+       linsvm       AB   test:srbh2020     0.9590  0.9954 0.9768 0.0403   0.9988         0.9919         71.4
+       linsvm       AB        external     0.8961  0.9200 0.9079 0.1067   0.9466         0.2867         71.4
+           rf       AB            test     0.9566  0.9865 0.9713 0.0311   0.9980         0.9777         75.4
+           rf       AB   test:csic2010     1.0000  1.0000 1.0000 0.0000   1.0000         1.0000         75.4
+           rf       AB    test:hardneg     0.0000  0.0000 0.0000 0.0081      NaN            NaN         75.4
+           rf       AB test:httpparams     1.0000  0.9996 0.9998 0.0000   1.0000         1.0000         75.4
+           rf       AB   test:sqli_aug     1.0000  0.9309 0.9642 0.0000      NaN            NaN         75.4
+           rf       AB   test:srbh2020     0.9416  0.9847 0.9627 0.0578   0.9959         0.9612         75.4
+           rf       AB        external     0.9137  0.8467 0.8789 0.0800   0.9495         0.3867         75.4
+          xgb       AB            test     0.9583  0.9984 0.9780 0.0301   0.9997         0.9980        637.3
+          xgb       AB   test:csic2010     0.9875  1.0000 0.9937 0.0022   1.0000         1.0000        637.3
+          xgb       AB    test:hardneg     0.0000  0.0000 0.0000 0.0881      NaN            NaN        637.3
+          xgb       AB test:httpparams     0.9983  1.0000 0.9991 0.0009   1.0000         1.0000        637.3
+          xgb       AB   test:sqli_aug     1.0000  0.9814 0.9906 0.0000      NaN            NaN        637.3
+          xgb       AB   test:srbh2020     0.9529  0.9987 0.9753 0.0467   0.9996         0.9963        637.3
+          xgb       AB        external     0.8712  0.9467 0.9073 0.1400   0.9676         0.6800        637.3
+
+Đã ghi results/compare_5b703f7.csv
