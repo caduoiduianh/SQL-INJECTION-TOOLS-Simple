@@ -45,25 +45,18 @@ python -m sqlidata.build \
     --httpparams data/raw/HttpParamsDataset/payload_full.csv \
     --srbh       data/raw/srbh2020/data_capec_multilabel.csv \
     --hardneg 6000 --sqli-aug 2000 \
-    --out data/processed
+    --loc-srbh --out data/processed
 python -m sqlidata.audit --dir data/processed                    # kiểm tra rò rỉ và tương quan giả
 python -m sqli.data external --payloads data/raw/payloads --benign data/raw/benign --out data/processed/test_external.csv  # tập test nguồn khác (nhãn 1 + nhãn 0 cân bằng)
 ```
 Nguồn nào chưa có thì bỏ tham số tương ứng. Chạy lại ra đúng SHA-256 (ghi trong `manifest.json`).
 Đủ 3 nguồn với trần mặc định cần vài GB RAM và chạy khá lâu (loại trùng gần đúng bằng MinHash).
 
-## Dựng bản lọc SR-BH (#6)
+## Bộ lọc SR-BH (#6, quyết định #26)
 
-Dùng đủ các nguồn như trên và ghi vào thư mục riêng chưa tồn tại.
-
-```bash
-PYTHONPATH=src .venv/bin/python -m sqlidata.build \
-    --csic-dir data/raw/csic2010 \
-    --httpparams data/raw/HttpParamsDataset/payload_full.csv \
-    --srbh data/raw/srbh2020/data_capec_multilabel.csv \
-    --hardneg 6000 --sqli-aug 2000 \
-    --loc-srbh --out data/processed/loc_srbh
-```
+Từ 22/12/2026, bản chính trên `main` là bản đã lọc: train 78.059, val 25.893, test 25.932 mẫu.
+Muốn dựng lại bản trước khi lọc (79.694 / 26.561 / 26.555) thì bỏ `--loc-srbh` và đổi `--out` sang thư mục khác.
+Số trước và sau khi lọc: `results/loc_srbh_6780a54.md`.
 
 Cờ `--loc-srbh` mặc định tắt. Sau khi chia tập, chỉ tách mẫu SR-BH nhãn 0 thuộc nhóm
 `giong_sqli` vào `srbh_nghi_sai_nhan.jsonl`, giữ nguyên nhãn, `split` và `group_id`.
