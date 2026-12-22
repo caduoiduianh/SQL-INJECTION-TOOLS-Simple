@@ -2,17 +2,19 @@
 
 Quy tắc (quyết định #22): mỗi lần chạy lại thì **thêm file mới, tên có mã commit**, không ghi đè file cũ. Ghi đường dẫn file vào issue liên quan.
 
+**Từ 22/12/2026 dữ liệu train/val/test đã đổi** sang bản lọc SR-BH (quyết định #26). Các file chấm trước đó dùng dữ liệu cũ, không đặt chung bảng với số mới.
+
 | File | Nội dung | Trạng thái |
 |---|---|---|
 | [loc_srbh_6780a54.md](loc_srbh_6780a54.md) | #6 · Hai đợt kiểm tay, lọc hẹp SR-BH, chấm chéo XGBoost AB trên test cũ/mới, external và stress | FPR mới trên test mới 2,238%, chưa đạt 2% |
-| `compare_5b703f7.csv` / `.log` | So sánh 4 mô hình × 3 cấu hình đặc trưng, theo nguồn và external (18/12) | **Dùng** cho mô hình ML. Dòng baseline và dòng external đã cũ (xem dưới) |
-| `baseline_0767c35.csv` | Baseline luật, ngưỡng chọn trên val (sau PR #34) | **Dùng** thay dòng baseline trong `compare_5b703f7.csv` |
+| `compare_5b703f7.csv` / `.log` | So sánh 4 mô hình × 3 cấu hình đặc trưng, theo nguồn và external (18/12) | Dữ liệu trước khi lọc. Cần chạy lại cho bảng cuối (#11) |
+| `baseline_0767c35.csv` | Baseline luật, ngưỡng chọn trên val (sau PR #34) | Dữ liệu trước khi lọc. Cần chạy lại cho bảng cuối (#11) |
 | `compare_cu_17-12_1114.csv` | So sánh trước khi thêm SR-BH, hardneg, sqli_aug | Cũ, chỉ để đối chiếu trước/sau |
-| `xgb_AB_17-12_1232.json` | Mô hình XGBoost AB hiện tại: ngưỡng 0,0348, kết quả test | **Dùng** (tái tạo được giống hệt từng byte, 21/12) |
-| `stress_v2.md` | Chấm bộ stress 100k (`data/stress/bo_100k_v2.csv`) | **Dùng** |
+| `xgb_AB_17-12_1232.json` | Mô hình XGBoost AB trước khi lọc SR-BH: ngưỡng 0,0348, kết quả test | Số "trước" để đối chiếu (tái tạo được giống hệt từng byte, 21/12) |
+| `stress_v2.md` | Chấm bộ stress 100k (`data/stress/bo_100k_v2.csv`), mô hình trước khi lọc SR-BH | Số "trước"; số mới ở `loc_srbh_6780a54.md` |
 | `stress_v2_check.md` | Chạy lại `stress_v2` để kiểm tra tái lập | Khớp `stress_v2.md` |
 | `stress_v1.md` | Bộ stress bản 1 | Cũ, chỉ để so v1/v2 |
-| `external_v2.md` | Tập external có nhãn 0 (quyết định #21) | **Dùng** |
+| `external_v2.md` | Tập external có nhãn 0 (quyết định #21), mô hình trước khi lọc SR-BH | Số "trước"; số mới ở `loc_srbh_6780a54.md` |
 | `external_moi_vs_cu.md` | So tập external mới với cũ | Lịch sử (#18) |
 | `fresh_setup_report.md` | Cài đặt và chạy lại từ đầu trên máy sạch (19/12) | Tham khảo cho #14 |
 | `khung_bao_cao_tong_ket.md` | Khung báo cáo tổng kết | Đang dùng (#23) |
