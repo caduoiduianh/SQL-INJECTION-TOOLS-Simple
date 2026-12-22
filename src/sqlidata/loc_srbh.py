@@ -15,7 +15,7 @@ _SQL = re.compile(
 # Cho phép chèn tên biến như $jj giữa các ký tự của đường dẫn.
 _PASSWD = re.compile(r"(?:\$[a-z_]\w{0,31}?)?".join("etc/passwd"))
 _KHAC = re.compile(
-    r"win\.ini\b|\(\s*\)\s*\{\s*:|<script|\bonerror\s*=|jndi:|owasp\.org"
+    r"win\.ini\b|\(\s*\)\s*\{\s*:|<script|\bonerror\s*=|jndi:|owasp\.org|<!--#exec"
     r"|[;|&`]\s*(?:cat|ping|get-help|start-sleep|(?:sleep|timeout)\s+\d+)\b(?!=)"
 )
 

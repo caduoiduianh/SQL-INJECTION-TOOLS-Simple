@@ -23,6 +23,7 @@ def test_giong_sqli(text):
 
 @pytest.mark.parametrize("text", [
     "etc/passwd", "/e$jjtc/p$jjasswd", "win.ini", "() { :", "<script", "onerror=",
+    "<!--#exec cmd=...>", "%253C!--%2523EXEC",
     "jndi:", "OWASP.org", "; cat", "| sleep 3", "&ping", "`timeout 5", ";get-help", "|start-sleep",
 ])
 def test_tan_cong_khac(text):
@@ -32,6 +33,7 @@ def test_tan_cong_khac(text):
 @pytest.mark.parametrize("text", [
     "sleep(now)", "union station", "select a seat", "order by 3", "O'Brien", "winXini",
     "ping", ";catalog", "a=1&cat=books", "timeout 3", "union%252520select",
+    "<!-- ghi chú -->", "<!--#echo -->", "#exec",
 ])
 def test_khong_bat(text):
     assert nhom_nghi_sai_nhan(sample(text)) is None
