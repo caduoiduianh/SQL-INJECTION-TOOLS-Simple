@@ -18,6 +18,7 @@ import os
 
 from .adapters import csic2010, hardneg, httpparams, sqli_aug, srbh2020
 from .dedup import dedup_and_cluster
+from .loc_srbh import GIONG_SQLI, loc_srbh
 from .sampling import cap_labels
 from .schema import BENIGN, OTHER_ATTACK, SQLI, write_jsonl
 from .scrub import scrub
@@ -29,6 +30,7 @@ def main(argv=None):
     ap.add_argument("--httpparams", help="đường dẫn payload_full.csv")
     ap.add_argument("--csic-dir", help="thư mục chứa các file .txt của CSIC 2010")
     ap.add_argument("--srbh", help="đường dẫn data_capec_multilabel.csv")
+    ap.add_argument("--loc-srbh", action="store_true", help="chỉ tách mẫu SR-BH nhãn 0 giống SQLi sau khi chia tập")
     ap.add_argument("--hardneg", type=int, default=0,
                     help="số mẫu bình thường khó tự sinh (tên có dấu nháy, tiếng Việt, từ khóa SQL vô hại); 0 = không")
     ap.add_argument("--sqli-aug", type=int, default=0,
@@ -80,7 +82,13 @@ def main(argv=None):
 
     os.makedirs(a.out, exist_ok=True)
     manifest = {"seed": a.seed, "scrubbed": not a.no_scrub, "caps": {str(k): v for k, v in caps.items()},
-                "loaders": loaders, "files": {}, "dedup": dedup_report, "split": summarize(main_set)}
+                "loaders": loaders, "files": {}, "dedup": dedup_report}
+    if a.loc_srbh:
+        main_set, removed, counts = loc_srbh(main_set)
+        name = "srbh_nghi_sai_nhan.jsonl"
+        manifest["files"][name] = write_jsonl(removed, os.path.join(a.out, name))
+        manifest["loc_srbh"] = {"removed_group": GIONG_SQLI, "removed": len(removed), "by_split": counts}
+    manifest["split"] = summarize(main_set)
     for name in ("train", "val", "test"):
         p = os.path.join(a.out, f"{name}.jsonl")
         manifest["files"][f"{name}.jsonl"] = write_jsonl([s for s in main_set if s.split == name], p)

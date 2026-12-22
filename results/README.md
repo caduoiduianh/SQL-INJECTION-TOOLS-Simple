@@ -4,6 +4,7 @@ Quy tắc (quyết định #22): mỗi lần chạy lại thì **thêm file mớ
 
 | File | Nội dung | Trạng thái |
 |---|---|---|
+| [loc_srbh_6780a54.md](loc_srbh_6780a54.md) | #6 · Hai đợt kiểm tay, lọc hẹp SR-BH, chấm chéo XGBoost AB trên test cũ/mới, external và stress | FPR mới trên test mới 2,238%, chưa đạt 2% |
 | `compare_5b703f7.csv` / `.log` | So sánh 4 mô hình × 3 cấu hình đặc trưng, theo nguồn và external (18/12) | **Dùng** cho mô hình ML. Dòng baseline và dòng external đã cũ (xem dưới) |
 | `baseline_0767c35.csv` | Baseline luật, ngưỡng chọn trên val (sau PR #34) | **Dùng** thay dòng baseline trong `compare_5b703f7.csv` |
 | `compare_cu_17-12_1114.csv` | So sánh trước khi thêm SR-BH, hardneg, sqli_aug | Cũ, chỉ để đối chiếu trước/sau |
