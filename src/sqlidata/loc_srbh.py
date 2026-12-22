@@ -45,9 +45,10 @@ def loc_srbh(samples: list[Sample]):
     counts = {sp: {GIONG_SQLI: 0, TAN_CONG_KHAC: 0} for sp in ("train", "val", "test")}
     for sample in samples:
         group = nhom_nghi_sai_nhan(sample)
-        if group is None:
-            kept.append(sample)
-        else:
-            removed.append(sample)
+        if group is not None:
             counts[sample.split][group] += 1
+        if group == GIONG_SQLI:
+            removed.append(sample)
+        else:
+            kept.append(sample)
     return kept, removed, counts

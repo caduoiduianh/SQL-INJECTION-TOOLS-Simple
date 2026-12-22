@@ -12,7 +12,8 @@ Dữ liệu thật được dựng bằng khối dữ liệu **`sqlidata`** (mã
 
 Mỗi dòng JSONL là một request (schema ở `src/sqlidata/schema.py`): `raw` (request thô đã xóa dấu vân tay nguồn),
 `label` (0 = bình thường, 1 = SQLi), `source`, `label_tier`, `attack_family`, `group_id`, `split`...
-Tấn công không phải SQLi (XSS, ...) nằm riêng ở `other_attack.jsonl`, không vào train/val/test.
+Mẫu nhãn -1 nằm riêng ở `other_attack.jsonl`, không vào train/val/test.
+Riêng SR-BH có nhãn nguồn `000-Normal`, nhãn 0 được hiểu là “không phải SQLi” và có thể chứa tấn công khác.
 
 ## Nguồn
 | Nguồn | Cách lấy | Đặt vào | Ghi chú |
@@ -50,6 +51,25 @@ python -m sqli.data external --payloads data/raw/payloads --benign data/raw/beni
 ```
 Nguồn nào chưa có thì bỏ tham số tương ứng. Chạy lại ra đúng SHA-256 (ghi trong `manifest.json`).
 Đủ 3 nguồn với trần mặc định cần vài GB RAM và chạy khá lâu (loại trùng gần đúng bằng MinHash).
+
+## Dựng bản lọc SR-BH (#6)
+
+Dùng đủ các nguồn như trên và ghi vào thư mục riêng chưa tồn tại.
+
+```bash
+PYTHONPATH=src .venv/bin/python -m sqlidata.build \
+    --csic-dir data/raw/csic2010 \
+    --httpparams data/raw/HttpParamsDataset/payload_full.csv \
+    --srbh data/raw/srbh2020/data_capec_multilabel.csv \
+    --hardneg 6000 --sqli-aug 2000 \
+    --loc-srbh --out data/processed/loc_srbh
+```
+
+Cờ `--loc-srbh` mặc định tắt. Sau khi chia tập, chỉ tách mẫu SR-BH nhãn 0 thuộc nhóm
+`giong_sqli` vào `srbh_nghi_sai_nhan.jsonl`, giữ nguyên nhãn, `split` và `group_id`.
+Trong `manifest.json`, `loc_srbh.by_split` đếm cả hai nhóm theo tập. Chỉ `giong_sqli`
+được tính vào `removed`. Nhóm `tan_cong_khac` vẫn thuộc nhãn 0. Nếu khớp cả hai,
+ưu tiên `giong_sqli`. Mục `split` thống kê số mẫu còn lại.
 
 ## Đã kiểm chứng trên file thật (17/12/2026, chỉ CSIC + hardneg)
 - Bộ đọc CSIC ra đúng 36.000 + 36.000 bình thường và 25.065 bất thường (214 request hỏng đường dẫn bị bỏ).

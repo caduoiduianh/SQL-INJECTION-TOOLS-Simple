@@ -68,17 +68,18 @@ def test_loc_sau_chia_tap(tmp_path, monkeypatch):
     assert "loc_srbh" not in json.loads((old / "manifest.json").read_text())
     manifest = json.loads((new / "manifest.json").read_text())
     removed = read_jsonl(new / name)
-    assert len(removed) == manifest["loc_srbh"]["removed"] == 2
+    assert manifest["loc_srbh"]["removed_group"] == GIONG_SQLI
+    assert len(removed) == manifest["loc_srbh"]["removed"] == 1
     assert manifest["files"][name] == sha256_file(new / name)
-    assert {s.body for s in removed} == {"sleep(2)", "win.ini"}
+    assert removed[0].body == "sleep(2)"
     for split in ("train", "val", "test"):
         before = read_jsonl(old / f"{split}.jsonl")
         after = read_jsonl(new / f"{split}.jsonl")
         excluded = [s for s in removed if s.split == split]
-        assert excluded == [s for s in before if s.body != "ok"]
-        assert after == [s for s in before if s.body == "ok"]
+        assert excluded == [s for s in before if s.body == "sleep(2)"]
+        assert after == [s for s in before if s.body != "sleep(2)"]
         assert manifest["split"][split]["n"] == len(after)
         assert manifest["loc_srbh"]["by_split"][split] == {
             GIONG_SQLI: sum(s.body == "sleep(2)" for s in excluded),
-            TAN_CONG_KHAC: sum(s.body == "win.ini" for s in excluded),
+            TAN_CONG_KHAC: sum(s.body == "win.ini" and s.label == 0 for s in after),
         }
