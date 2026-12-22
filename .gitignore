@@ -20,6 +20,7 @@ data/processed/*
 !data/processed/val.jsonl.xz
 !data/processed/test.jsonl.xz
 !data/processed/manifest.json
+data/gold/
 data/external/*
 !data/external/.gitkeep
 !data/external/test_external.csv
