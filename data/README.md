@@ -28,7 +28,7 @@ Tấn công không phải SQLi (XSS, ...) nằm riêng ở `other_attack.jsonl`,
 
 | Nguồn | Link | Giấy phép / điều khoản |
 |---|---|---|
-| CSIC 2010 | https://www.tic.itefi.csic.es/dataset/ | _(chưa ghi)_ |
+| CSIC 2010 | [Trang dữ liệu gốc](https://www.tic.itefi.csic.es/dataset/); [DOI 10.23721/100/1478804](https://doi.org/10.23721/100/1478804) | Trang dữ liệu không nêu giấy phép mở hoặc điều khoản tái phân phối. Ghi giấy phép là **chưa xác định**; không phân phối lại file raw. Khi trích dẫn, dẫn Giménez, T. C., Villegas, A. P., & Marañón, G. Á. (2012), DOI ở cột Link. |
 | SR-BH 2020 | https://doi.org/10.7910/DVN/OGOIXX (Harvard Dataverse, file `data_capec_multilabel.csv`) | CC0 1.0 (Public Domain Dedication) |
 | HttpParamsDataset | https://github.com/Morzeux/HttpParamsDataset | MIT License |
 | SecLists (SQLi) | https://github.com/danielmiessler/SecLists/tree/master/Fuzzing/Databases/SQLi (`Generic-BlindSQLi.fuzzdb.txt`, `Generic-SQLi.txt`, `MSSQL.fuzzdb.txt`, `MySQL.fuzzdb.txt`, `MySQL-SQLi-Login-Bypass.fuzzdb.txt`, `Oracle.fuzzdb.txt`, `quick-SQLi.txt`, `sqli.auth.bypass.txt`, `SQLi-Polyglots.txt`, `sqlmap-risk-classified/{Low,Medium,High}-Risk-Payloads/*.txt`) | MIT License (Copyright 2018 Daniel Miessler) |

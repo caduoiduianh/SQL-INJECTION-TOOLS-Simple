@@ -1,8 +1,14 @@
 # Kiểm tra thủ công nhãn theo nguồn
 
+### Bổ sung rà SR-BH trên split frozen (22/12/2026)
+
+Đã rà 50 mẫu nhãn 1 và 50 mẫu nhãn 0 lấy không hoàn lại từ `test` của manifest PR #33; seed lần lượt `20261222:srbh:1` và `20261222:srbh:0`. Trong nhóm nhãn 1, hai mẫu chỉ có dấu hiệu ShellShock, không có SQLi, cần chuyển sang nhãn không phải SQLi: `2bc0449086aa75d15e2c20e190b34789e425eb78`, `d948cac5625a8880b2c56cda40a885b6bd77b773`. Một số mẫu chỉ có `NULL`, ngoặc hoặc dấu chấm phẩy đơn lẻ được đánh dấu cần xem lại nhưng chưa tính là lỗi. Trong nhóm nhãn 0, năm mẫu có payload dạng `sleep(15)` trong path đáng xem lại: `37fc5fb936631964fe3ec9e13d1f117082622cc0`, `d9dddd1f52c22a75110ea25c9c744ee13bfde984`, `b605c33065558316c92fb4487fcc80090e3dd967`, `b563774782a9cde895795ac3ec959455333a4b00`, `5570f7b5b05fb198ec8a6681caf75362891997f4`. Chưa kết luận các mẫu này sai vì cần áp dụng thống nhất định nghĩa probe/query context.
+
+Lượt rà này chưa thay thế toàn bộ yêu cầu #5: chưa có bản frozen `other_attack` để lấy mẫu 50 CSIC ngoài SQLi, và các kết quả cũ bên dưới thuộc build trước PR #33. Không dùng những tỉ lệ cũ để báo cáo như kết quả của split frozen mới.
+
 Ngày rà: 18/12/2026  
 Nhánh: `long/r1-project-setup`, tạo từ `main` sau merge `feat/du-lieu-sqlidata`.  
-Quy tắc: [`sandbox/R1/SQL-INJECTION-data/sqli-data/docs/quy_tac_gan_nhan.md`](../sandbox/R1/SQL-INJECTION-data/sqli-data/docs/quy_tac_gan_nhan.md).
+Quy tắc: [`quy_tac_gan_nhan.md`](../docs/du-lieu/quy_tac_gan_nhan.md), đã chốt theo issue #4 ngày 21/12/2026.
 
 ## Kết quả
 
@@ -12,13 +18,13 @@ Quy tắc: [`sandbox/R1/SQL-INJECTION-data/sqli-data/docs/quy_tac_gan_nhan.md`](
 | srbh2020 | 0/50 | Chưa xác định | 0/50 | Chưa xác định | Chưa xác định |
 | httpparams | 50/50 | 0 | 50/50 | 0 | 0/100 (0%) |
 | hardneg | N/A (nguồn chỉ sinh nhãn 0) | N/A | 50/50 | 0 | 0/50 (0%) |
-| sqli_aug | 50/50 | 1 nghi sai | N/A (nguồn chỉ sinh nhãn 1) | N/A | 1/50 nghi sai (2%) |
+| sqli_aug | 50/50 | 0 (1 mẫu nghi ban đầu được xác nhận đúng nhãn) | N/A (nguồn chỉ sinh nhãn 1) | N/A | 0/50 sai; 1/50 đã rà lại (2%) |
 
 Trong 50 mẫu nhãn 1 của `csic2010`, các giá trị có payload dò tìm hoặc cú pháp đổi cấu trúc, như đóng chuỗi rồi thêm điều kiện SQL, lệnh, comment hoặc `waitfor`. 50 mẫu nhãn 0 là request đăng nhập/đăng ký/giỏ hàng bình thường; dấu nháy trong tên/địa danh không bị tính là SQLi. Không thấy mẫu nghi sai.
 
 Trong 50 mẫu nhãn 1 của `httpparams`, payload đều có dấu hiệu đổi cấu trúc khi nối vào truy vấn, như đóng chuỗi rồi thêm `UNION SELECT`, điều kiện `OR`, comment hoặc biểu thức SQL thời gian. Trong 50 mẫu nhãn 0, các giá trị là tên, địa chỉ/email, chuỗi định danh hoặc số thông thường; không thấy dấu hiệu đổi cấu trúc. Không thấy mẫu nghi sai.
 
-`hardneg` chỉ sinh request lành tính (nhãn 0), còn `sqli_aug` chỉ sinh payload SQLi (nhãn 1), nên lấy 50 mẫu của lớp hiện hữu cho mỗi nguồn. Trong mẫu `sqli_aug`, một giá trị đáng ngờ là ID `01e414c43e006563bf2b3893d1aec86968a62f7f`: cookie `keyword=2026%60` (giải mã thành `2026\``), thuộc nhóm `aug:dau_nhay_sau_so`. Dấu backtick đơn lẻ không có trong ví dụ dò tìm đã chốt ở quy tắc và không kèm toán tử/từ khóa/comment; có thể là nhãn 1 sai nếu áp dụng phép thử cốt lõi nghiêm ngặt. Tính là **1 mẫu nghi sai**, chưa khẳng định chắc chắn vì đây là payload dò tìm số và backtick có thể được hiểu khác theo dialect. Tỉ lệ nghi sai mẫu là 2%, dưới ngưỡng >5%; chưa đủ cơ sở đổi luật hoặc loại nguồn, nhưng nên chốt rõ backtick có được tính như dấu nháy dò tìm hay không.
+`hardneg` chỉ sinh request lành tính (nhãn 0), còn `sqli_aug` chỉ sinh payload SQLi (nhãn 1), nên lấy 50 mẫu của lớp hiện hữu cho mỗi nguồn. Trong mẫu `sqli_aug`, ID `01e414c43e006563bf2b3893d1aec86968a62f7f` có cookie `keyword=2026%60` (giải mã thành `2026\``), thuộc nhóm `aug:dau_nhay_sau_so`. Theo quyết định trong #4 ngày 21/12, backtick sau số được tính là SQLi dò tìm (`subtype=probe`) vì làm biểu thức số lỗi cú pháp. Mẫu này **đúng nhãn**; nghi ngờ ban đầu đã được giải quyết, nên không tính là lỗi.
 
 Đây là rà thủ công một người theo quy tắc hiện có, không chạy payload lên DB. Kết quả 0% chỉ mô tả mẫu ngẫu nhiên này, không chứng minh toàn bộ nguồn không có nhãn sai. Nguồn `httpparams` trong bản dữ liệu này là v0 (khuôn tự sinh từ HttpParamsDataset), không phải đánh giá request HTTP thực tế.
 
@@ -36,4 +42,4 @@ Chọn ngẫu nhiên không hoàn lại từ JSONL processed. `httpparams`: Pyth
 
 `054e9080f193ed7a46185e9d158b36e73c590d41`, `055faaeb514dcef63166122302b6a2cb31264be6`, `0cc8b0c87da088289a69ac946994ffcfb39ad4db`, `0ef126144b11c215e9d168cf52d89ab6ff45017d`, `0fd5ff7f3a25ea0375cc64d11454852d3ff9256f`, `1572459c83356293cc0e8fe67d7cb5f1441f1d27`, `254cbce6d3094efb90b9a1f640db8abcff0e8ad6`, `261fe0f93327e4272dd37f57d59278c91a21b451`, `2823e9d22be17942c6c414d932012c4ae3e978bd`, `2fa92b71141cfe25f3f12f700fcc42c922d30cf0`, `3eee7e46a3df38b918b5caa35d07f52418b65174`, `4e7ed26f64e9f8a0bf878445e70a877597189e0d`, `50eec7a915e87230ec78a852359a4c9e412c1c72`, `560c239819ffec76d65d8e18009f6914cd1ded1c`, `5b3f7ff2b2eb18258e7fe05aa51990f59362238e`, `5ce98b31aa39852a74f1ed8ea56a59c442f345c7`, `60639aefccb02fe0d591ba31671224bfb2794c65`, `6112134bd7633004ba774d3e57efad5fdffd3f0a`, `62a057391f1a098656be54ff08ab4fd0308f30ad`, `62fb06ec0ada78cf685df4fa92674c82e673f56b`, `65a129b781fb6700e759719b8b441292940367ec`, `66aed5be8df95c423bc065772c498407c5f66325`, `765a18b3be1fc315be021969c720ebcbae3ef9dd`, `76f90ce954098bd07feac6d41eaf6f558e5f72b0`, `7e5aed74b3b83e341a80120dc334d27baa10cc44`, `870a5c807289879ca8f26063a22661830f4644a2`, `9695852647c1fadb09b637736664646eadfe92b7`, `9a13449738edac8063833af9102609dafb348b45`, `9b693588daa0aef282424ad23cd36752a470d056`, `9e00ec5cfacd1103a215c443da962d90ac31d79e`, `a2c8f761d7e06d28da3b800b2bd82e4d27be511d`, `a446005a543c4e00befd8d3c26ebe8e9a6357ef0`, `a5a49cd48f28f0577f39893602ef60562269c0de`, `a75bb1485dce297b93994dfe1c4651501e8b913a`, `ba07fdae5f7f3b998eca11e3c291e957d64a1be9`, `c59a83efc6d937df1c6d0a4aafedc3945b074aab`, `cd7027704e15b4c3852ba912b2140038da5e57cd`, `cea0ebaae65915f67e59dbe2eefb73bc56059a2c`, `d351360155d78ee5c8c246df4d594effd8b70199`, `d9f4e195a5852ccf12acdc9ea87f8854bbc7e695`, `de2da6e105d0f79c4de7d7e27c3439d233089bde`, `e1454638cf06f083b0c0e40df2740677a2efd3ea`, `e78f2a649fefa2b03f8ac85aec9fc137f48699d1`, `e8f974f434a527e80dab0b4561af916fe7e763a7`, `ebdf52338528ecc55fa737d123905651b55afef7`, `ef365ef34510081f5b52b30f349e762caec693de`, `eff216c9eabd01ccb00317c765e3a1060be37cda`, `f30e4acbe020ab6e9bea4f3c30a3c42b2e4a30f9`, `fad30775fbc4a61e37d7b6d696b6976c32bcbbca`, `fdc0b90a8f1184fc571508953db5d4cef4ca9628`.
 
-Chưa có `srbh2020`; `hardneg` và `sqli_aug` không có lớp đối nghịch theo thiết kế nên không thể lấy 50 mẫu của lớp không tồn tại. Các tỉ lệ hiện tại mô tả lần rà một người, không phải ước lượng chính xác tuyệt đối; cần nạp SR-BH để hoàn tất nguồn còn thiếu và chốt quy tắc backtick với nhóm.
+Chưa rà `srbh2020`; `hardneg` và `sqli_aug` không có lớp đối nghịch theo thiết kế nên không thể lấy 50 mẫu của lớp không tồn tại. Các tỉ lệ hiện tại mô tả lần rà một người, không phải ước lượng chính xác tuyệt đối. Việc kiểm tay SR-BH vẫn còn mở.
