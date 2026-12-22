@@ -40,7 +40,7 @@ Bảng so sánh cũ chạy trên dữ liệu cũ nên đã bỏ. Ngày 18/12 Duy
 
 #### Cần biết
 
-Mỗi dòng là một (thuật toán, cấu hình đặc trưng, tập chấm). `test` là cả tập test; `test:<nguồn>` là test tách theo nguồn; `external` là payload công khai mô hình chưa thấy. `recall_at_fpr` là recall khi chỉnh ngưỡng để FPR đúng 2%. Nguồn chỉ có một nhãn (hardneg) thì chỉ cột FPR có nghĩa.
+Mỗi dòng là một (thuật toán, cấu hình đặc trưng, tập chấm). `test` là cả tập test; `test:<nguồn>` là test tách theo nguồn; `external` là payload công khai mô hình chưa thấy. `recall_at_fpr` là số tham khảo: ngưỡng được chọn lại trên chính tập đang chấm, không dùng để chọn mô hình. Nguồn chỉ có một nhãn (hardneg) thì chỉ cột FPR có nghĩa.
 
 #### Các bước
 
@@ -64,13 +64,13 @@ Ngưỡng chọn trên validation cho FPR 2%, nhưng lên tập test thành 3–
 
 #### Cần biết
 
-Nguyên tắc bất di bất dịch: chỉ dùng validation để chọn ngưỡng. Được phép: chọn ngưỡng chặt hơn (ví dụ FPR 1% trên val), chọn ngưỡng theo từng nguồn rồi lấy ngưỡng an toàn nhất, gộp nhiều lần chia (cross-validation) để ngưỡng ổn định hơn, hoặc hiệu chỉnh xác suất (calibration) trên validation. Ghi chú từ 17/12: mô hình xếp hạng tốt, trên test vẫn bắt 99% khi FPR ≤ 2%, nên vấn đề nằm ở cách chọn ngưỡng chứ không phải ở mô hình.
+Nguyên tắc bất di bất dịch: chỉ dùng validation để chọn ngưỡng. Được phép: chọn ngưỡng chặt hơn (ví dụ FPR 1% trên val), chọn ngưỡng theo từng nguồn rồi lấy ngưỡng an toàn nhất, gộp nhiều lần chia (cross-validation) để ngưỡng ổn định hơn, hoặc hiệu chỉnh xác suất (calibration) trên validation. Tập test chỉ chấm **một lần ở cuối**, sau khi đã chốt cách chọn ngưỡng trên validation; không dùng test để so các cách. Số `recall_at_fpr` trên test (0,998) chọn ngưỡng trên chính tập test nên chỉ để tham khảo, không phải bằng chứng rằng sửa ngưỡng sẽ đạt FPR ≤ 2%.
 
 #### Các bước
 
-1. Đo: với mô hình hiện tại, FPR trên val và trên test ở ngưỡng đang chọn, tách theo nguồn. Nguồn nào lệch nhiều nhất?
-2. Thử 2–3 cách chọn ngưỡng ở trên; với mỗi cách ghi FPR val, FPR test, recall test.
-3. Chọn cách cho FPR test ≤ 2% (hoặc gần val nhất) mà recall vẫn ≥ 0,95; nếu không đạt thì giải thích rõ vì sao. Sửa `evaluate.py` hoặc `train.py`, kèm test.
+1. Đo **trên validation**: FPR ở ngưỡng đang chọn, tách theo nguồn. Chia validation thành nhiều phần theo `group_id`, chọn ngưỡng trên các phần này rồi đo FPR trên phần còn lại, xem FPR dao động bao nhiêu.
+2. Thử 2–3 cách chọn ngưỡng ở trên bằng cách chia đó; với mỗi cách ghi FPR (trung bình, cao nhất) và recall **trên validation**. Chưa chấm test.
+3. Chốt một cách dựa trên validation (giữ FPR ≤ 2% ổn định nhất, recall ≥ 0,95), ghi lý do. Sửa `evaluate.py` hoặc `train.py`, kèm test. Sau đó chấm tập test **một lần** và báo đúng số ra được, kể cả khi FPR vẫn trên 2%.
 4. Mở PR, `Closes #10`, dán bảng trước/sau.
 
 | Mục | Nội dung |
@@ -96,7 +96,7 @@ Tiêu chí chọn đã chốt: recall cao nhất tại FPR ≤ 2% trên validati
 2. Chạy `compare` với 5 seed (3 nếu trễ); thêm tham số seed vào `train.py` nếu chưa có. Sửa luôn cảnh báo liblinear (scikit-learn mới) và ConvergenceWarning trong `models.py`.
 3. Tính trung bình và độ lệch chuẩn từng metric; lưu `results/compare_final_<mã commit>.csv`.
 4. Chấm thêm trên tập vàng của Long (29/12) và tập external.
-5. Vẽ 2 biểu đồ: ROC chung các mô hình; cột recall tại FPR ≤ 2%.
+5. Vẽ 2 biểu đồ: ROC chung các mô hình; cột recall và FPR tại ngưỡng chọn trên validation (không dùng `recall_at_fpr`).
 6. Viết đoạn kết luận (nửa trang): chọn mô hình nào, vì sao, mô hình nào suýt được chọn.
 7. Mở PR, `Closes #11`. Nhóm chốt quyết định #17 (mô hình cho công cụ).
 
