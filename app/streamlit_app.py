@@ -8,6 +8,7 @@ Nếu chưa có models/xgb_sqli.joblib, app dùng baseline luật và hiện c�
 Bản demo giao diện đã duyệt: xem docs/TASKS.md (mảng 4).
 """
 import sys
+from io import StringIO
 from pathlib import Path
 from datetime import datetime
 
@@ -116,6 +117,27 @@ st.markdown("""
 """, unsafe_allow_html=True)
 
 # Kiểm tra phiên bản file mô hình
+BASELINE_THRESHOLD = 0.925  # Ngưỡng chọn trên validation, results/baseline_0767c35.csv
+
+
+def read_requests(text, name):
+    if not name.lower().endswith(".csv"):
+        return split_requests(text)
+    try:
+        frame = pd.read_csv(StringIO(text), dtype=str, keep_default_na=False)
+    except pd.errors.EmptyDataError:
+        return []
+    except pd.errors.ParserError as exc:
+        raise ValueError("Không đọc được CSV. Hãy kiểm tra dấu phân cách và dấu nháy.") from exc
+    if "request" not in frame:
+        raise ValueError("File CSV phải có cột 'request'.")
+    return [raw for raw in frame["request"] if raw.strip()]
+
+
+def format_threshold(value):
+    return f"{value:.2%}".replace(".", ",")
+
+
 def model_version(path):
     try:
         info = path.stat()
@@ -180,7 +202,7 @@ else:
     )
 
 # Ngưỡng mặc định của bộ phát hiện
-default_thr = int(round(min(max(det.threshold, 0.01), 0.95) * 100))
+default_thr = BASELINE_THRESHOLD if det.is_baseline else det.threshold
 
 # Cấu hình sidebar
 st.sidebar.header("Cấu hình phát hiện")
@@ -192,31 +214,41 @@ else:
     st.sidebar.caption(f"Bộ phát hiện: {det.name}")
 
 # Hiển thị ngưỡng đề xuất
-st.sidebar.info(f"Ngưỡng đề xuất: **{default_thr}%**")
+st.sidebar.info(f"Ngưỡng đề xuất: **{format_threshold(default_thr)}**")
+
+
+def reset_threshold():
+    # Chỉ làm tròn vị trí thanh trượt. Điểm được so với ngưỡng gốc.
+    st.session_state["threshold"] = round(min(max(default_thr * 100, 1.0), 95.0), 2)
+    st.session_state["manual_threshold"] = None
+
+
+def use_slider_threshold():
+    st.session_state["manual_threshold"] = st.session_state["threshold"] / 100
+
 
 # Đồng bộ ngưỡng khi mô hình thay đổi
 if (
-    "model_version" not in st.session_state
+    "manual_threshold" not in st.session_state
     or st.session_state["model_version"] != version
 ):
-    st.session_state["threshold"] = default_thr
+    reset_threshold()
     st.session_state["model_version"] = version
 
 
-# Hàm đặt lại ngưỡng
-def reset_threshold():
-    st.session_state["threshold"] = default_thr
-
-
 # Thanh điều chỉnh ngưỡng
-thr = st.sidebar.slider(
+st.sidebar.slider(
     "Ngưỡng cảnh báo (%)",
-    min_value=1,
-    max_value=95,
-    step=1,
-    format="%d%%",
+    min_value=1.0,
+    max_value=95.0,
+    step=0.01,
+    format="%.2f%%",
     key="threshold",
-) / 100
+    on_change=use_slider_threshold,
+)
+thr = st.session_state["manual_threshold"]
+if thr is None:
+    thr = default_thr
 
 # Nút đặt lại ngưỡng
 st.sidebar.button(
@@ -360,7 +392,6 @@ with tab_one:
         score = float(det.score([raw])[0])
         label, kind = level(score, thr)
         pct = round(score * 100)
-        threshold_pct = round(thr * 100)
 
         # Xác định mức cảnh báo
         risk_levels = {
@@ -386,7 +417,7 @@ with tab_one:
         with col2:
             st.metric(
                 label="Ngưỡng cảnh báo",
-                value=f"{threshold_pct}%",
+                value=format_threshold(thr),
                 help="Ngưỡng đang được sử dụng để phân loại.",
             )
 
@@ -488,7 +519,14 @@ with tab_file:
         st.session_state["log_text"] = up.getvalue().decode("utf-8", errors="replace")
         st.session_state["log_name"] = up.name
     if "log_text" in st.session_state:
-        reqs = split_requests(st.session_state["log_text"])[:500]
+        try:
+            reqs = read_requests(st.session_state["log_text"], st.session_state["log_name"])[:500]
+        except ValueError as exc:
+            st.error(str(exc))
+            st.stop()
+        if not reqs:
+            st.info("File không có request để kiểm tra.")
+            st.stop()
         scores = det.score(reqs)
         df = pd.DataFrame({
             "#": range(1, len(reqs) + 1),
