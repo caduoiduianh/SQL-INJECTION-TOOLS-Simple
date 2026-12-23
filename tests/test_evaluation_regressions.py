@@ -42,7 +42,7 @@ def test_pr_auc_and_single_class_are_explicit():
 
 def test_baseline_threshold_is_chosen_on_validation(tmp_path, monkeypatch):
     tr = pd.DataFrame({"request": ["a", "b"], "label": [0, 1]})
-    va = pd.DataFrame({"request": ["a", "b"], "label": [0, 1]})
+    va = pd.DataFrame({"request": ["a", "b"], "label": [0, 1], "source": ["x", "x"]})
     te = pd.DataFrame({"request": ["a", "b"], "label": [0, 1]})
     monkeypatch.setattr("sqli.train.load_split", lambda _: (tr, va, te))
     monkeypatch.setattr("sqli.train.load_external", lambda _: None)

@@ -22,7 +22,7 @@ from sklearn.pipeline import Pipeline
 
 from .baseline import RuleBaseline
 from .data import load_external, load_split
-from .evaluate import best_threshold_at_fpr, meets_targets, report
+from .evaluate import meets_targets, report, threshold_by_source
 from .features import TFIDF_CONFIGS, build_features
 from .model_io import save_model
 from .models import MODEL_NAMES, NEEDS_SCALE, make_model
@@ -58,12 +58,13 @@ def eval_parts(te: pd.DataFrame, ext: pd.DataFrame | None):
 def compare(data_dir: str, modes, models, out: str, only_baseline: bool = False, *, tfidf: str = "base"):
     tr, va, te = load_split(data_dir)
     ext = load_external(data_dir)
-    parts = eval_parts(te, ext)
+    parts = [("val", va)] + eval_parts(te, ext)  # hàng val dùng để chọn mô hình, không chọn trên test
     rows = []
 
     base = RuleBaseline()
     # Baseline chọn ngưỡng trên cùng tập validation như mô hình ML (trước đây cố định 0.5).
-    base_thr = best_threshold_at_fpr(va["label"], base.score(va["request"]), MAX_FPR)
+    base_thr = threshold_by_source(va["label"], base.score(va["request"]),
+                                   va["source"], MAX_FPR)
     for split_name, d in parts:
         s = base.score(d["request"])
         rows.append(_row("baseline-luật", "-", split_name, report(d["label"], s, base_thr, MAX_FPR)))
@@ -76,7 +77,7 @@ def compare(data_dir: str, modes, models, out: str, only_baseline: bool = False,
                 pipe.fit(tr["request"], tr["label"])
                 fit_s = round(time.time() - t0, 1)
                 sv = pipe.predict_proba(va["request"])[:, 1]
-                thr = best_threshold_at_fpr(va["label"], sv, MAX_FPR)  # chọn trên VAL
+                thr = threshold_by_source(va["label"], sv, va["source"], MAX_FPR)  # chọn trên VAL
                 for split_name, d in parts:
                     s = pipe.predict_proba(d["request"])[:, 1]
                     rows.append(_row(m, mode, split_name, report(d["label"], s, thr, MAX_FPR), fit_s))
@@ -101,9 +102,11 @@ def train_xgb(data_dir: str, mode: str, out: str, *, tfidf: str = "base"):
     tr, va, te = load_split(data_dir)
     pipe = build_pipeline("xgb", mode, tr["label"].values, tfidf=tfidf)
     pipe.fit(tr["request"], tr["label"])
-    thr = best_threshold_at_fpr(va["label"], pipe.predict_proba(va["request"])[:, 1], MAX_FPR)
+    thr = threshold_by_source(va["label"], pipe.predict_proba(va["request"])[:, 1],
+                              va["source"], MAX_FPR)
     rep = report(te["label"], pipe.predict_proba(te["request"])[:, 1], thr, MAX_FPR)
     meta = {"name": f"XGBoost ({mode})", "features": mode, "threshold_chosen_on": "val",
+            "threshold_method": "theo_nguon",
             "max_fpr": MAX_FPR, "test": rep, "targets_met": meets_targets(rep)}
     if "B" in mode.upper():
         meta["tfidf"] = tfidf
