@@ -15,16 +15,22 @@ data/raw/*
 !data/raw/.gitkeep
 data/processed/*
 !data/processed/.gitkeep
+# Bản nén của train/val/test (xz, ~10 MB) để cả nhóm dùng chung; giải nén: xz -dk data/processed/*.jsonl.xz
+!data/processed/train.jsonl.xz
+!data/processed/val.jsonl.xz
+!data/processed/test.jsonl.xz
+!data/processed/manifest.json
 data/gold/
 data/external/*
 !data/external/.gitkeep
+!data/external/test_external.csv
 models/*.joblib
+models/*.json
 
-# Kết quả chạy thử và bộ kiểm thử lớn: không commit (tạo lại bằng lệnh)
-results/*
-!results/.gitkeep
-!results/kiem_tay_nhan.md
-data/stress/
+# Kết quả (results/) và bộ stress v2: commit lên main để cả nhóm dùng chung (quyết định #22, 21/12/2026).
+# File > 100 MB (train/val/test.jsonl, dữ liệu gốc) không đưa lên được: tạo lại bằng lệnh trong data/README.md.
+data/stress/*
+!data/stress/bo_100k_v2.csv
 
 # Bản R1 được copy để tham khảo; dữ liệu nguồn/kết quả vẫn không commit
 sandbox/R1/SQL-INJECTION-data/sqli-data/data/raw/*

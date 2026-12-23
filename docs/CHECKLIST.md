@@ -1,0 +1,100 @@
+# Checklist từng ngày
+
+> Cập nhật 23/12/2026. Lịch: hoàn thành **31/12/2026** (đóng băng dữ liệu + đặc trưng **28/12**) · kiểm thử và sửa lỗi **01–10/01/2027** · nghiệm thu **11–18/01/2027**.
+> Chi tiết từng việc: xem issue có số tương ứng và `docs/giao-viec/`.
+
+**Cách đánh dấu:** xong việc nào thì đổi `- [ ]` thành `- [x]` và ghi số PR hoặc link bình luận bên cạnh. Sửa thẳng trên GitHub (nút bút chì) hoặc qua PR. Chưa xong đúng ngày thì **không xóa dòng**, ghi thêm `→ dời sang dd/mm, lý do: ...`.
+
+**Việc hằng ngày của Duy Anh** (không ghi lại từng ngày): xem issue và PR mới, review và merge PR đạt yêu cầu, nhắc người trễ hạn.
+
+---
+
+## Tuần 1: 21/12 – 27/12
+
+### Thứ Hai 21/12
+- [x] **Duy Anh** · Chốt 4 câu quy tắc gán nhãn (#4, quyết định #23)
+- [x] **Duy Anh** · Đưa file dùng chung lên repo (PR #32, #33), sửa đánh giá (PR #34), dọn repo (PR #36)
+- [x] **Cường** · Giao diện #13 (PR #30, đã merge)
+- [ ] **Long** · #4: đọc quyết định, có ý kiến thì bình luận
+- [x] **Long** · #5: 50+50 mẫu SR-BH (PR #42, thay PR #31 đã đóng). Còn 50 mẫu CSIC `other_attack`
+- [ ] **Long** · #17: bình luận xác nhận đã có đủ dữ liệu gốc (có SR-BH)
+- [ ] **Cường** · #17: bình luận xác nhận đã có `bo_100k_v2.csv` và giải nén được `*.jsonl.xz`
+- [ ] **Linh** · #28: lấy tập external mới, bình luận "đã có file"
+- [ ] **Linh** · #29: đọc quyết định #21, bình luận đồng ý hoặc góp ý
+
+### Thứ Ba 22/12
+- [x] **Cường, Linh** · #4: hết hạn góp ý, không ai phản đối, đã đóng
+- [x] **Linh** · #11 bản 1: nhận xét `results/compare_5b703f7.csv` và `results/baseline_0767c35.csv` (bình luận ở #10, 23/12)
+- [x] **Cường** · #8: có số A / B / AB trên dữ liệu trước khi lọc (PR #39, chờ sửa)
+- [x] **Long** · #6: tìm hiểu xung đột nhãn SR-BH và chỉ số meta-only AUC (PR #42)
+- [x] **Duy Anh** · #6: kiểm tay 300 mẫu, lọc SR-BH nhãn 0 giống SQLi, thay dữ liệu trên `main` (PR #43, #44, quyết định #26)
+- [x] **Duy Anh** · #23: gửi khung báo cáo, phân công phần viết (23/12, trễ 1 ngày)
+
+### Thứ Tư 23/12
+- [ ] **Cường** · #8: sửa 3 điểm ở PR #39 (cấu hình AB Compact). Sau đó chạy lại 5 cấu hình XGBoost trên dữ liệu mới ở PR riêng
+- [ ] **Long** · #5: rà 50 mẫu CSIC trong `other_attack.jsonl`
+- [ ] **Linh** · #10: bắt đầu sửa cách chọn ngưỡng (đọc bình luận ở #10 trước)
+
+### Thứ Năm 24/12
+- [x] **Long** · #6: kết luận trong `docs/du-lieu/R1-SRBH-xung-dot.md`; đã bổ sung số sau khi lọc
+- [ ] **Cường** · #9: bắt đầu giảm báo nhầm (nhóm `ky_hieu`, mật khẩu, tên có dấu nháy, từ khóa SQL; SQLi trong Cookie)
+- [ ] **Duy Anh** · Review và merge #8 nếu đạt
+
+### Thứ Sáu 25/12
+- [ ] **Long** · #7: bắt đầu lập tập vàng ~600 mẫu theo quy tắc đã chốt
+- [ ] **Cường** · #9: tiếp tục, chấm lại bằng `scripts/cham_stress.py`
+- [ ] **Linh** · #10: chạy thử trên dữ liệu thật
+
+### Thứ Bảy 26/12
+- [ ] **Linh** · #10: mở PR. FPR test phải đo tại ngưỡng chọn trên val, không dùng `recall_at_fpr`
+- [ ] **Duy Anh** · Review và merge #10 nếu đạt
+
+### Chủ Nhật 27/12
+- [ ] **Cường** · #9: mở PR, kèm kết quả stress trước/sau
+- [ ] **Duy Anh** · Kiểm tra đủ điều kiện đóng băng: #5, #6, #8, #9 đã merge chưa
+
+---
+
+## Tuần 2: 28/12 – 31/12
+
+### Thứ Hai 28/12: ĐÓNG BĂNG DỮ LIỆU VÀ ĐẶC TRƯNG
+- [ ] **Duy Anh** · #22: dựng lại dữ liệu **có `--loc-srbh`**, ghi mã commit + mã băm trong `manifest.json`, báo cả nhóm. Từ đây không sửa dữ liệu, đặc trưng
+- [ ] **Duy Anh** · Đưa bản nén dữ liệu mới lên repo (nếu dữ liệu thay đổi)
+
+### Thứ Ba 29/12
+- [ ] **Long** · #7: tập vàng xong, đưa lên repo
+- [ ] **Linh** · #11: chạy so sánh cuối trên dữ liệu đã đóng băng
+
+### Thứ Tư 30/12
+- [ ] **Linh** · #11 bản cuối: bảng so sánh, nhiều seed, biểu đồ, chấm trên tập vàng, kết luận chọn mô hình
+- [ ] **Duy Anh** · Review và merge #7, #11
+
+### Thứ Năm 31/12: HOÀN THÀNH
+- [ ] **Duy Anh** · #12: huấn luyện mô hình cuối theo kết luận #11, chấm stress_v3, lưu `results/`
+- [ ] **Duy Anh** · #12: chạy app với mô hình cuối, chốt mức "cao", kiểm tra đủ 5 chức năng, chụp ảnh
+- [ ] **Cả nhóm** · Từ đây không thêm tính năng mới
+
+---
+
+## Giai đoạn 2: Kiểm thử và sửa lỗi 01/01 – 10/01
+
+- [ ] **01–03/01 · Duy Anh** · #14: cài đặt và chạy lại từ đầu trên máy sạch, ghi `results/fresh_setup_<mã commit>.md`
+- [ ] **01–03/01 · Cả nhóm** · Mỗi người chạy lại phần của mình trên `main` mới nhất, báo lỗi bằng issue
+- [ ] **04/01 · Cả nhóm** · Sửa hết lỗi đã báo (mỗi lỗi một PR)
+- [ ] **05/01 · Long** · Bản nháp phần báo cáo: dữ liệu, gán nhãn, tập vàng
+- [ ] **05/01 · Cường** · Bản nháp phần báo cáo: đặc trưng, giao diện
+- [ ] **05/01 · Linh** · Bản nháp phần báo cáo: so sánh thuật toán, chọn ngưỡng
+- [ ] **05/01 · Duy Anh** · Bản nháp phần báo cáo: mở đầu, mô hình cuối, kiểm thử độ bền
+- [ ] **08/01 · Duy Anh** · Ghép báo cáo, kiểm tra mọi số liệu trích từ `results/` (có mã commit)
+- [ ] **09/01 · Cả nhóm** · Đọc chéo báo cáo, sửa
+- [ ] **10/01 · Duy Anh** · Chốt số liệu, bản nháp báo cáo đủ các phần
+
+---
+
+## Giai đoạn 3: Nghiệm thu 11/01 – 18/01
+
+- [ ] **11/01 · Duy Anh** · Slide trình bày + kịch bản demo
+- [ ] **12/01 · Cả nhóm** · Tập trình bày, demo thử trên máy sẽ dùng thật
+- [ ] **13–15/01 · Cả nhóm** · Trình bày và demo với thầy, ghi lại góp ý thành issue
+- [ ] **16–17/01 · Cả nhóm** · Sửa theo góp ý
+- [ ] **18/01 · Duy Anh** · Nộp bản cuối (báo cáo, code, kết quả)

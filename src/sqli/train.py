@@ -37,7 +37,7 @@ def build_pipeline(model: str, mode: str, y_train) -> Pipeline:
 
 def _row(name, mode, split, rep, fit_s=None):
     return {"model": name, "features": mode, "split": split, **{
-        k: rep[k] for k in ("threshold", "precision", "recall", "f1", "fpr", "roc_auc", "recall_at_fpr")},
+        k: rep[k] for k in ("threshold", "precision", "recall", "f1", "fpr", "roc_auc", "pr_auc", "recall_at_fpr")},
         "fit_seconds": fit_s}
 
 
@@ -62,9 +62,11 @@ def compare(data_dir: str, modes, models, out: str, only_baseline: bool = False)
     rows = []
 
     base = RuleBaseline()
+    # Baseline chọn ngưỡng trên cùng tập validation như mô hình ML (trước đây cố định 0.5).
+    base_thr = best_threshold_at_fpr(va["label"], base.score(va["request"]), MAX_FPR)
     for split_name, d in parts:
         s = base.score(d["request"])
-        rows.append(_row("baseline-luật", "-", split_name, report(d["label"], s, 0.5, MAX_FPR)))
+        rows.append(_row("baseline-luật", "-", split_name, report(d["label"], s, base_thr, MAX_FPR)))
 
     if not only_baseline:
         for mode in modes:
@@ -81,10 +83,13 @@ def compare(data_dir: str, modes, models, out: str, only_baseline: bool = False)
                 print(f"[compare] xong {m} / {mode} ({fit_s}s)")
 
     res = pd.DataFrame(rows)
+    # recall_at_fpr là chỉ số oracle; không chọn mô hình dựa trên các hàng test.
+    print("[compare] Lưu ý: recall_at_fpr là chỉ số oracle theo từng split; "
+          "recall/fpr dùng threshold cố định từ validation.")
     Path(out).parent.mkdir(parents=True, exist_ok=True)
     res.to_csv(out, index=False)
     show = res.copy()
-    for c in ("precision", "recall", "f1", "fpr", "roc_auc", "recall_at_fpr"):
+    for c in ("precision", "recall", "f1", "fpr", "roc_auc", "pr_auc", "recall_at_fpr"):
         show[c] = show[c].round(4)
     print(show.drop(columns=["threshold"]).to_string(index=False))
     print(f"\nĐã ghi {out}")

@@ -51,3 +51,18 @@ Tập vàng xác nhận thêm bằng hành vi thực thi trên DB lab (DVWA/Juic
 2. Vùng soi gồm đường dẫn, tham số, body và **giá trị Cookie**; bỏ các header khác. SQLi trong User-Agent, Referer và header khác là giới hạn đã biết.
 3. Đơn vị gán nhãn là **cả request**, khớp nhãn nguồn và cách mô hình chấm.
 4. Backtick sau số, ví dụ `keyword=2026` kèm backtick, được tính là SQLi dò tìm (`subtype=probe`) vì làm truy vấn số lỗi cú pháp.
+
+## 6. Gán nhãn SR-BH
+
+**Ngoại lệ khi dựng dữ liệu với `--loc-srbh`.** Mẫu SR-BH có nhãn nguồn
+`000-Normal` nhưng chứa tấn công khác vẫn giữ nhãn 0 với nghĩa “không phải SQLi”.
+Khi kiểm tay, vẫn ghi đúng loại tấn công theo bảng dưới. Bộ lọc chỉ tách nhóm
+`giong_sqli` sau khi chia tập, không chuyển mẫu sang nhãn 1.
+
+| Dấu hiệu trong request | Nhãn tay | Cách hiểu |
+|---|---|---|
+| URL có tên miền dạng `<dãy số>.owasp.org` | `tan_cong_khac` | Dấu vết ZAP thử chuyển hướng hoặc nhúng file từ ngoài. |
+| `<!--#exec cmd=...>` | `tan_cong_khac` | Chỉ thị thực thi lệnh qua SSI. |
+| `sleep(<số>)` | `sqli` | Hàm SQL có dấu ngoặc. |
+| `sleep <số>` sau ký tự lệnh | `tan_cong_khac` | Lệnh hệ thống không có dấu ngoặc. |
+| Chỉ có `{{ ... }}`, `@`, `%`, `c:\`, `- Copy`, `_backup`, tên file lạ, `Set-cookie: Tamper`, `TRACE` hoặc `OPTIONS`, không có payload tấn công | `binh_thuong` | Ghi vào cột `ghi_chu` là “nhiễu máy quét”. |

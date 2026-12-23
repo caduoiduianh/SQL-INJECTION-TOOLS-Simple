@@ -33,6 +33,9 @@ ruff check src app scripts tests
 python -m pytest -q                   # phải xanh
 python scripts/make_sample_data.py    # sinh dữ liệu GIẢ để chạy thử
 python -m sqli.train compare --data data/sample
+# Khi chạy với dữ liệu thật (đã dựng data/processed theo data/README.md):
+# python -m sqli.data external --payloads data/raw/payloads --benign data/raw/benign
+# python -m sqli.train train-xgb --data data/processed --mode AB
 streamlit run app/streamlit_app.py
 ```
 
@@ -50,17 +53,18 @@ src/sqli/        mã nguồn chính
   features.py      đặc trưng nhóm A + nhóm B (TF-IDF)
   baseline.py      baseline luật cứng
   models.py        XGBoost, Logistic Regression, Linear SVM, Random Forest
-  evaluate.py      Recall, F1, FPR, ROC-AUC, Recall tại FPR <= 2%
+  evaluate.py      Recall, F1, FPR, ROC-AUC, PR-AUC; ngưỡng chọn trên validation
   train.py         lệnh compare / train-xgb
   explain.py       dấu hiệu + tô sáng đoạn đáng ngờ cho giao diện
   model_io.py      lưu / nạp mô hình
 app/streamlit_app.py   giao diện demo
-scripts/               sinh dữ liệu giả
+scripts/               sinh dữ liệu giả, chấm bộ stress (cham_stress.py)
 tests/                 kiểm thử
-data/                  raw/ processed/ (không commit) và sample/ (dữ liệu giả); đọc data/README.md
+data/                  raw/ (không commit), processed/ (*.jsonl.xz đã nén), external/, stress/, sample/ (giả); đọc data/README.md
 docs/du-lieu/          data card, quy tắc gán nhãn, báo cáo dữ liệu của R1
-docs/                  TASKS.md (việc cần làm), WORKFLOW.md, ANTIGRAVITY_PROMPTS.md
-sandbox/R1..R4         thư mục cá nhân của từng thành viên
+docs/giao-viec/        hướng dẫn chi tiết việc của từng người
+docs/                  TASKS.md (việc cần làm), WORKFLOW.md
+results/               kết quả thực nghiệm dùng chung; đọc results/README.md
 ```
 
 ## Đọc gì trước?
