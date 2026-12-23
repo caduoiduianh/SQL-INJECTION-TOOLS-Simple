@@ -2,7 +2,7 @@
 
 Đề tài: Nghiên cứu và xây dựng công cụ phát hiện SQL Injection trong HTTP request bằng Machine Learning · Cập nhật 18/12/2026
 
-**Mảng:** Baseline và so sánh thuật toán · **GitHub:** Linh55
+**Mảng:** Baseline và so sánh thuật toán · **GitHub:** Ma1Linh
 
 ## 1. Vai trò
 
