@@ -92,3 +92,26 @@ def meets_targets(r: dict) -> dict:
         "f1>=0.95": r["f1"] >= TARGETS["f1"],
         "fpr<=0.02": r["fpr"] <= TARGETS["fpr"],
     }
+
+
+def threshold_by_source(y_true, scores, sources, max_fpr: float = 0.02) -> float:
+    """Ngưỡng giữ FPR <= max_fpr ở từng nguồn, lấy ngưỡng cao nhất. Chỉ dùng trên VALIDATION.
+
+    Nguồn không có mẫu nhãn 0 (ví dụ sqli_aug) được bỏ qua. Nguồn ít mẫu nhãn 0
+    cho ngưỡng chặt: dưới 1/max_fpr mẫu thì không mẫu nào được phép báo nhầm.
+    """
+    y, s = _arrays(y_true, scores)
+    src = np.asarray(sources).astype(str)
+    if len(src) != len(y):
+        raise ValueError("Nguồn phải cùng độ dài với nhãn")
+    if not 0 <= max_fpr <= 1:
+        raise ValueError("max_fpr phải nằm trong [0, 1]")
+    thresholds = []
+    for name in np.unique(src):
+        neg = s[(src == name) & (y == 0)]
+        if len(neg):
+            q = np.quantile(neg, 1 - max_fpr, method="higher")
+            thresholds.append(float(np.nextafter(q, np.inf)))
+    if not thresholds:
+        raise ValueError("Cần ít nhất một mẫu nhãn 0 để chọn ngưỡng")
+    return max(thresholds)
