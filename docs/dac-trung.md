@@ -2,13 +2,21 @@
 
 **Issue #8 · Cường (luogcuog) · Commit thực nghiệm `164d926`**
 
-**Chọn XGBoost + AB Short cho bước đánh giá tiếp theo.** Cấu hình này ghép 16 đặc trưng thủ công với TF-IDF ký tự 1–3, tối đa 20.000 đặc trưng, `min_df=1` và `sublinear_tf=True`. Trên validation, mô hình phát hiện 10.870/10.877 mẫu SQLi và báo nhầm 274/15.684 mẫu bình thường. Recall đạt 99,9356%, FPR 1,7470% và F1 98,7239%.
+> **Cập nhật 23/12/2026.** Các số trong file này chạy trên dữ liệu **trước khi lọc SR-BH** (quyết định #26), không đưa vào bảng cuối của báo cáo. Cần chạy lại XGBoost với A, B Compact, AB Base, AB Short và AB Compact trên dữ liệu mới.
 
-Ngưỡng của lần chạy là `0.0288675669580698` trên thang 0–1 (xấp xỉ 2,8868%). Khi tái hiện kết quả, dùng giá trị gốc. Nếu huấn luyện lại, chọn lại ngưỡng trên validation. Giao diện #13 cần hỗ trợ ngưỡng dưới 5% và giữ độ chính xác của ngưỡng mô hình khi đặt lại.
+**Nhóm chốt XGBoost + AB Compact (quyết định #24).** Cấu hình này ghép 16 đặc trưng thủ công với TF-IDF ký tự 2–5, tối đa 20.000 đặc trưng, `min_df=2` và `sublinear_tf=True`. Trên validation, mô hình phát hiện 10.859/10.877 mẫu SQLi và báo nhầm 194/15.684 mẫu bình thường. Recall đạt 99,8345%, FPR 1,2369% và F1 99,0333%.
+
+**Vì sao không chọn AB Short.** Theo tiêu chí ban đầu (recall cao nhất với FPR ≤ 2%) thì AB Short đứng đầu. Ngày 22/12, sau khi xem kết quả validation, nhóm đổi tiêu chí thành recall ≥ 99% và FPR ≤ 2%, rồi lấy FPR thấp nhất. Recall của cả hai đều vượt xa mục tiêu 95%, còn chỉ tiêu chưa đạt là FPR. AB Compact bỏ sót thêm 11 mẫu nhưng bớt 80 ca báo nhầm.
+
+## AB Short, cấu hình đối chứng
+
+AB Short dùng TF-IDF ký tự 1–3, tối đa 20.000 đặc trưng, `min_df=1`. Trên validation, mô hình phát hiện 10.870/10.877 mẫu SQLi và báo nhầm 274/15.684 mẫu bình thường. Recall đạt 99,9356%, FPR 1,7470% và F1 98,7239%.
+
+Ngưỡng của AB Short trong lần chạy là `0.0288675669580698` trên thang 0–1 (xấp xỉ 2,8868%). Khi tái hiện kết quả, dùng giá trị gốc. Nếu huấn luyện lại, chọn lại ngưỡng trên validation. Giao diện #13 cần hỗ trợ ngưỡng dưới 5% và giữ độ chính xác của ngưỡng mô hình khi đặt lại.
 
 - **So với B Short**, hai cấu hình cùng bỏ sót 7 mẫu. AB Short giảm 20 báo nhầm nên thắng khi xét tiêu chí phụ.
 - **So với AB Base**, AB Short giảm 8 ca bỏ sót và 19 báo nhầm.
-- **So với AB Compact**, AB Short phát hiện thêm 11 ca nhưng tăng 80 báo nhầm. AB Compact có FPR thấp nhất và F1 cao nhất, đáng giữ làm đối chứng cho #9.
+- **So với AB Compact**, AB Short phát hiện thêm 11 ca nhưng tăng 80 báo nhầm. AB Compact có FPR thấp nhất và F1 cao nhất.
 
 ## Từ request tới dữ liệu đầu vào
 
@@ -50,13 +58,13 @@ B dùng TF-IDF trên các cụm ký tự liên tiếp sau chuẩn hóa khoảng 
 | base · mặc định | 2–5 | 50 000 | 2 |
 | short | 1–3 | 20 000 | 1 |
 | long | 3–6 | 100 000 | 5 |
-| compact | 2–5 | 20 000 | 2 |
+| compact · đã chốt | 2–5 | 20 000 | 2 |
 
 Chỉ cặp base và compact cô lập thay đổi của giới hạn số đặc trưng. Hai cấu hình còn lại thay đổi đồng thời nhiều tham số, nên không thể quy toàn bộ chênh lệch cho độ dài n-gram.
 
 ## Quy trình chọn cấu hình
 
-Chạy A một lần và B, AB mỗi nhóm bốn cấu hình cho từng mô hình Logistic Regression và XGBoost. Chỉ học từ điển và huấn luyện trên train. Chọn ngưỡng trên validation theo hàm của dự án. Loại cấu hình có FPR thực đo vượt 2%. Ưu tiên recall cao nhất, sau đó FPR thấp hơn và F1 cao hơn nếu hòa. Chỉ dùng tập test sau khi nhóm khóa cấu hình.
+Chạy A một lần và B, AB mỗi nhóm bốn cấu hình cho từng mô hình Logistic Regression và XGBoost. Chỉ học từ điển và huấn luyện trên train. Chọn ngưỡng trên validation theo hàm của dự án. Loại cấu hình có FPR thực đo vượt 2%. Khi chạy thí nghiệm, bảng được xếp theo recall cao nhất, sau đó FPR thấp hơn và F1 cao hơn nếu hòa. Quyết định cuối theo tiêu chí mới nêu ở đầu file. Chỉ dùng tập test sau khi nhóm khóa cấu hình.
 
 
 ## Kết quả của 18 lượt chạy
@@ -116,6 +124,8 @@ Nguồn [CSV trọng số](../results/cuong_importance_164d926.csv). Bảng xế
 
 ## Tái lập và giới hạn
 
-Chạy `python scripts/cuong_dactrung.py` từ gốc dự án tại commit thí nghiệm với cùng train và val, trong thư mục chưa có CSV cùng tên. Script thử cấu hình qua tham số của bộ trích xuất. Để dùng lại Short cần đặt đủ ba tham số TF-IDF nêu trên. Chỉ đặt mode AB vẫn có thể dùng Base.
+Chạy `python scripts/cuong_dactrung.py` từ gốc dự án tại commit thí nghiệm với cùng train và val, trong thư mục chưa có CSV cùng tên. Script thử cấu hình qua tham số của bộ trích xuất. Để huấn luyện bằng cấu hình đã chốt, thêm `--tfidf compact` vào lệnh `train-xgb` hoặc `compare`. Không thêm cờ này thì chương trình dùng Base.
+
+Phiên bản Python, xgboost và scikit-learn của lần chạy: **CHƯA GHI**, chờ Cường bổ sung. Ngưỡng AB Base của lần chạy này là 0,0358, còn trên máy trưởng nhóm là 0,0348.
 
 Các điểm số được tính lại từ TP, FP, TN, FN trong CSV để kiểm tra tính nhất quán. Việc chọn cấu hình và ngưỡng cùng trên validation có thể khiến kết quả lạc quan. Chưa kết luận về test, external hoặc stress. Chưa có dự đoán từng mẫu để kiểm tra sự khác biệt có ý nghĩa thống kê hay không.

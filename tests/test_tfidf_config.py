@@ -12,6 +12,7 @@ from sqli.model_io import load_detector
 @pytest.mark.parametrize("name,gram,limit,minimum", [
     ("base", (2, 5), 50000, 2),
     ("short", (1, 3), 20000, 1),
+    ("compact", (2, 5), 20000, 2),
 ])
 def test_vectorizer(mode, name, gram, limit, minimum):
     features = build_features(mode, tfidf=name)
@@ -30,20 +31,21 @@ def test_preserve_existing_api():
         build_features("B", tfidf="unknown")
 
 
-def test_short_cli_on_sample(tmp_path, monkeypatch):
+@pytest.mark.parametrize("name,gram", [("short", (1, 3)), ("compact", (2, 5))])
+def test_tfidf_cli_on_sample(name, gram, tmp_path, monkeypatch):
     from pathlib import Path
 
     data = Path(__file__).resolve().parents[1] / "data" / "sample"
     output = tmp_path / "example.joblib"
     monkeypatch.setattr(sys, "argv", ["train", "train-xgb", "--data", str(data), "--mode", "AB",
-                                      "--tfidf", "short", "--out", str(output)])
+                                      "--tfidf", name, "--out", str(output)])
     train.main()
     meta = json.loads(output.with_suffix(".json").read_text(encoding="utf-8"))
-    assert meta["tfidf"] == "short"
+    assert meta["tfidf"] == name
     assert meta["threshold_chosen_on"] == "val"
     det = load_detector(output)
     vec = dict(det.pipeline.named_steps["features"].transformer_list)["B"]
-    assert vec.ngram_range == (1, 3)
+    assert vec.ngram_range == gram
     assert det.score(["hello"]).shape == (1,)
 
 

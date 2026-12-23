@@ -3,7 +3,7 @@
 Hai lệnh:
   python -m sqli.train compare   --data data/processed --modes A B AB
       -> thi các thuật toán + baseline trên cùng tập test, ghi results/compare.csv
-  python -m sqli.train train-xgb --data data/processed --mode AB --tfidf short
+  python -m sqli.train train-xgb --data data/processed --mode AB --tfidf compact
       -> huấn luyện XGBoost, chọn ngưỡng trên validation (FPR <= 2%),
          lưu models/xgb_sqli.joblib cho giao diện dùng
 
@@ -131,7 +131,7 @@ def main():
     t.add_argument("--out", default="models/xgb_sqli.joblib")
     for parser in (c, t):
         parser.add_argument("--tfidf", choices=list(TFIDF_CONFIGS), default="base",
-                            help="TF-IDF cho B/AB: base mặc định, short theo Issue #8.")
+                            help="TF-IDF cho B/AB: base mặc định, compact là cấu hình đã chốt (#8), short để đối chứng.")
     a = ap.parse_args()
     if a.cmd == "compare":
         compare(a.data, a.modes, a.models, a.out, a.only_baseline, tfidf=a.tfidf)

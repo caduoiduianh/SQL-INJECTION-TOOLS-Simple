@@ -81,6 +81,7 @@ class HandcraftedFeatures(BaseEstimator, TransformerMixin):
 TFIDF_CONFIGS = {
     "base": {"ngram_range": (2, 5), "max_features": 50000, "min_df": 2},
     "short": {"ngram_range": (1, 3), "max_features": 20000, "min_df": 1},
+    "compact": {"ngram_range": (2, 5), "max_features": 20000, "min_df": 2},
 }
 
 
@@ -89,7 +90,8 @@ def build_features(
 ):
     """Tạo bộ trích xuất đặc trưng nhận vào danh sách request thô.
 
-    tfidf: "base" (gốc) hoặc "short" (đề xuất #8), chỉ áp dụng cho B và AB.
+    tfidf: "compact" (đã chốt, quyết định #24), "base" (gốc, mặc định) hoặc
+           "short" (đối chứng). Chỉ áp dụng cho B và AB.
     max_tfidf: nếu truyền, ghi đè max_features của cấu hình đã chọn.
     mode:  "A" | "B" | "AB"
     scale: True nếu dùng với mô hình tuyến tính (LogReg, SVM) để đưa nhóm A
