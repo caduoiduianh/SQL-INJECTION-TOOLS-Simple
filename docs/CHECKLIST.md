@@ -33,7 +33,7 @@
 ### Thứ Tư 23/12
 - [ ] **Cường** · #8: sửa 3 điểm ở PR #39 (cấu hình AB Compact). Sau đó chạy lại 5 cấu hình XGBoost trên dữ liệu mới ở PR riêng
 - [ ] **Long** · #5: rà 50 mẫu CSIC trong `other_attack.jsonl`
-- [ ] **Linh** · #10: bắt đầu sửa cách chọn ngưỡng (đọc bình luận ở #10 trước)
+- [x] **Linh** · #10: chọn ngưỡng "theo nguồn 2%" trên validation (PR #47)
 
 ### Thứ Năm 24/12
 - [x] **Long** · #6: kết luận trong `docs/du-lieu/R1-SRBH-xung-dot.md`; đã bổ sung số sau khi lọc
@@ -43,7 +43,7 @@
 ### Thứ Sáu 25/12
 - [ ] **Long** · #7: bắt đầu lập tập vàng ~600 mẫu theo quy tắc đã chốt
 - [ ] **Cường** · #9: tiếp tục, chấm lại bằng `scripts/cham_stress.py`
-- [ ] **Linh** · #10: chạy thử trên dữ liệu thật
+- [x] **Linh** · #10: chạy thử trên dữ liệu thật (PR #47)
 
 ### Thứ Bảy 26/12
 - [ ] **Linh** · #10: mở PR. FPR test phải đo tại ngưỡng chọn trên val, không dùng `recall_at_fpr`
@@ -51,7 +51,7 @@
 
 ### Chủ Nhật 27/12
 - [ ] **Cường** · #9: mở PR, kèm kết quả stress trước/sau
-- [ ] **Duy Anh** · Kiểm tra đủ điều kiện đóng băng: #5, #6, #8, #9 đã merge chưa
+- [ ] **Duy Anh** · Kiểm tra đủ điều kiện đóng băng: #5, #8, #9, #10 đã merge chưa
 
 ---
 
