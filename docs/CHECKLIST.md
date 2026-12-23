@@ -1,6 +1,6 @@
 # Checklist từng ngày
 
-> Cập nhật 21/12/2026. Lịch: hoàn thành **31/12/2026** (đóng băng dữ liệu + đặc trưng **28/12**) · kiểm thử và sửa lỗi **01–10/01/2027** · nghiệm thu **11–18/01/2027**.
+> Cập nhật 23/12/2026. Lịch: hoàn thành **31/12/2026** (đóng băng dữ liệu + đặc trưng **28/12**) · kiểm thử và sửa lỗi **01–10/01/2027** · nghiệm thu **11–18/01/2027**.
 > Chi tiết từng việc: xem issue có số tương ứng và `docs/giao-viec/`.
 
 **Cách đánh dấu:** xong việc nào thì đổi `- [ ]` thành `- [x]` và ghi số PR hoặc link bình luận bên cạnh. Sửa thẳng trên GitHub (nút bút chì) hoặc qua PR. Chưa xong đúng ngày thì **không xóa dòng**, ghi thêm `→ dời sang dd/mm, lý do: ...`.
@@ -16,26 +16,27 @@
 - [x] **Duy Anh** · Đưa file dùng chung lên repo (PR #32, #33), sửa đánh giá (PR #34), dọn repo (PR #36)
 - [x] **Cường** · Giao diện #13 (PR #30, đã merge)
 - [ ] **Long** · #4: đọc quyết định, có ý kiến thì bình luận
-- [ ] **Long** · #5: thêm 50+50 mẫu SR-BH và giấy phép CSIC vào PR #31
+- [x] **Long** · #5: 50+50 mẫu SR-BH (PR #42, thay PR #31 đã đóng). Còn 50 mẫu CSIC `other_attack`
 - [ ] **Long** · #17: bình luận xác nhận đã có đủ dữ liệu gốc (có SR-BH)
 - [ ] **Cường** · #17: bình luận xác nhận đã có `bo_100k_v2.csv` và giải nén được `*.jsonl.xz`
 - [ ] **Linh** · #28: lấy tập external mới, bình luận "đã có file"
 - [ ] **Linh** · #29: đọc quyết định #21, bình luận đồng ý hoặc góp ý
 
 ### Thứ Ba 22/12
-- [ ] **Cường, Linh** · #4: hạn cuối phản đối 4 câu đã chốt (không có ý kiến thì coi như chốt)
-- [ ] **Linh** · #11 bản 1: đọc hiểu `results/compare_5b703f7.csv` và `results/baseline_0767c35.csv`, bình luận nhận xét vào #11
-- [ ] **Cường** · #8: chạy `compare` trên dữ liệu thật, có số A / B / AB
-- [ ] **Long** · #6: bắt đầu tìm hiểu xung đột nhãn SR-BH và chỉ số meta-only AUC
-- [ ] **Duy Anh** · #23: gửi khung báo cáo, phân công phần viết cho từng người
+- [x] **Cường, Linh** · #4: hết hạn góp ý, không ai phản đối, đã đóng
+- [x] **Linh** · #11 bản 1: nhận xét `results/compare_5b703f7.csv` và `results/baseline_0767c35.csv` (bình luận ở #10, 23/12)
+- [x] **Cường** · #8: có số A / B / AB trên dữ liệu trước khi lọc (PR #39, chờ sửa)
+- [x] **Long** · #6: tìm hiểu xung đột nhãn SR-BH và chỉ số meta-only AUC (PR #42)
+- [x] **Duy Anh** · #6: kiểm tay 300 mẫu, lọc SR-BH nhãn 0 giống SQLi, thay dữ liệu trên `main` (PR #43, #44, quyết định #26)
+- [x] **Duy Anh** · #23: gửi khung báo cáo, phân công phần viết (23/12, trễ 1 ngày)
 
 ### Thứ Tư 23/12
-- [ ] **Cường** · #8: mở PR, chốt cấu hình đặc trưng và TF-IDF, kết quả lưu `results/compare_<mã commit>.csv`
-- [ ] **Long** · #5: PR #31 đủ phần SR-BH, đổi thành `Closes #5`
+- [ ] **Cường** · #8: sửa 3 điểm ở PR #39 (cấu hình AB Compact). Sau đó chạy lại 5 cấu hình XGBoost trên dữ liệu mới ở PR riêng
+- [ ] **Long** · #5: rà 50 mẫu CSIC trong `other_attack.jsonl`
 - [ ] **Linh** · #10: bắt đầu sửa cách chọn ngưỡng (đọc bình luận ở #10 trước)
 
 ### Thứ Năm 24/12
-- [ ] **Long** · #6: mở PR hoặc bình luận kết luận (xung đột nhãn SR-BH, meta-only AUC, đề xuất xử lý)
+- [x] **Long** · #6: kết luận trong `docs/du-lieu/R1-SRBH-xung-dot.md`; đã bổ sung số sau khi lọc
 - [ ] **Cường** · #9: bắt đầu giảm báo nhầm (nhóm `ky_hieu`, mật khẩu, tên có dấu nháy, từ khóa SQL; SQLi trong Cookie)
 - [ ] **Duy Anh** · Review và merge #8 nếu đạt
 
@@ -46,7 +47,7 @@
 
 ### Thứ Bảy 26/12
 - [ ] **Linh** · #10: mở PR. FPR test phải đo tại ngưỡng chọn trên val, không dùng `recall_at_fpr`
-- [ ] **Duy Anh** · Review và merge #6, #10 nếu đạt
+- [ ] **Duy Anh** · Review và merge #10 nếu đạt
 
 ### Chủ Nhật 27/12
 - [ ] **Cường** · #9: mở PR, kèm kết quả stress trước/sau
@@ -57,7 +58,7 @@
 ## Tuần 2: 28/12 – 31/12
 
 ### Thứ Hai 28/12: ĐÓNG BĂNG DỮ LIỆU VÀ ĐẶC TRƯNG
-- [ ] **Duy Anh** · #22: dựng lại dữ liệu, ghi mã commit + mã băm trong `manifest.json`, báo cả nhóm. Từ đây không sửa dữ liệu, đặc trưng
+- [ ] **Duy Anh** · #22: dựng lại dữ liệu **có `--loc-srbh`**, ghi mã commit + mã băm trong `manifest.json`, báo cả nhóm. Từ đây không sửa dữ liệu, đặc trưng
 - [ ] **Duy Anh** · Đưa bản nén dữ liệu mới lên repo (nếu dữ liệu thay đổi)
 
 ### Thứ Ba 29/12
