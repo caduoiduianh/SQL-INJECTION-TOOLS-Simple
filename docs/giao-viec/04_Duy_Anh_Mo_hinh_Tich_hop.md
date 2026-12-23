@@ -60,7 +60,7 @@ PR nằm chờ là cả nhóm chờ. Bản dữ liệu chung là điều kiện 
 #### Các bước
 
 1. Review PR trong ngày: CI xanh, đúng phạm vi issue, có bảng trước/sau nếu đổi số; merge bằng Squash and merge.
-2. 28/12: sau khi #6, #9 merge, dựng lại `data/processed`, ghi mã commit và hash từ `manifest.json` vào issue #12, báo cả nhóm.
+2. 28/12: sau khi #8, #9, #10 merge, dựng lại `data/processed` **có `--loc-srbh`** theo `data/README.md`, ghi mã commit và hash từ `manifest.json` vào issue #22, báo cả nhóm.
 3. Gán chéo ~150 mẫu tập vàng cho Long (27–28/12), không xem nhãn của Long.
 
 | Mục | Nội dung |
@@ -77,7 +77,7 @@ App cần một mô hình cuối, train trên bản đóng băng, ngưỡng ch�
 
 #### Các bước
 
-1. Train mô hình theo kết luận #11 (nếu là XGBoost: `python -m sqli.train train-xgb --data data/processed --mode AB`).
+1. Train mô hình theo kết luận #11 (nếu là XGBoost: `python -m sqli.train train-xgb --data data/processed --mode AB --tfidf compact`).
 2. Lọc payload chặt hơn (bỏ payload không có cú pháp SQL như `21 %`, `+sqlvuln`), chấm `stress_v3`.
 3. Lưu số vào `results/` kèm mã commit; ghép vào app cùng Cường.
 

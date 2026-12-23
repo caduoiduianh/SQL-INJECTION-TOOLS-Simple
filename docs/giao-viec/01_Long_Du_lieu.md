@@ -45,22 +45,22 @@ Luật gán nhãn CSIC chỉ đánh dấu những request nó nhận ra là SQLi
 
 1. Nhận dữ liệu gốc SR-BH (`data_capec_multilabel.csv`) và HttpParams (`payload_full.csv`) từ Duy Anh qua Drive, đặt vào `data/raw/` như `data/README.md`.
 2. Dựng lại `data/processed/` bằng đúng lệnh `python -m sqlidata.build ... --hardneg 6000 --sqli-aug 2000 --loc-srbh`. Kiểm tra số dòng: train 78.059, val 25.893, test 25.932. Lệch thì báo Duy Anh.
-3. Rà 50 mẫu nhãn 1 và 50 mẫu nhãn 0 của SR-BH, theo phép thử ở mục 2 của `quy_tac_gan_nhan.md`.
+3. (Xong, PR #42) Rà 50 mẫu nhãn 1 và 50 mẫu nhãn 0 của SR-BH, theo phép thử ở mục 2 của `quy_tac_gan_nhan.md`.
 4. Rà 50 mẫu CSIC trong `other_attack.jsonl`: có SQLi nào bị luật bỏ sót không.
 5. Rà lại HttpParams trên bản vừa dựng (bản 18/12 là bản v0 khác).
-6. Kết quả rà nằm ở `docs/du-lieu/kiem_tay_nhan.md` (PR #31, nhánh `long/5-kiem-tay-nhan`): thêm phần SR-BH vào đó (số rà, số nghi sai, tỉ lệ kèm cận trên, seed, danh sách ID nghi sai).
-7. Câu backtick đã chốt ở #4 (Câu 4): tính là SQLi dò tìm. Cập nhật `docs/du-lieu/quy_tac_gan_nhan.md` theo 4 câu đã chốt, có thể gộp vào PR #31.
-8. Ghi giấy phép CSIC 2010 vào bảng nguồn trong `data/README.md` (chuyển từ #18).
-9. Push lên nhánh `long/5-kiem-tay-nhan`, đổi mô tả PR #31 thành `Closes #5`.
+6. Ghi kết quả vào `docs/du-lieu/kiem_tay_nhan.md` trên nhánh mới tạo từ `main` (số rà, số nghi sai, tỉ lệ kèm cận trên, seed, danh sách ID nghi sai).
+7. (Xong, PR #42) Cập nhật `docs/du-lieu/quy_tac_gan_nhan.md` theo 4 câu đã chốt ở #4.
+8. (Xong, PR #42) Ghi giấy phép CSIC 2010 vào bảng nguồn trong `data/README.md` (chuyển từ #18).
+9. Mở PR, dòng đầu ghi `Closes #5`.
 
 | Mục | Nội dung |
 |---|---|
-| Nộp | `results/kiem_tay_nhan.md` có đủ 5 nguồn + nhóm other_attack của CSIC. |
+| Nộp | `docs/du-lieu/kiem_tay_nhan.md` có đủ 5 nguồn + nhóm other_attack của CSIC. |
 | Xong khi | PR đã merge. |
 | Chờ ai | Duy Anh gửi dữ liệu gốc (19/12) |
 | Ai chờ mình | Cả nhóm: biết dữ liệu đáng tin đến đâu để viết báo cáo |
 
-### Việc 2. Tìm hiểu xung đột nhãn SR-BH · #6 · hạn 24/12/2026
+### Việc 2. Tìm hiểu xung đột nhãn SR-BH · #6 · ĐÃ XONG 23/12 (PR #42, #46)
 
 #### Vì sao phải làm
 

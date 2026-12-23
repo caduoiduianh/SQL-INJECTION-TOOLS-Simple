@@ -1,6 +1,6 @@
 # Việc cần làm theo từng người
 
-> Cập nhật 18/12/2026. Thay bản phân công nháp ngày 17/12.
+> Cập nhật 23/12/2026. Thay bản phân công nháp ngày 17/12.
 > Hướng dẫn chi tiết từng bước nằm trong `docs/giao-viec/`: `00_Ke_hoach_tong.md` cho cả nhóm, `01`–`04` cho từng người. Trạng thái mới nhất xem trên issue của từng việc.
 
 ## Lịch
@@ -15,18 +15,18 @@
 
 | Người | Issue | Việc | Hạn | Chờ ai / Ai chờ |
 |---|---|---|---|---|
-| Cả nhóm | #4 | Chốt các câu hỏi về quy tắc gán nhãn (gồm câu hỏi backtick) | 21/12 | Long cần để làm #5, #7 |
-| Long | #5 | Kiểm tay nhãn đủ 5 nguồn và nhóm "tấn công khác" của CSIC | 21/12 | Chờ dữ liệu gốc từ Duy Anh |
-| Long | #6 | Xung đột nhãn SR-BH và meta_only_auc 0,65 | 24/12 | Duy Anh đóng băng dữ liệu 28/12 |
+| Cả nhóm | #4 | Chốt các câu hỏi về quy tắc gán nhãn (gồm câu hỏi backtick) | Xong 23/12 | Long cần để làm #5, #7 |
+| Long | #5 | Kiểm tay nhãn: còn 50 mẫu "tấn công khác" của CSIC | 24/12 |  |
+| Long | #6 | Xung đột nhãn SR-BH và meta_only_auc | Xong 23/12 (PR #42, #46) |  |
 | Long | #7 | Tập vàng ~600 mẫu gán tay | 29/12 | Linh chấm trên tập vàng 30/12 |
 | Cường | #8 | So sánh đặc trưng A/B/AB, chọn cấu hình TF-IDF | 23/12 | Cường làm #9 trên cấu hình này |
 | Cường | #9 | Giảm báo nhầm: ký hiệu, mật khẩu, dấu nháy, từ khóa SQL; SQLi trong cookie | 27/12 | Đóng băng 28/12; Linh và Duy Anh chờ |
 | Cường | #13 | Giao diện: ngưỡng từ 1%, ngưỡng đề xuất, tự nạp lại mô hình | Xong 21/12 (PR #30) | Duy Anh ghép mô hình cuối 31/12 |
-| Linh | #11 | Bản 1: đọc hiểu bảng so sánh chạy lại ngày 18/12 | 22/12 |  |
+| Linh | #11 | Bản 1: đọc hiểu bảng so sánh chạy lại ngày 18/12 | Xong 23/12 |  |
 | Linh | #10 | Sửa cách chọn ngưỡng (val 2% nhưng test 5%) | 26/12 | Duy Anh dùng cho mô hình cuối |
 | Linh | #11 | Bản cuối: so sánh nhiều seed, biểu đồ, kết luận chọn mô hình | 30/12 | Chờ đóng băng 28/12 và tập vàng 29/12 |
 | Duy Anh |  | Gửi dữ liệu gốc; review PR mỗi ngày | 19/12, liên tục |  |
-| Duy Anh |  | Dựng lại và đóng băng dữ liệu | 28/12 | Chờ #6, #9 |
+| Duy Anh |  | Dựng lại và đóng băng dữ liệu (#22) | 28/12 | Chờ #8, #9, #10 |
 | Duy Anh | #12 | Mô hình cuối, chấm stress_v3 | 31/12 | Chờ #10, #11 |
 | Duy Anh | #14 | Kiểm thử đầu cuối, tổng hợp số liệu | 01/01 – 10/01 | Cả nhóm sửa lỗi |
 
@@ -47,6 +47,6 @@ python -m pytest -q tests
 python -m sqlidata.build --csic-dir data/raw/csic2010 --httpparams data/raw/HttpParamsDataset/payload_full.csv \
     --srbh data/raw/srbh2020/data_capec_multilabel.csv --hardneg 6000 --sqli-aug 2000 --loc-srbh --out data/processed
 python -m sqli.train compare --data data/processed --modes A B AB --out results/compare_$(git rev-parse --short HEAD).csv
-python -m sqli.train train-xgb --data data/processed --mode AB
+python -m sqli.train train-xgb --data data/processed --mode AB   # sau PR #39: thêm --tfidf compact
 streamlit run app/streamlit_app.py
 ```
