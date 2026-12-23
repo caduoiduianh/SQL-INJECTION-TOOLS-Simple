@@ -3,7 +3,7 @@
 Hai lệnh:
   python -m sqli.train compare   --data data/processed --modes A B AB
       -> thi các thuật toán + baseline trên cùng tập test, ghi results/compare.csv
-  python -m sqli.train train-xgb --data data/processed --mode AB
+  python -m sqli.train train-xgb --data data/processed --mode AB --tfidf compact
       -> huấn luyện XGBoost, chọn ngưỡng trên validation (FPR <= 2%),
          lưu models/xgb_sqli.joblib cho giao diện dùng
 
@@ -23,15 +23,15 @@ from sklearn.pipeline import Pipeline
 from .baseline import RuleBaseline
 from .data import load_external, load_split
 from .evaluate import meets_targets, report, threshold_by_source
-from .features import build_features
+from .features import TFIDF_CONFIGS, build_features
 from .model_io import save_model
 from .models import MODEL_NAMES, NEEDS_SCALE, make_model
 
 MAX_FPR = 0.02
 
 
-def build_pipeline(model: str, mode: str, y_train) -> Pipeline:
-    feats = build_features(mode, scale=NEEDS_SCALE[model])
+def build_pipeline(model: str, mode: str, y_train, *, tfidf: str = "base") -> Pipeline:
+    feats = build_features(mode, scale=NEEDS_SCALE[model], tfidf=tfidf)
     return Pipeline([("features", feats), ("clf", make_model(model, y_train))])
 
 
@@ -55,10 +55,10 @@ def eval_parts(te: pd.DataFrame, ext: pd.DataFrame | None):
     return parts
 
 
-def compare(data_dir: str, modes, models, out: str, only_baseline: bool = False):
+def compare(data_dir: str, modes, models, out: str, only_baseline: bool = False, *, tfidf: str = "base"):
     tr, va, te = load_split(data_dir)
     ext = load_external(data_dir)
-    parts = eval_parts(te, ext)
+    parts = [("val", va)] + eval_parts(te, ext)  # hàng val dùng để chọn mô hình, không chọn trên test
     rows = []
 
     base = RuleBaseline()
@@ -73,7 +73,7 @@ def compare(data_dir: str, modes, models, out: str, only_baseline: bool = False)
         for mode in modes:
             for m in models:
                 t0 = time.time()
-                pipe = build_pipeline(m, mode, tr["label"].values)
+                pipe = build_pipeline(m, mode, tr["label"].values, tfidf=tfidf)
                 pipe.fit(tr["request"], tr["label"])
                 fit_s = round(time.time() - t0, 1)
                 sv = pipe.predict_proba(va["request"])[:, 1]
@@ -84,6 +84,7 @@ def compare(data_dir: str, modes, models, out: str, only_baseline: bool = False)
                 print(f"[compare] xong {m} / {mode} ({fit_s}s)")
 
     res = pd.DataFrame(rows)
+    res["tfidf"] = res["features"].map({"B": tfidf, "AB": tfidf}).fillna("-")
     # recall_at_fpr là chỉ số oracle; không chọn mô hình dựa trên các hàng test.
     print("[compare] Lưu ý: recall_at_fpr là chỉ số oracle theo từng split; "
           "recall/fpr dùng threshold cố định từ validation.")
@@ -97,9 +98,9 @@ def compare(data_dir: str, modes, models, out: str, only_baseline: bool = False)
     return res
 
 
-def train_xgb(data_dir: str, mode: str, out: str):
+def train_xgb(data_dir: str, mode: str, out: str, *, tfidf: str = "base"):
     tr, va, te = load_split(data_dir)
-    pipe = build_pipeline("xgb", mode, tr["label"].values)
+    pipe = build_pipeline("xgb", mode, tr["label"].values, tfidf=tfidf)
     pipe.fit(tr["request"], tr["label"])
     thr = threshold_by_source(va["label"], pipe.predict_proba(va["request"])[:, 1],
                               va["source"], MAX_FPR)
@@ -107,8 +108,13 @@ def train_xgb(data_dir: str, mode: str, out: str):
     meta = {"name": f"XGBoost ({mode})", "features": mode, "threshold_chosen_on": "val",
             "threshold_method": "theo_nguon",
             "max_fpr": MAX_FPR, "test": rep, "targets_met": meets_targets(rep)}
+    if "B" in mode.upper():
+        meta["tfidf"] = tfidf
+        meta["tfidf_params"] = TFIDF_CONFIGS[tfidf].copy()
+        if tfidf != "base":
+            meta["name"] = f"XGBoost ({mode} {tfidf})"
     save_model(pipe, thr, meta, out)
-    Path(out).with_suffix(".json").write_text(json.dumps(meta, indent=2, ensure_ascii=False))
+    Path(out).with_suffix(".json").write_text(json.dumps(meta, indent=2, ensure_ascii=False), encoding="utf-8")
     print(json.dumps(meta, indent=2, ensure_ascii=False))
     print(f"\nĐã lưu mô hình: {out}")
 
@@ -126,11 +132,14 @@ def main():
     t.add_argument("--data", default="data/processed")
     t.add_argument("--mode", default="AB", choices=["A", "B", "AB"])
     t.add_argument("--out", default="models/xgb_sqli.joblib")
+    for parser in (c, t):
+        parser.add_argument("--tfidf", choices=list(TFIDF_CONFIGS), default="base",
+                            help="TF-IDF cho B/AB: base mặc định, compact là cấu hình đã chốt (#8), short để đối chứng.")
     a = ap.parse_args()
     if a.cmd == "compare":
-        compare(a.data, a.modes, a.models, a.out, a.only_baseline)
+        compare(a.data, a.modes, a.models, a.out, a.only_baseline, tfidf=a.tfidf)
     else:
-        train_xgb(a.data, a.mode, a.out)
+        train_xgb(a.data, a.mode, a.out, tfidf=a.tfidf)
 
 
 if __name__ == "__main__":

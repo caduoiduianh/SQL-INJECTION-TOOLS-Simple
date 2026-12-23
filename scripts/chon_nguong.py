@@ -14,25 +14,14 @@ import pandas as pd
 from sklearn.model_selection import StratifiedGroupKFold
 
 from sqli.data import load_split
-from sqli.evaluate import best_threshold_at_fpr, metrics_at
+from sqli.evaluate import best_threshold_at_fpr, metrics_at, threshold_by_source
 from sqli.train import build_pipeline
-
-
-def theo_nguon(y, s, source, max_fpr=0.02):
-    """Ngưỡng giữ FPR <= max_fpr cho từng nguồn, lấy ngưỡng cao nhất (an toàn nhất)."""
-    thrs = []
-    for src in np.unique(source):
-        neg = s[(source == src) & (y == 0)]
-        if len(neg):
-            q = np.quantile(neg, 1 - max_fpr, method="higher")
-            thrs.append(np.nextafter(float(q), np.inf))
-    return max(thrs)
 
 
 CACH = {
     "val_2%": lambda y, s, src: best_threshold_at_fpr(y, s, 0.02),
     "val_1%": lambda y, s, src: best_threshold_at_fpr(y, s, 0.01),
-    "theo_nguon_2%": theo_nguon,
+    "theo_nguon_2%": lambda y, s, src: threshold_by_source(y, s, src, 0.02),
 }
 
 

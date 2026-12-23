@@ -48,7 +48,7 @@ Cường phụ trách mục tiêu a của đề tài (đặc trưng) và phần 
 2. Chạy `python -m sqli.train compare --data data/processed --modes A B AB --models logreg xgb --out results/cuong_dactrung_<mã commit>.csv` để có số nền.
 3. Thử 3–4 cấu hình TF-IDF (khoảng n-gram 1–3, 2–5, 3–6; `max_features` 20k/50k/100k; `min_df` 1/2/5) bằng cách sửa tham số trong `features.py` trên nhánh riêng; ghi kết quả validation từng lần.
 4. Xem feature importance (XGBoost `feature_importances_`, hệ số Logistic Regression) để giải thích vì sao nhóm A yếu và đặc trưng nào đóng góp nhiều nhất.
-5. Chọn cấu hình theo recall tại FPR ≤ 2% trên validation; ghi lý do.
+5. Chọn cấu hình trên validation: recall ≥ 99% và FPR ≤ 2%, trong số đó lấy FPR thấp nhất (quyết định #24, đổi ngày 22/12). Đã chốt **XGBoost AB Compact**; ghi lý do.
 6. Mở PR: sửa `features.py` (nếu đổi), file kết quả, bảng giải thích đặc trưng trong `docs/dac-trung.md`. `Closes #8`.
 
 | Mục | Nội dung |
@@ -70,12 +70,12 @@ Báo nhầm có thể do đặc trưng nhóm A đếm ký tự đặc biệt qu�
 
 #### Các bước
 
-1. Lấy `data/stress/bo_100k_v2.csv` từ Drive (cột: request, label, source, nhom, bien_the). Repo chưa có script chấm stress: nạp mô hình bằng `sqli.model_io`, chấm cột `request`, tính FPR theo cột `nhom`; viết script này thành `scripts/cham_stress.py` (dùng lại được cho stress_v3).
+1. Chấm mô hình hiện tại làm số "trước": `python scripts/cham_stress.py --model models/xgb_sqli.joblib --data data/stress/bo_100k_v2.csv --out results/cuong_stress_truoc_<mã commit>.md`. Bộ stress và script đã có trên `main`. Lưu ý: chỉ chọn cách sửa dựa trên validation, bộ stress dùng để đo trước/sau.
 2. Lấy 50 ca báo nhầm của các nhóm `ky_hieu`, `mat_khau`, `ten_dau_nhay`, `tu_khoa_sql`.
 3. Với từng ca, xem đặc trưng nào đẩy điểm lên (giá trị đặc trưng A; với XGBoost có thể xem `feature_importances_`).
 4. Sửa: ví dụ không đếm ký hiệu khi không có dấu hiệu đóng chuỗi; tách dấu nháy trong tên riêng; xử lý giá trị cookie dính liền (`DH8812OR`). Hoặc thêm mẫu vào `hardneg.py`.
 5. Viết kiểm thử cho ca khó trong `tests/`: `O'Brien`, mật khẩu nhiều ký hiệu, mã hóa 3–4 lớp, comment lồng.
-6. Train lại (`python -m sqli.train train-xgb --data data/processed --mode AB --out models/thu.joblib`), chấm lại stress; ghi bảng FPR trước/sau từng nhóm và recall tổng.
+6. Train lại (`python -m sqli.train train-xgb --data data/processed --mode AB --tfidf compact --out models/thu.joblib`, cờ `--tfidf` có sau khi PR #39 merge), chấm lại stress; ghi bảng FPR trước/sau từng nhóm và recall tổng.
 7. Mở PR, `Closes #9`, dán bảng trước/sau vào mô tả PR.
 
 | Mục | Nội dung |

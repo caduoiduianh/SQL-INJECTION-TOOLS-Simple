@@ -2,7 +2,7 @@
 
 Đề tài: Nghiên cứu và xây dựng công cụ phát hiện SQL Injection trong HTTP request bằng Machine Learning · Cập nhật 18/12/2026
 
-**Mảng:** Baseline và so sánh thuật toán · **GitHub:** Linh55
+**Mảng:** Baseline và so sánh thuật toán · **GitHub:** Ma1Linh
 
 ## 1. Vai trò
 
@@ -44,7 +44,7 @@ Mỗi dòng là một (thuật toán, cấu hình đặc trưng, tập chấm). 
 
 #### Các bước
 
-1. Lấy file `results/compare_5b703f7.csv` (chạy 18/12 trên dữ liệu hiện tại) từ Duy Anh; thư mục results không lên git.
+1. Mở `results/compare_5b703f7.csv` trên `main` (chạy 18/12, dữ liệu trước khi lọc SR-BH).
 2. Đọc `evaluate.py`, `train.py` hàm `compare`: ngưỡng chọn thế nào (`best_threshold_at_fpr` trên val).
 3. Mở bảng bằng LibreOffice hoặc pandas, lọc theo `split`.
 4. Viết 5 nhận xét chính vào issue #11, ví dụ: thuật toán nào tốt nhất trên test, trên external; khoảng cách giữa test và external; nguồn nào quá dễ; baseline kém ở đâu.
@@ -70,12 +70,12 @@ Nguyên tắc bất di bất dịch: chỉ dùng validation để chọn ngưỡ
 
 1. Đo **trên validation**: FPR ở ngưỡng đang chọn, tách theo nguồn. Chia validation thành nhiều phần theo `group_id`, chọn ngưỡng trên các phần này rồi đo FPR trên phần còn lại, xem FPR dao động bao nhiêu.
 2. Thử 2–3 cách chọn ngưỡng ở trên bằng cách chia đó; với mỗi cách ghi FPR (trung bình, cao nhất) và recall **trên validation**. Chưa chấm test.
-3. Chốt một cách dựa trên validation (giữ FPR ≤ 2% ổn định nhất, recall ≥ 0,95), ghi lý do. Sửa `evaluate.py` hoặc `train.py`, kèm test. Sau đó chấm tập test **một lần** và báo đúng số ra được, kể cả khi FPR vẫn trên 2%.
-4. Mở PR, `Closes #10`, dán bảng trước/sau.
+3. Chốt một cách dựa trên validation (giữ FPR ≤ 2% ổn định nhất, recall ≥ 0,95), ghi lý do. Sửa `evaluate.py` hoặc `train.py`, kèm test. Chấm tập test **một lần** sau khi đóng băng 28/12 và báo đúng số ra được, kể cả khi FPR vẫn trên 2%.
+4. Mở PR, dán bảng các cách chọn ngưỡng trên validation.
 
 | Mục | Nội dung |
 |---|---|
-| Nộp | Code + bảng FPR val/test trước và sau. |
+| Nộp | Code + bảng FPR và recall trên validation của các cách chọn ngưỡng. |
 | Xong khi | PR đã merge. |
 | Chờ ai | Không |
 | Ai chờ mình | Duy Anh dùng cho mô hình cuối |
@@ -88,12 +88,12 @@ Nguyên tắc bất di bất dịch: chỉ dùng validation để chọn ngưỡ
 
 #### Cần biết
 
-Tiêu chí chọn đã chốt: recall cao nhất tại FPR ≤ 2% trên validation. Lưu ý từ lần chạy cũ: Logistic Regression B báo nhầm ít hơn XGBoost trên tập external và dễ giải thích hơn; cần so kỹ hai cái này trên dữ liệu mới.
+Tiêu chí chọn đã chốt (quyết định #24, đổi ngày 22/12): recall ≥ 99% và FPR ≤ 2% trên **validation**, trong số đó lấy FPR thấp nhất. Khi viết kết luận, ghi rõ tiêu chí đã đổi sau khi xem kết quả validation của #8. Lưu ý từ lần chạy cũ: Logistic Regression B báo nhầm ít hơn XGBoost trên tập external và dễ giải thích hơn; cần so kỹ hai cái này trên dữ liệu mới.
 
 #### Các bước
 
 1. Chờ Duy Anh báo đóng băng dữ liệu (28/12), dựng lại dữ liệu theo đúng mã commit đó.
-2. Chạy `compare` với 5 seed (3 nếu trễ); thêm tham số seed vào `train.py` nếu chưa có. Sửa luôn cảnh báo liblinear (scikit-learn mới) và ConvergenceWarning trong `models.py`.
+2. Chạy `compare --tfidf compact` với 5 seed (3 nếu trễ); thêm tham số seed vào `train.py` nếu chưa có. Sửa luôn cảnh báo liblinear (scikit-learn mới) và ConvergenceWarning trong `models.py`.
 3. Tính trung bình và độ lệch chuẩn từng metric; lưu `results/compare_final_<mã commit>.csv`.
 4. Chấm thêm trên tập vàng của Long (29/12) và tập external.
 5. Vẽ 2 biểu đồ: ROC chung các mô hình; cột recall và FPR tại ngưỡng chọn trên validation (không dùng `recall_at_fpr`).

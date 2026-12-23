@@ -99,6 +99,8 @@ def threshold_by_source(y_true, scores, sources, max_fpr: float = 0.02) -> float
 
     Nguồn không có mẫu nhãn 0 (ví dụ sqli_aug) được bỏ qua. Nguồn ít mẫu nhãn 0
     cho ngưỡng chặt: dưới 1/max_fpr mẫu thì không mẫu nào được phép báo nhầm.
+    Ngưỡng nhích lên theo bước của float32, vì XGBoost trả điểm float32: bước
+    float64 sẽ bị làm tròn mất khi app so sánh trực tiếp ``score >= threshold``.
     """
     y, s = _arrays(y_true, scores)
     src = np.asarray(sources).astype(str)
@@ -111,7 +113,7 @@ def threshold_by_source(y_true, scores, sources, max_fpr: float = 0.02) -> float
         neg = s[(src == name) & (y == 0)]
         if len(neg):
             q = np.quantile(neg, 1 - max_fpr, method="higher")
-            thresholds.append(float(np.nextafter(q, np.inf)))
+            thresholds.append(float(np.nextafter(np.float32(q), np.float32(np.inf))))
     if not thresholds:
         raise ValueError("Cần ít nhất một mẫu nhãn 0 để chọn ngưỡng")
     return max(thresholds)

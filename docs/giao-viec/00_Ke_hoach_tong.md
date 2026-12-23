@@ -118,7 +118,7 @@ Lịch rất sát (13 ngày, có Giáng sinh và Tết dương lịch). Thứ t�
 4. `pip install -r requirements.txt ruff`
 5. `set -gx PYTHONPATH src` (bash: `export PYTHONPATH=src`)
 6. Chạy thử: `python -m pytest -q tests` phải xanh hết.
-7. Lấy dữ liệu gốc từ Drive của nhóm (Duy Anh gửi), đặt vào `data/raw/` đúng như `data/README.md`, rồi dựng dữ liệu bằng lệnh `python -m sqlidata.build ...` trong `data/README.md`.
+7. Dữ liệu train/val/test đã có sẵn trên `main`, chỉ cần giải nén: `xz -dkf data/processed/*.jsonl.xz`. Mã băm phải khớp `data/processed/manifest.json`. Chỉ ai cần dựng lại từ đầu mới phải lấy dữ liệu gốc và chạy lệnh trong `data/README.md`.
 
 ## 10. Các bước nộp một việc
 

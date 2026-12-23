@@ -1,7 +1,8 @@
 # Khung báo cáo tổng kết đề tài
 
 > **Đề tài:** Nghiên cứu và xây dựng công cụ phát hiện SQL Injection trong HTTP request bằng Machine Learning  
-> **Lưu ý:** Đây là **khung sườn (outline)**, chưa viết nội dung chi tiết. Các file số liệu trỏ tới nằm trong thư mục `results/` trên nhánh `main` (quyết định #22). Lưu ý `docs/giao-viec/*.md` đã có trên `main`.
+> **Lưu ý:** Đây là **khung sườn (outline)**, chưa viết nội dung chi tiết. Các file số liệu trỏ tới nằm trong thư mục `results/` trên nhánh `main` (quyết định #22). Lưu ý `docs/giao-viec/*.md` đã có trên `main`.  
+> **Từ 22/12/2026 dữ liệu đã đổi** (quyết định #26). Bảng cuối lấy số chạy trên dữ liệu mới. `compare_5b703f7.*`, `xgb_AB_17-12_1232.json`, `stress_v2.md` chỉ dùng để so trước và sau; xem `results/loc_srbh_6780a54.md`.
 
 ---
 
@@ -108,11 +109,11 @@
 - **Ý chính:**
   - **Code SQL hợp lệ do người dùng gửi (`ma_sql_hop_le`):** câu truy vấn SQL hoàn chỉnh trong bài tập/hỏi đáp không chứa ngữ cảnh ứng dụng nên có FPR cao; cần tách riêng khi báo cáo.
   - **Phạm vi vùng phân tích:** chỉ kiểm tra đường dẫn, tham số, body và giá trị Cookie; chưa phát hiện SQLi nằm trong các header khác (`User-Agent`, `Referer`...).
-  - **Giới hạn dữ liệu & khuôn mẫu:** cảnh báo `meta-only AUC 0,638` (issue #6) cho thấy khuôn HTTP giữa các nguồn còn khác nhau; tập `external` trước đây không tái tạo được từ lệnh tài liệu (issue #18, đã sửa ở PR #21); nhóm `ky_hieu` chứa ký tự `; -- '` dày đặc và một số payload ngắn trong `Cookie` vẫn còn tỷ lệ nhầm/sót.
+  - **Giới hạn dữ liệu & khuôn mẫu:** cảnh báo `meta-only AUC` 0,650 (bộ trường cũ) và 0,820 (bộ trường đầy đủ) trên dữ liệu sau lọc (issue #6) cho thấy khuôn HTTP giữa các nguồn còn khác nhau; tập `external` trước đây không tái tạo được từ lệnh tài liệu (issue #18, đã sửa ở PR #21); nhóm `ky_hieu` chứa ký tự `; -- '` dày đặc và một số payload ngắn trong `Cookie` vẫn còn tỷ lệ nhầm/sót.
   - **Giới hạn triển khai:** hệ thống dừng ở công cụ thử nghiệm offline (không phải WAF inline).
 - **Số liệu / bảng / hình cần có:**
   - Số liệu FPR riêng của nhóm `ma_sql_hop_le` và nhóm `ky_hieu` (lấy từ `results/stress_v1.md` và `results/stress_v2.md`).
-  - Số liệu `meta-only AUC 0,638` (issue #6) và đối chiếu tập `external` cũ/mới (issue #18, PR #21, lấy từ `results/external_moi_vs_cu.md` và `results/fresh_setup_report.md`).
+  - Số liệu `meta-only AUC` trước và sau lọc (lấy từ `docs/du-lieu/R1-SRBH-xung-dot.md`) và đối chiếu tập `external` cũ/mới (issue #18, PR #21, lấy từ `results/external_moi_vs_cu.md` và `results/fresh_setup_report.md`).
 
 ---
 

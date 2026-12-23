@@ -77,13 +77,28 @@ class HandcraftedFeatures(BaseEstimator, TransformerMixin):
         return np.array(FEATURE_NAMES)
 
 
-def build_features(mode: str = "AB", scale: bool = False, max_tfidf: int = 50000):
+# Giữ cấu hình gốc để các lệnh cũ có thể tái lập kết quả.
+TFIDF_CONFIGS = {
+    "base": {"ngram_range": (2, 5), "max_features": 50000, "min_df": 2},
+    "short": {"ngram_range": (1, 3), "max_features": 20000, "min_df": 1},
+    "compact": {"ngram_range": (2, 5), "max_features": 20000, "min_df": 2},
+}
+
+
+def build_features(
+    mode: str = "AB", scale: bool = False, max_tfidf: int | None = None, *, tfidf: str = "base"
+):
     """Tạo bộ trích xuất đặc trưng nhận vào danh sách request thô.
 
+    tfidf: "compact" (đã chốt, quyết định #24), "base" (gốc, mặc định) hoặc
+           "short" (đối chứng). Chỉ áp dụng cho B và AB.
+    max_tfidf: nếu truyền, ghi đè max_features của cấu hình đã chọn.
     mode:  "A" | "B" | "AB"
     scale: True nếu dùng với mô hình tuyến tính (LogReg, SVM) để đưa nhóm A
            về cùng thang đo. Mô hình dạng cây (RF, XGBoost) không cần.
     """
+    if tfidf not in TFIDF_CONFIGS:
+        raise ValueError(f"Cấu hình TF-IDF không hợp lệ: {tfidf}")
     mode = mode.upper()
     if mode not in {"A", "B", "AB"}:
         raise ValueError("mode phải là A, B hoặc AB")
@@ -94,15 +109,16 @@ def build_features(mode: str = "AB", scale: bool = False, max_tfidf: int = 50000
             steps.append(("scale", StandardScaler()))
         parts.append(("A", Pipeline(steps)))
     if "B" in mode:
+        params = TFIDF_CONFIGS[tfidf].copy()
+        if max_tfidf is not None:
+            params["max_features"] = max_tfidf
         parts.append((
             "B",
             TfidfVectorizer(
                 preprocessor=normalize_text,
                 analyzer="char",
-                ngram_range=(2, 5),
-                max_features=max_tfidf,
+                **params,
                 sublinear_tf=True,
-                min_df=2,
                 lowercase=False,  # normalize_text đã chuyển chữ thường
             ),
         ))
