@@ -45,7 +45,7 @@
 export PYTHONPATH=src            # fish: set -gx PYTHONPATH src
 python -m pytest -q tests
 python -m sqlidata.build --csic-dir data/raw/csic2010 --httpparams data/raw/HttpParamsDataset/payload_full.csv \
-    --srbh data/raw/srbh2020/data_capec_multilabel.csv --hardneg 6000 --sqli-aug 2000 --out data/processed
+    --srbh data/raw/srbh2020/data_capec_multilabel.csv --hardneg 6000 --sqli-aug 2000 --loc-srbh --out data/processed
 python -m sqli.train compare --data data/processed --modes A B AB --out results/compare_$(git rev-parse --short HEAD).csv
 python -m sqli.train train-xgb --data data/processed --mode AB
 streamlit run app/streamlit_app.py

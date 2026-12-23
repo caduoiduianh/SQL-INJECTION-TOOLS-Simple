@@ -44,7 +44,7 @@ Luật gán nhãn CSIC chỉ đánh dấu những request nó nhận ra là SQLi
 #### Các bước
 
 1. Nhận dữ liệu gốc SR-BH (`data_capec_multilabel.csv`) và HttpParams (`payload_full.csv`) từ Duy Anh qua Drive, đặt vào `data/raw/` như `data/README.md`.
-2. Dựng lại `data/processed/` bằng đúng lệnh `python -m sqlidata.build ... --hardneg 6000 --sqli-aug 2000`. Kiểm tra số dòng: train 79.694, val 26.561, test 26.555. Lệch thì báo Duy Anh.
+2. Dựng lại `data/processed/` bằng đúng lệnh `python -m sqlidata.build ... --hardneg 6000 --sqli-aug 2000 --loc-srbh`. Kiểm tra số dòng: train 78.059, val 25.893, test 25.932. Lệch thì báo Duy Anh.
 3. Rà 50 mẫu nhãn 1 và 50 mẫu nhãn 0 của SR-BH, theo phép thử ở mục 2 của `quy_tac_gan_nhan.md`.
 4. Rà 50 mẫu CSIC trong `other_attack.jsonl`: có SQLi nào bị luật bỏ sót không.
 5. Rà lại HttpParams trên bản vừa dựng (bản 18/12 là bản v0 khác).

@@ -12,7 +12,8 @@ Dữ liệu thật được dựng bằng khối dữ liệu **`sqlidata`** (mã
 
 Mỗi dòng JSONL là một request (schema ở `src/sqlidata/schema.py`): `raw` (request thô đã xóa dấu vân tay nguồn),
 `label` (0 = bình thường, 1 = SQLi), `source`, `label_tier`, `attack_family`, `group_id`, `split`...
-Tấn công không phải SQLi (XSS, ...) nằm riêng ở `other_attack.jsonl`, không vào train/val/test.
+Mẫu nhãn -1 nằm riêng ở `other_attack.jsonl`, không vào train/val/test.
+Riêng SR-BH có nhãn nguồn `000-Normal`, nhãn 0 được hiểu là “không phải SQLi” và có thể chứa tấn công khác.
 
 ## Nguồn
 | Nguồn | Cách lấy | Đặt vào | Ghi chú |
@@ -29,7 +30,7 @@ Tấn công không phải SQLi (XSS, ...) nằm riêng ở `other_attack.jsonl`,
 
 | Nguồn | Link | Giấy phép / điều khoản |
 |---|---|---|
-| CSIC 2010 | https://www.tic.itefi.csic.es/dataset/ | _(chưa ghi)_ |
+| CSIC 2010 | [Trang dữ liệu gốc](https://www.tic.itefi.csic.es/dataset/); [DOI 10.23721/100/1478804](https://doi.org/10.23721/100/1478804) | Trang dữ liệu không nêu giấy phép mở hoặc điều khoản tái phân phối. Ghi giấy phép là **chưa xác định**; không phân phối lại file raw. Khi trích dẫn, dẫn Giménez, T. C., Villegas, A. P., & Marañón, G. Á. (2012), DOI ở cột Link. |
 | SR-BH 2020 | https://doi.org/10.7910/DVN/OGOIXX (Harvard Dataverse, file `data_capec_multilabel.csv`) | CC0 1.0 (Public Domain Dedication) |
 | HttpParamsDataset | https://github.com/Morzeux/HttpParamsDataset | MIT License |
 | SecLists (SQLi) | https://github.com/danielmiessler/SecLists/tree/master/Fuzzing/Databases/SQLi (`Generic-BlindSQLi.fuzzdb.txt`, `Generic-SQLi.txt`, `MSSQL.fuzzdb.txt`, `MySQL.fuzzdb.txt`, `MySQL-SQLi-Login-Bypass.fuzzdb.txt`, `Oracle.fuzzdb.txt`, `quick-SQLi.txt`, `sqli.auth.bypass.txt`, `SQLi-Polyglots.txt`, `sqlmap-risk-classified/{Low,Medium,High}-Risk-Payloads/*.txt`) | MIT License (Copyright 2018 Daniel Miessler) |
@@ -44,12 +45,24 @@ python -m sqlidata.build \
     --httpparams data/raw/HttpParamsDataset/payload_full.csv \
     --srbh       data/raw/srbh2020/data_capec_multilabel.csv \
     --hardneg 6000 --sqli-aug 2000 \
-    --out data/processed
+    --loc-srbh --out data/processed
 python -m sqlidata.audit --dir data/processed                    # kiểm tra rò rỉ và tương quan giả
 python -m sqli.data external --payloads data/raw/payloads --benign data/raw/benign --out data/processed/test_external.csv  # tập test nguồn khác (nhãn 1 + nhãn 0 cân bằng)
 ```
 Nguồn nào chưa có thì bỏ tham số tương ứng. Chạy lại ra đúng SHA-256 (ghi trong `manifest.json`).
 Đủ 3 nguồn với trần mặc định cần vài GB RAM và chạy khá lâu (loại trùng gần đúng bằng MinHash).
+
+## Bộ lọc SR-BH (#6, quyết định #26)
+
+Từ 22/12/2026, bản chính trên `main` là bản đã lọc: train 78.059, val 25.893, test 25.932 mẫu.
+Muốn dựng lại bản trước khi lọc (79.694 / 26.561 / 26.555) thì bỏ `--loc-srbh` và đổi `--out` sang thư mục khác.
+Số trước và sau khi lọc: `results/loc_srbh_6780a54.md`.
+
+Cờ `--loc-srbh` mặc định tắt. Sau khi chia tập, chỉ tách mẫu SR-BH nhãn 0 thuộc nhóm
+`giong_sqli` vào `srbh_nghi_sai_nhan.jsonl`, giữ nguyên nhãn, `split` và `group_id`.
+Trong `manifest.json`, `loc_srbh.by_split` đếm cả hai nhóm theo tập. Chỉ `giong_sqli`
+được tính vào `removed`. Nhóm `tan_cong_khac` vẫn thuộc nhãn 0. Nếu khớp cả hai,
+ưu tiên `giong_sqli`. Mục `split` thống kê số mẫu còn lại.
 
 ## Đã kiểm chứng trên file thật (17/12/2026, chỉ CSIC + hardneg)
 - Bộ đọc CSIC ra đúng 36.000 + 36.000 bình thường và 25.065 bất thường (214 request hỏng đường dẫn bị bỏ).

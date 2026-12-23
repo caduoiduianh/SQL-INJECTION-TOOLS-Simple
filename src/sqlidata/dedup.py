@@ -77,6 +77,29 @@ def _components(uf: _UF, n: int) -> dict[int, list[int]]:
     return comps
 
 
+def _conflict_detail(samples: list[Sample], idxs: list[int]) -> dict:
+    by_source = defaultdict(lambda: defaultdict(int))
+    families_by_source_label = defaultdict(lambda: defaultdict(lambda: defaultdict(int)))
+    for i in idxs:
+        sample = samples[i]
+        by_source[sample.source][sample.label] += 1
+        families_by_source_label[sample.source][sample.label][sample.attack_family or "unknown"] += 1
+    return {
+        "ids": [samples[i].id for i in sorted(idxs, key=lambda i: samples[i].id)],
+        "source_label_counts": {
+            source: {str(label): count for label, count in sorted(labels.items())}
+            for source, labels in sorted(by_source.items())
+        },
+        "source_label_attack_families": {
+            source: {
+                str(label): dict(sorted(families.items()))
+                for label, families in sorted(labels.items())
+            }
+            for source, labels in sorted(families_by_source_label.items())
+        },
+    }
+
+
 def _lsh_union(texts: list[str], thr: float, uf: _UF, eligible: list[int]) -> None:
     lsh = MinHashLSH(threshold=thr, num_perm=NUM_PERM)
     mhs = {}
@@ -101,13 +124,26 @@ def dedup_and_cluster(samples: list[Sample], near_thr: float = 0.9, cluster_thr:
     for i, s in enumerate(samples):
         by_key[content_key(s)].append(i)
     keep, conflict = [], 0
+    exact_conflict_groups = []
+    exact_conflict_by_source = defaultdict(lambda: defaultdict(int))
     for idxs in by_key.values():
         if len({samples[i].label for i in idxs}) > 1:
             conflict += len(idxs)
+            for i in idxs:
+                exact_conflict_by_source[samples[i].source][samples[i].label] += 1
+            if len(exact_conflict_groups) < 20:
+                exact_conflict_groups.append(_conflict_detail(samples, idxs))
             continue
         keep.append(idxs[0])
     report["exact_removed"] = len(samples) - len(keep) - conflict
     report["label_conflict_removed"] = conflict
+    report["label_conflict_groups"] = sum(
+        len({samples[i].label for i in idxs}) > 1 for idxs in by_key.values())
+    report["label_conflict_removed_by_source_label"] = {
+        source: {str(label): count for label, count in sorted(labels.items())}
+        for source, labels in sorted(exact_conflict_by_source.items())
+    }
+    report["label_conflict_examples"] = exact_conflict_groups
     cur = [samples[i] for i in sorted(keep)]
 
     # 2) gần trùng (Jaccard >= near_thr)
@@ -115,14 +151,28 @@ def dedup_and_cluster(samples: list[Sample], near_thr: float = 0.9, cluster_thr:
     uf = _UF(len(cur))
     _lsh_union(texts, near_thr, uf, [i for i, t in enumerate(texts) if len(t) >= MIN_LEN_NEAR])
     kept2, near_removed, near_conflict = [], 0, 0
+    near_conflict_groups = []
+    near_conflict_group_count = 0
+    near_conflict_by_source = defaultdict(lambda: defaultdict(int))
     for comp in _components(uf, len(cur)).values():
         if len({cur[i].label for i in comp}) > 1:
             near_conflict += len(comp)
+            near_conflict_group_count += 1
+            for i in comp:
+                near_conflict_by_source[cur[i].source][cur[i].label] += 1
+            if len(near_conflict_groups) < 20:
+                near_conflict_groups.append(_conflict_detail(cur, comp))
             continue
         kept2.append(min(comp))
         near_removed += len(comp) - 1
     report["near_removed"] = near_removed
     report["near_label_conflict_removed"] = near_conflict
+    report["near_label_conflict_groups"] = near_conflict_group_count
+    report["near_label_conflict_removed_by_source_label"] = {
+        source: {str(label): count for label, count in sorted(labels.items())}
+        for source, labels in sorted(near_conflict_by_source.items())
+    }
+    report["near_label_conflict_examples"] = near_conflict_groups
     cur = [cur[i] for i in sorted(kept2)]
 
     # 3) gom cụm

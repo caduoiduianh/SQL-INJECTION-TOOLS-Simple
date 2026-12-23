@@ -1,7 +1,6 @@
-# Quy tắc gán nhãn (BẢN NHÁP - cần R2 và R4 xác nhận)
+# Quy tắc gán nhãn (đã chốt 21/12/2026)
 
-Trạng thái: đề xuất của R1. Chốt cùng R2 (Cường) và R4 (Duy Anh) trước khi gán tập vàng.
-Sau khi đóng băng dataset v1 (01/11), sửa quy tắc = gán lại toàn bộ.
+Trạng thái: trưởng nhóm đã chốt 4 câu hỏi trong issue #4 ngày 21/12/2026. Áp dụng các quy tắc dưới đây cho việc kiểm tay và tập vàng.
 
 ## 1. Nhãn
 
@@ -26,7 +25,7 @@ Tập vàng xác nhận thêm bằng hành vi thực thi trên DB lab (DVWA/Juic
 
 | Ca | Ví dụ | Nhãn đề xuất | Lý do |
 |---|---|---|---|
-| **Payload dò tìm** | `'`  ·  `1'`  ·  `1"`  ·  `1 or 1=1`  ·  `')` | SQLI (ghi `subtype=probe`). **Đã chốt 17/12/2026** (trưởng nhóm). CSIC: cú dò `'INJECTED_PARAM` của Paros gán `attack_family=csic_anom:sqli:probe` | Ý đồ thử đổi cấu trúc, dù chưa khai thác thành công. Dấu nháy **đứng một mình trong tên riêng** (`O'Brien`, `d'Albars`) thì BENIGN |
+| **Payload dò tìm** | `'`  ·  `1'`  ·  `1"`  ·  `1 or 1=1`  ·  `')`  ·  `keyword=2026` kèm backtick | SQLI (ghi `subtype=probe`). **Đã chốt 17/12 và 21/12/2026** (trưởng nhóm). CSIC: cú dò `'INJECTED_PARAM` của Paros gán `attack_family=csic_anom:sqli:probe` | Ý đồ thử đổi cấu trúc, dù chưa khai thác thành công. Backtick sau số làm biểu thức số sai cú pháp và được tính là dò tìm. Dấu nháy **đứng một mình trong tên riêng** (`O'Brien`, `d'Albars`) thì BENIGN |
 | **SQL sai cú pháp** | `1' UNION SELEC`  ·  `' or 1=` | SQLI nếu có >= 2 dấu hiệu độc lập (đóng chuỗi + từ khóa/toán tử/comment). Chỉ 1 dấu hiệu yếu -> xem ca dò tìm | Kẻ tấn công hay gõ dở/sqlmap bị cắt; vẫn là tấn công |
 | **Text lành tính giống SQL** | `select a seat`  ·  `union station`  ·  `drop table of contents`  ·  `1 or 2 apples`  ·  `AND-1 Thailand` | BENIGN | Không đóng chuỗi, không đổi cấu trúc khi nối vào truy vấn. Đây là ca khó nhất: phải có đủ trong tập benign (hard negatives), kể cả tiếng Việt |
 | **Code SQL hợp lệ do người dùng gửi** | Sinh viên hỏi bài `SELECT ho_ten FROM SinhVien WHERE ...`  ·  nộp bài tập có `UNION SELECT` hợp lệ  ·  bài viết bàn về SQLi có chuỗi `' OR '1'='1` | **Giới hạn đã biết của MVP. Đã chốt 17/12/2026** (trưởng nhóm). Không gán nhãn, không đưa vào dữ liệu học; báo cáo tách riêng (nhóm `ma_sql_hop_le`) | Nội dung giống SQLi đến từng ký tự, chỉ khác **chỗ nó được đặt vào** (ô hỏi bài hay ô đăng nhập). Mô hình chỉ đọc nội dung request nên không phân biệt được. Bộ kiểm thử 100.000 mẫu (17/12): báo nhầm 94% nhóm này |
@@ -39,15 +38,31 @@ Tập vàng xác nhận thêm bằng hành vi thực thi trên DB lab (DVWA/Juic
 | heuristic | suy bằng regex (CSIC anomalous) | huấn luyện có điều kiện; R4 nên loại khỏi tập chấm "ML hơn luật" vì có vòng tròn |
 | gold | gán tay độc lập (mục 4) | chấm điểm chính, không train |
 
-## 4. Tập vàng (~1.000 mẫu)
+## 4. Tập vàng (~600 mẫu)
 
 - Gán thủ công, **độc lập** với ModSecurity CRS và libinjection (không được dùng chúng để hỗ trợ gán -> tránh vòng tròn nhãn).
-- Hai người gán (R1 + R2). Gán chéo 200 mẫu, tính Cohen's kappa; yêu cầu >= 0,8. Dưới 0,8 -> sửa quy tắc, gán lại.
+- Long gán toàn bộ; Duy Anh gán độc lập khoảng 150 mẫu, không xem nhãn của Long. Tính Cohen's kappa; yêu cầu >= 0,8. Dưới 0,8 -> xem bất đồng, sửa quy tắc nếu cần rồi gán lại.
 - Lấy mẫu có chủ đích: ~1/3 ca biên, ~1/3 payload làm rối (tamper), ~1/3 benign khó (nháy, từ khóa SQL, tiếng Việt).
 - Nhãn `label_tier = "gold"` trong schema; tập vàng không dùng để train.
 
-## 5. Việc cần chốt với nhóm
+## 5. Các quyết định nhóm đã chốt
 
-1. Đồng ý bảng 3 ca biên ở mục 3 chưa?
-2. Header (`User-Agent`, `Host`...) có nằm trong "vùng soi" không? R1 vẫn lưu hết; R2 quyết định dùng/bỏ. **Hiện tại (17/12/2026):** dùng giá trị Cookie, bỏ các header khác; SQLi trong User-Agent là giới hạn đã biết.
-3. Đơn vị gán nhãn: **mức request** (mặc định) hay mức tham số? Kế hoạch ghi chấm điểm từng tham số rồi gộp bằng max, nhưng nhãn nguồn (CSIC, SR-BH) chỉ có mức request. HttpParams là mức giá trị. Cần thống nhất để khỏi lệch giữa các nguồn.
+1. Đồng ý bảng ca biên ở mục 3. SQL sai cú pháp cần ít nhất 2 dấu hiệu độc lập; text thường giống SQL là BENIGN; SQL hợp lệ do người dùng gửi là giới hạn đã biết và tách riêng nhóm `ma_sql_hop_le`.
+2. Vùng soi gồm đường dẫn, tham số, body và **giá trị Cookie**; bỏ các header khác. SQLi trong User-Agent, Referer và header khác là giới hạn đã biết.
+3. Đơn vị gán nhãn là **cả request**, khớp nhãn nguồn và cách mô hình chấm.
+4. Backtick sau số, ví dụ `keyword=2026` kèm backtick, được tính là SQLi dò tìm (`subtype=probe`) vì làm truy vấn số lỗi cú pháp.
+
+## 6. Gán nhãn SR-BH
+
+**Ngoại lệ khi dựng dữ liệu với `--loc-srbh`.** Mẫu SR-BH có nhãn nguồn
+`000-Normal` nhưng chứa tấn công khác vẫn giữ nhãn 0 với nghĩa “không phải SQLi”.
+Khi kiểm tay, vẫn ghi đúng loại tấn công theo bảng dưới. Bộ lọc chỉ tách nhóm
+`giong_sqli` sau khi chia tập, không chuyển mẫu sang nhãn 1.
+
+| Dấu hiệu trong request | Nhãn tay | Cách hiểu |
+|---|---|---|
+| URL có tên miền dạng `<dãy số>.owasp.org` | `tan_cong_khac` | Dấu vết ZAP thử chuyển hướng hoặc nhúng file từ ngoài. |
+| `<!--#exec cmd=...>` | `tan_cong_khac` | Chỉ thị thực thi lệnh qua SSI. |
+| `sleep(<số>)` | `sqli` | Hàm SQL có dấu ngoặc. |
+| `sleep <số>` sau ký tự lệnh | `tan_cong_khac` | Lệnh hệ thống không có dấu ngoặc. |
+| Chỉ có `{{ ... }}`, `@`, `%`, `c:\`, `- Copy`, `_backup`, tên file lạ, `Set-cookie: Tamper`, `TRACE` hoặc `OPTIONS`, không có payload tấn công | `binh_thuong` | Ghi vào cột `ghi_chu` là “nhiễu máy quét”. |
