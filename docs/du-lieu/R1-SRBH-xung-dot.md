@@ -35,3 +35,21 @@ Khi fit riêng trong từng nguồn, metadata-only AUC là CSIC 0.9527, HttpPara
 ## Giới hạn
 
 Kết quả phản ánh đúng artifact frozen đã hash ở trên. Rà xung đột nêu mẫu CAPEC và tần suất, không lưu request thô. Cần kiểm tra các trường hợp đa CAPEC và đánh giá thêm bằng split theo nhóm/nguồn trước khi kết luận về khả năng tổng quát hóa. Phần này hoàn thành phân tích xung đột và metadata của task #6; việc sửa nhãn nguồn, nếu có, cần căn cứ vào rà thủ công riêng.
+
+## Bổ sung sau khi lọc SR-BH (23/12/2026)
+
+Chạy lại `python -m sqlidata.audit --dir data/processed` trên dữ liệu đã lọc (PR #44): train 78.059, val 25.893, test 25.932 mẫu. Không có cụm nào nằm ở hai tập.
+
+| Bộ thuộc tính metadata | Trước lọc | Sau lọc |
+|---|---:|---:|
+| Tất cả nhóm | 0,8087 | 0,8197 |
+| Legacy fields | 0,6373 | 0,6502 |
+| Method | 0,5688 | 0,5743 |
+| Path | 0,6211 | 0,6317 |
+| Headers | 0,5629 | 0,5678 |
+| Request shape | 0,6675 | 0,6793 |
+| Length | 0,6495 | 0,6624 |
+| Nguồn-only | 0,6380 | 0,6480 |
+| Trong CSIC / HttpParams / SR-BH | 0,9527 / 0,9429 / 0,6994 | 0,9527 / 0,9419 / 0,7137 |
+
+**Kết luận.** Lọc nhãn chỉ làm các chỉ số nhích khoảng 0,01. Nhóm chấp nhận mức này và ghi vào giới hạn, không sửa adapter hay `scrub.py`. Điểm trên test có thể cao hơn thực tế, vì hình dạng request của từng nguồn cũng gợi ý được nhãn. Độ dài request có thể là tín hiệu thật (payload làm request dài hơn), nên không coi toàn bộ AUC này là rò rỉ.
