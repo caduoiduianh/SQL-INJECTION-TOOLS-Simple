@@ -2,7 +2,23 @@
 
 **Issue #8 · Cường (luogcuog) · Commit thực nghiệm `164d926`**
 
-> **Cập nhật 23/12/2026.** Các số trong file này chạy trên dữ liệu **trước khi lọc SR-BH** (quyết định #26), không đưa vào bảng cuối của báo cáo. Cần chạy lại XGBoost với A, B Compact, AB Base, AB Short và AB Compact trên dữ liệu mới.
+## Kết quả trên dữ liệu mới (24/12/2026)
+
+Trưởng nhóm chạy lại 5 cấu hình XGBoost trên dữ liệu sau khi lọc SR-BH (`697435f3`, commit `6899d49`), **chỉ chấm validation** (25.893 mẫu). Ngưỡng chọn theo cách của #10: FPR ≤ 2% ở từng nguồn. Nguồn: [so_cau_hinh_6899d49_697435f3.csv](../results/so_cau_hinh_6899d49_697435f3.csv).
+
+| Cấu hình | Ngưỡng | Recall | FPR | F1 | Báo nhầm | Bỏ sót | FPR đo chéo (TB / cao nhất) | Đạt |
+|---|---:|---:|---:|---:|---:|---:|---:|---|
+| **AB compact** | 15,25% | 99,72% | 0,43% | 99,56% | 65 | 30 | 0,44% / 1,07% | Có |
+| AB base | 11,77% | 99,76% | 0,48% | 99,55% | 72 | 26 | 0,49% / 1,07% | Có |
+| B compact | 27,78% | 99,50% | 0,51% | 99,40% | 77 | 54 | 0,54% / 1,37% | Có |
+| AB short | 9,13% | 99,83% | 0,63% | 99,48% | 94 | 19 | 0,63% / 1,48% | Có |
+| A | 85,44% | 91,25% | 0,25% | 95,25% | 38 | 952 | 0,25% / 0,47% | Không |
+
+**AB Compact vẫn đứng đầu** theo tiêu chí của quyết định #24, nên giữ nguyên lựa chọn. Khoảng cách với AB Base rất nhỏ (7 ca báo nhầm, 4 ca bỏ sót) và chỉ chạy một seed, nên chưa thể nói Compact tốt hơn Base một cách chắc chắn. Kết luận này còn phụ thuộc cách chọn ngưỡng: với cách cũ (FPR tổng ≤ 2%) thì AB Base tốt hơn (219 báo nhầm, 14 bỏ sót, so với 293 và 15 của Compact). Nhóm dùng cách theo nguồn vì đã chốt ở #10 trước khi chạy bảng này. Compact dùng 20.000 đặc trưng thay vì 50.000 nên gọn hơn. Chỉ dùng nhóm A thì bỏ sót 952 mẫu, không đạt recall 99%.
+
+Đo chéo: chọn ngưỡng trên 4/5 validation, đo trên 1/5 còn lại, lặp 5 seed. Môi trường: Python 3.14.10, xgboost 3.4.1, scikit-learn 1.10.0. Chạy lại: `python scripts/so_cau_hinh.py`.
+
+> **Các phần dưới đây** là thí nghiệm ngày 21/12 trên dữ liệu **trước khi lọc SR-BH** (quyết định #26). Giữ để giải thích đặc trưng và quá trình chọn, không đưa số vào bảng cuối của báo cáo.
 
 **Nhóm chốt XGBoost + AB Compact (quyết định #24).** Cấu hình này ghép 16 đặc trưng thủ công với TF-IDF ký tự 2–5, tối đa 20.000 đặc trưng, `min_df=2` và `sublinear_tf=True`. Trên validation, mô hình phát hiện 10.859/10.877 mẫu SQLi và báo nhầm 194/15.684 mẫu bình thường. Recall đạt 99,8345%, FPR 1,2369% và F1 99,0333%.
 

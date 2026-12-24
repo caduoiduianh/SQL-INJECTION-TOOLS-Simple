@@ -31,14 +31,14 @@
 - [x] **Duy Anh** · #23: gửi khung báo cáo, phân công phần viết (23/12, trễ 1 ngày)
 
 ### Thứ Tư 23/12
-- [ ] **Cường** · #8: sửa 3 điểm ở PR #39 (cấu hình AB Compact). Sau đó chạy lại 5 cấu hình XGBoost trên dữ liệu mới ở PR riêng
+- [x] **Cường, Duy Anh** · #8: cấu hình AB Compact (PR #39). Duy Anh chạy lại 5 cấu hình trên dữ liệu mới (24/12), Compact vẫn đứng đầu
 - [ ] **Long** · #5: rà 50 mẫu CSIC trong `other_attack.jsonl`
 - [x] **Linh** · #10: chọn ngưỡng "theo nguồn 2%" trên validation (PR #47)
 
 ### Thứ Năm 24/12
 - [x] **Long** · #6: kết luận trong `docs/du-lieu/R1-SRBH-xung-dot.md`; đã bổ sung số sau khi lọc
 - [ ] **Cường** · #9: bắt đầu giảm báo nhầm (nhóm `ky_hieu`, mật khẩu, tên có dấu nháy, từ khóa SQL; SQLi trong Cookie)
-- [ ] **Duy Anh** · Review và merge #8 nếu đạt
+- [x] **Duy Anh** · Review và merge #8
 
 ### Thứ Sáu 25/12
 - [ ] **Long** · #7: bắt đầu lập tập vàng ~600 mẫu theo quy tắc đã chốt
