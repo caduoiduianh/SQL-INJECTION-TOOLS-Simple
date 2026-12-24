@@ -7,6 +7,7 @@ Quy tắc (quyết định #22): mỗi lần chạy lại thì **thêm file mớ
 | File | Nội dung | Trạng thái |
 |---|---|---|
 | [loc_srbh_6780a54.md](loc_srbh_6780a54.md) | #6 · Hai đợt kiểm tay, lọc hẹp SR-BH, chấm chéo XGBoost AB trên test cũ/mới, external và stress | FPR mới trên test mới 2,238%, chưa đạt 2% |
+| `so_cau_hinh_6899d49_697435f3.csv` | #8 · 5 cấu hình đặc trưng của XGBoost trên dữ liệu mới, chỉ validation (24/12) | **Dùng**. AB Compact đứng đầu: recall 99,72%, FPR 0,43% |
 | `chon_nguong_xgb_AB_20000_697435f3.csv` | #10 · So 3 cách chọn ngưỡng trên validation, XGBoost AB Compact, 5 phần × 5 seed (chưa chấm test) | **Dùng**. Chốt "theo nguồn 2%": FPR trung bình 0,53%, cao nhất 1,30%, recall thấp nhất 99,31% |
 | `compare_5b703f7.csv` / `.log` | So sánh 4 mô hình × 3 cấu hình đặc trưng, theo nguồn và external (18/12) | Dữ liệu trước khi lọc. Cần chạy lại cho bảng cuối (#11) |
 | `baseline_0767c35.csv` | Baseline luật, ngưỡng chọn trên val (sau PR #34) | Dữ liệu trước khi lọc. Cần chạy lại cho bảng cuối (#11) |
