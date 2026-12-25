@@ -37,12 +37,12 @@
 
 ### Thứ Năm 24/12
 - [x] **Long** · #6: kết luận trong `docs/du-lieu/R1-SRBH-xung-dot.md`; đã bổ sung số sau khi lọc
-- [ ] **Cường** · #9: bắt đầu giảm báo nhầm (nhóm `ky_hieu`, mật khẩu, tên có dấu nháy, từ khóa SQL; SQLi trong Cookie)
+- [x] **Duy Anh** (nhận từ Cường 25/12) · #9: đo lại với ngưỡng mới, thêm nhóm đặc trưng C và mẫu bổ sung cookie, JSON (quyết định #27)
 - [x] **Duy Anh** · Review và merge #8
 
 ### Thứ Sáu 25/12
 - [ ] **Long** · #7: bắt đầu lập tập vàng ~600 mẫu theo quy tắc đã chốt
-- [ ] **Cường** · #9: tiếp tục, chấm lại bằng `scripts/cham_stress.py`
+- [x] **Duy Anh** · #9: chấm nửa stress để dành một lần, recall 89,8% → 95,6%
 - [x] **Linh** · #10: chạy thử trên dữ liệu thật (PR #47)
 
 ### Thứ Bảy 26/12
@@ -50,7 +50,7 @@
 - [ ] **Duy Anh** · Review và merge #10 nếu đạt
 
 ### Chủ Nhật 27/12
-- [ ] **Cường** · #9: mở PR, kèm kết quả stress trước/sau
+- [x] **Duy Anh** · #9: mở PR, kèm kết quả stress trước/sau (25/12)
 - [ ] **Duy Anh** · Kiểm tra đủ điều kiện đóng băng: #5, #8, #9, #10 đã merge chưa
 
 ---

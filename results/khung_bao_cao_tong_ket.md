@@ -55,6 +55,7 @@
   - Chuẩn hóa đầu vào (`src/sqli/preprocess.py`): giải mã URL tối đa 4 lớp, tách biến thể `n1` (thay `/**/` bằng khoảng trắng) và `n2` (xóa `/**/` để nối liền từ khóa bị chẻ).
   - Đặc trưng nhóm A (16 đặc trưng thủ công trong `src/sqli/features.py`): độ dài, mật độ ký tự đặc biệt, đếm từ khóa SQL mạnh/yếu, số lớp URL-encoding, phát hiện mẫu regex (`tautology`, `union_select`, `time`, `stacked`, `info_schema`, `quote_comment`, `comment`, `obf_comment`, `hex`).
   - Đặc trưng nhóm B (TF-IDF char n-gram) và 3 cấu hình thử nghiệm (`A`, `B`, `AB`).
+  - Đặc trưng nhóm C (loại từ nối 2–3) và mẫu bổ sung cookie, JSON: nhóm tự đề xuất, là cấu hình cuối `ABC` (lấy từ `docs/dac-trung.md`, `results/thu_nhom_c_025daeb.csv`, `results/thu_nhom_c_chot_025daeb.csv`).
 - **Số liệu / bảng / hình cần có:**
   - Bảng mô tả 16 đặc trưng nhóm A và cấu hình TF-IDF nhóm B.
   - Bảng/biểu đồ so sánh hiệu năng giữa 3 cấu hình đặc trưng `A`, `B`, `AB` (lấy từ `results/compare_5b703f7.csv` và `results/compare_cu_17-12_1114.csv`).
@@ -112,7 +113,7 @@
   - **Giới hạn dữ liệu & khuôn mẫu:** cảnh báo `meta-only AUC` 0,650 (bộ trường cũ) và 0,820 (bộ trường đầy đủ) trên dữ liệu sau lọc (issue #6) cho thấy khuôn HTTP giữa các nguồn còn khác nhau; tập `external` trước đây không tái tạo được từ lệnh tài liệu (issue #18, đã sửa ở PR #21); nhóm `ky_hieu` chứa ký tự `; -- '` dày đặc và một số payload ngắn trong `Cookie` vẫn còn tỷ lệ nhầm/sót.
   - **Giới hạn triển khai:** hệ thống dừng ở công cụ thử nghiệm offline (không phải WAF inline).
 - **Số liệu / bảng / hình cần có:**
-  - Số liệu FPR riêng của nhóm `ma_sql_hop_le` và nhóm `ky_hieu` (lấy từ `results/stress_v1.md` và `results/stress_v2.md`).
+  - Số liệu FPR riêng của nhóm `ma_sql_hop_le`, `ky_hieu` và `ten_dau_nhay` (lấy từ `results/thu_nhom_c_chot_025daeb.csv`; `stress_v1.md` và `stress_v2.md` là mô hình cũ). Nêu rõ thiếu ngữ cảnh: mô hình không biết giá trị nằm ở ô mật khẩu hay ô tìm kiếm.
   - Số liệu `meta-only AUC` trước và sau lọc (lấy từ `docs/du-lieu/R1-SRBH-xung-dot.md`) và đối chiếu tập `external` cũ/mới (issue #18, PR #21, lấy từ `results/external_moi_vs_cu.md` và `results/fresh_setup_report.md`).
 
 ---

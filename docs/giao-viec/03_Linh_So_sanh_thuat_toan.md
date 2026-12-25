@@ -93,7 +93,7 @@ Tiêu chí chọn đã chốt (quyết định #24, đổi ngày 22/12): recall 
 #### Các bước
 
 1. Chờ Duy Anh báo đóng băng dữ liệu (28/12), dựng lại dữ liệu theo đúng mã commit đó.
-2. Chạy `compare --tfidf compact` với 5 seed (3 nếu trễ); thêm tham số seed vào `train.py` nếu chưa có. Sửa luôn cảnh báo liblinear (scikit-learn mới) và ConvergenceWarning trong `models.py`.
+2. Chạy hai bảng, mỗi bảng 5 seed (3 nếu trễ): `compare --tfidf compact --modes A B AB` và `compare --tfidf compact --modes ABC --bo-sung` (cấu hình cuối, quyết định #27). Chạy thử thì thêm `--chi-val` để không chấm test; thêm tham số seed vào `train.py` nếu chưa có. Sửa luôn cảnh báo liblinear (scikit-learn mới) và ConvergenceWarning trong `models.py`.
 3. Tính trung bình và độ lệch chuẩn từng metric; lưu `results/compare_final_<mã commit>.csv`.
 4. Chấm thêm trên tập vàng của Long (29/12) và tập external.
 5. Vẽ 2 biểu đồ: ROC chung các mô hình; cột recall và FPR tại ngưỡng chọn trên validation (không dùng `recall_at_fpr`).

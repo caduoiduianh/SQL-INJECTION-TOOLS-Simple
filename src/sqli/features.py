@@ -2,7 +2,7 @@
 
 Nhóm A: đặc trưng thủ công (đếm dấu hiệu SQLi), ra một vector số.
 Nhóm B: TF-IDF trên n-gram ký tự của request đã chuẩn hóa.
-Chế độ: "A", "B" hoặc "AB" (cả hai).
+Chế độ: "A", "B", "AB", hoặc thêm nhóm C (loại từ, xem tokens.py): "C", "ABC".
 """
 from __future__ import annotations
 
@@ -17,6 +17,7 @@ from sklearn.preprocessing import StandardScaler
 
 from . import patterns as P
 from .preprocess import Prepared, normalize_text, prepare
+from .tokens import token_types
 
 FEATURE_NAMES = [
     "length", "quote_count", "special_count", "strong_kw", "weak_kw",
@@ -85,6 +86,11 @@ TFIDF_CONFIGS = {
 }
 
 
+def _giu_nguyen(raw: str) -> str:
+    """TfidfVectorizer cần một preprocessor lưu được bằng joblib (lambda thì không)."""
+    return raw
+
+
 def build_features(
     mode: str = "AB", scale: bool = False, max_tfidf: int | None = None, *, tfidf: str = "base"
 ):
@@ -93,15 +99,15 @@ def build_features(
     tfidf: "compact" (đã chốt, quyết định #24), "base" (gốc, mặc định) hoặc
            "short" (đối chứng). Chỉ áp dụng cho B và AB.
     max_tfidf: nếu truyền, ghi đè max_features của cấu hình đã chọn.
-    mode:  "A" | "B" | "AB"
+    mode:  "A" | "B" | "AB" | "C" | "ABC". C là chuỗi loại từ nối 2-3 (tokens.py).
     scale: True nếu dùng với mô hình tuyến tính (LogReg, SVM) để đưa nhóm A
            về cùng thang đo. Mô hình dạng cây (RF, XGBoost) không cần.
     """
     if tfidf not in TFIDF_CONFIGS:
         raise ValueError(f"Cấu hình TF-IDF không hợp lệ: {tfidf}")
     mode = mode.upper()
-    if mode not in {"A", "B", "AB"}:
-        raise ValueError("mode phải là A, B hoặc AB")
+    if mode not in {"A", "B", "AB", "C", "ABC"}:
+        raise ValueError("mode phải là A, B, AB, C hoặc ABC")
     parts = []
     if "A" in mode:
         steps = [("hand", HandcraftedFeatures())]
@@ -120,6 +126,14 @@ def build_features(
                 **params,
                 sublinear_tf=True,
                 lowercase=False,  # normalize_text đã chuyển chữ thường
+            ),
+        ))
+    if "C" in mode:
+        parts.append((
+            "C",
+            TfidfVectorizer(
+                preprocessor=_giu_nguyen, tokenizer=token_types, token_pattern=None, lowercase=False,
+                ngram_range=(2, 3), max_features=5000, min_df=2, sublinear_tf=True,
             ),
         ))
     return parts[0][1] if len(parts) == 1 else FeatureUnion(parts)

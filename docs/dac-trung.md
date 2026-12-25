@@ -2,7 +2,55 @@
 
 **Issue #8 · Cường (luogcuog) · Commit thực nghiệm `164d926`**
 
+## Cấu hình cuối: ABC + mẫu bổ sung (25/12/2026, #9)
+
+**Nhóm chốt XGBoost ABC Compact kèm mẫu bổ sung (quyết định #27).** Đây là AB Compact cộng thêm nhóm đặc trưng C và 12.000 mẫu học bổ sung. Huấn luyện: `python -m sqli.train train-xgb --mode ABC --tfidf compact --bo-sung`.
+
+### Vì sao cần thêm
+
+Trên bộ stress 100k, AB Compact chỉ bắt được khoảng 90% tấn công. Hai điểm yếu chính: SQLi trong cookie (chỉ khoảng 3% mẫu SQLi trong train nằm ở cookie) và payload dính liền giá trị, ví dụ `BKHN01and 2996=5423`.
+
+### Nhóm C: loại từ nối 2–3
+
+Ý tưởng của trưởng nhóm: tách request thành từng từ rồi nối các từ liền nhau để tìm dấu hiệu. Thử nhanh cho thấy nối nguyên từ gần như không giúp thêm, vì mỗi con số là một từ khác nhau. Khi đổi từ thành **loại** thì có tác dụng rõ:
+
+| Trong request | Loại |
+|---|---|
+| Từ khóa SQL (`select`, `or`, `and`...) | giữ nguyên |
+| Số bất kỳ | `N` |
+| Chữ khác | `W` |
+| Ký hiệu (`'`, `--`, `=`...) | giữ nguyên |
+| Ranh giới đường dẫn, body, từng cookie | `NL` |
+
+`BKHN01and 2996=5423` thành `W N and N = N`, cùng cấu trúc với `1 and 7=7`. Sau đó lấy TF-IDF trên cụm 2–3 loại liền nhau, tối đa 5.000 đặc trưng (`src/sqli/tokens.py`).
+
+### Mẫu bổ sung
+
+`src/sqli/bo_sung.py` lấy giá trị **có sẵn trong train**, cấy lại vào cookie, JSON, đường dẫn và form, 6.000 mẫu mỗi nhãn. Vị trí và tiền tố được bốc giống nhau cho cả hai nhãn. Validation, test, external và stress không đổi.
+
+### Kết quả
+
+Bộ stress được chia đôi theo payload gốc. Nửa "để xem" dùng khi chọn phương án, nửa "để dành" chỉ chấm một lần sau khi đã chốt. Nguồn: [thu_nhom_c_025daeb.csv](../results/thu_nhom_c_025daeb.csv), [thu_nhom_c_chot_025daeb.csv](../results/thu_nhom_c_chot_025daeb.csv).
+
+| Phương án | Validation: recall / FPR | Nửa để xem: recall / FPR | Nửa để dành: recall / FPR |
+|---|---|---|---|
+| AB | 99,72% / 0,43% | 90,66% / 2,02% | 89,80% / 2,06% |
+| ABC | 99,84% / 0,64% | 95,03% / 3,94% | không chấm |
+| AB + bổ sung | 99,75% / 0,56% | 93,54% / 2,30% | không chấm |
+| **ABC + bổ sung** | **99,84% / 0,56%** | **95,25% / 2,59%** | **95,56% / 2,27%** |
+
+FPR trên stress không tính nhóm `ma_sql_hop_le`. Trên nửa để dành, recall trong cookie tăng từ 83,4% lên 95,9%. Đo chéo ngưỡng trên validation (5 phần × 5 seed): FPR trung bình 0,62%, cao nhất 1,63%, không lần nào vượt 2%.
+
+### Cần nói rõ khi báo cáo
+
+- Tiêu chí đặt trước là FPR stress tăng không quá 0,5 điểm. Trên nửa để xem, phương án được chọn tăng 0,57 điểm. Trưởng nhóm chấp nhận trước khi mở nửa để dành; trên nửa đó mức tăng là 0,21 điểm.
+- Các lỗi dùng để nghĩ ra cách sửa được xem trên **cả bộ** stress trước khi chia đôi, nên nửa để dành không hoàn toàn độc lập.
+- Báo nhầm tên có dấu nháy tăng từ 2,0% lên 4,4%. Mật khẩu có `';--` và câu SQL hợp lệ vẫn bị báo nhầm nhiều, vì cấu trúc giống hệt tấn công và mô hình không biết giá trị nằm ở ô nào.
+- Mới chạy một seed.
+
 ## Kết quả trên dữ liệu mới (24/12/2026)
+
+> Bảng này chọn cấu hình TF-IDF cho nhóm B. Cấu hình cuối có thêm nhóm C, xem mục trên.
 
 Trưởng nhóm chạy lại 5 cấu hình XGBoost trên dữ liệu sau khi lọc SR-BH (`697435f3`, commit `6899d49`), **chỉ chấm validation** (25.893 mẫu). Ngưỡng chọn theo cách của #10: FPR ≤ 2% ở từng nguồn. Nguồn: [so_cau_hinh_6899d49_697435f3.csv](../results/so_cau_hinh_6899d49_697435f3.csv).
 
