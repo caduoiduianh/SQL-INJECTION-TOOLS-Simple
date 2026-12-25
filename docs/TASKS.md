@@ -20,7 +20,7 @@
 | Long | #6 | Xung đột nhãn SR-BH và meta_only_auc | Xong 23/12 (PR #42, #46) |  |
 | Long | #7 | Tập vàng ~600 mẫu gán tay | 29/12 | Linh chấm trên tập vàng 30/12 |
 | Cường | #8 | So sánh đặc trưng A/B/AB, chọn cấu hình TF-IDF | 23/12 | Cường làm #9 trên cấu hình này |
-| Cường | #9 | Giảm báo nhầm: ký hiệu, mật khẩu, dấu nháy, từ khóa SQL; SQLi trong cookie | 27/12 | Đóng băng 28/12; Linh và Duy Anh chờ |
+| Duy Anh | #9 | Nhóm đặc trưng C và mẫu bổ sung cookie, JSON | Xong 25/12 | Đóng băng 28/12; Linh và Duy Anh chờ |
 | Cường | #13 | Giao diện: ngưỡng từ 1%, ngưỡng đề xuất, tự nạp lại mô hình | Xong 21/12 (PR #30) | Duy Anh ghép mô hình cuối 31/12 |
 | Linh | #11 | Bản 1: đọc hiểu bảng so sánh chạy lại ngày 18/12 | Xong 23/12 |  |
 | Linh | #10 | Sửa cách chọn ngưỡng (val 2% nhưng test 5%) | 26/12 | Duy Anh dùng cho mô hình cuối |
@@ -47,6 +47,6 @@ python -m pytest -q tests
 python -m sqlidata.build --csic-dir data/raw/csic2010 --httpparams data/raw/HttpParamsDataset/payload_full.csv \
     --srbh data/raw/srbh2020/data_capec_multilabel.csv --hardneg 6000 --sqli-aug 2000 --loc-srbh --out data/processed
 python -m sqli.train compare --data data/processed --modes A B AB --out results/compare_$(git rev-parse --short HEAD).csv
-python -m sqli.train train-xgb --data data/processed --mode AB   # sau PR #39: thêm --tfidf compact
+python -m sqli.train train-xgb --data data/processed --mode ABC --tfidf compact --bo-sung   # cấu hình cuối; thêm --chi-val nếu chưa được chấm test
 streamlit run app/streamlit_app.py
 ```

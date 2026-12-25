@@ -3,7 +3,7 @@
 Hai lệnh:
   python -m sqli.train compare   --data data/processed --modes A B AB
       -> thi các thuật toán + baseline trên cùng tập test, ghi results/compare.csv
-  python -m sqli.train train-xgb --data data/processed --mode AB --tfidf compact
+  python -m sqli.train train-xgb --data data/processed --mode ABC --tfidf compact --bo-sung
       -> huấn luyện XGBoost, chọn ngưỡng trên validation (FPR <= 2%),
          lưu models/xgb_sqli.joblib cho giao diện dùng
 
@@ -21,6 +21,7 @@ import pandas as pd
 from sklearn.pipeline import Pipeline
 
 from .baseline import RuleBaseline
+from .bo_sung import tao_bo_sung
 from .data import load_external, load_split
 from .evaluate import meets_targets, report, threshold_by_source
 from .features import TFIDF_CONFIGS, build_features
@@ -41,6 +42,16 @@ def _row(name, mode, split, rep, fit_s=None):
         "fit_seconds": fit_s}
 
 
+def them_bo_sung(tr: pd.DataFrame, data_dir: str) -> pd.DataFrame:
+    """Nối mẫu bổ sung (bo_sung.py) vào train. Chỉ lấy giá trị từ chính train.jsonl."""
+    path = Path(data_dir) / "train.jsonl"
+    if not path.exists():
+        raise SystemExit(f"--bo-sung cần {path} (dữ liệu CSV không dùng được)")
+    bs = tao_bo_sung(path)
+    print(f"[bổ sung] thêm {len(bs)} mẫu vào train: {bs['label'].value_counts().to_dict()}", flush=True)
+    return pd.concat([tr, bs], ignore_index=True)
+
+
 def eval_parts(te: pd.DataFrame, ext: pd.DataFrame | None):
     """Các phần dùng để chấm: test chung, test tách theo từng nguồn, tập test ngoài (nếu có).
 
@@ -55,10 +66,14 @@ def eval_parts(te: pd.DataFrame, ext: pd.DataFrame | None):
     return parts
 
 
-def compare(data_dir: str, modes, models, out: str, only_baseline: bool = False, *, tfidf: str = "base"):
+def compare(data_dir: str, modes, models, out: str, only_baseline: bool = False, *, tfidf: str = "base",
+            bo_sung: bool = False, chi_val: bool = False):
     tr, va, te = load_split(data_dir)
-    ext = load_external(data_dir)
-    parts = [("val", va)] + eval_parts(te, ext)  # hàng val dùng để chọn mô hình, không chọn trên test
+    if bo_sung:
+        tr = them_bo_sung(tr, data_dir)
+    parts = [("val", va)]  # hàng val dùng để chọn mô hình, không chọn trên test
+    if not chi_val:
+        parts += eval_parts(te, load_external(data_dir))
     rows = []
 
     base = RuleBaseline()
@@ -84,7 +99,8 @@ def compare(data_dir: str, modes, models, out: str, only_baseline: bool = False,
                 print(f"[compare] xong {m} / {mode} ({fit_s}s)")
 
     res = pd.DataFrame(rows)
-    res["tfidf"] = res["features"].map({"B": tfidf, "AB": tfidf}).fillna("-")
+    res["tfidf"] = res["features"].map({m: tfidf for m in ("B", "AB", "ABC")}).fillna("-")
+    res["bo_sung"] = [bo_sung and f != "-" for f in res["features"]]
     # recall_at_fpr là chỉ số oracle; không chọn mô hình dựa trên các hàng test.
     print("[compare] Lưu ý: recall_at_fpr là chỉ số oracle theo từng split; "
           "recall/fpr dùng threshold cố định từ validation.")
@@ -98,16 +114,21 @@ def compare(data_dir: str, modes, models, out: str, only_baseline: bool = False,
     return res
 
 
-def train_xgb(data_dir: str, mode: str, out: str, *, tfidf: str = "base"):
+def train_xgb(data_dir: str, mode: str, out: str, *, tfidf: str = "base",
+              bo_sung: bool = False, chi_val: bool = False):
     tr, va, te = load_split(data_dir)
+    if bo_sung:
+        tr = them_bo_sung(tr, data_dir)
     pipe = build_pipeline("xgb", mode, tr["label"].values, tfidf=tfidf)
     pipe.fit(tr["request"], tr["label"])
-    thr = threshold_by_source(va["label"], pipe.predict_proba(va["request"])[:, 1],
-                              va["source"], MAX_FPR)
-    rep = report(te["label"], pipe.predict_proba(te["request"])[:, 1], thr, MAX_FPR)
+    sv = pipe.predict_proba(va["request"])[:, 1]
+    thr = threshold_by_source(va["label"], sv, va["source"], MAX_FPR)
     meta = {"name": f"XGBoost ({mode})", "features": mode, "threshold_chosen_on": "val",
             "threshold_method": "theo_nguon",
-            "max_fpr": MAX_FPR, "test": rep, "targets_met": meets_targets(rep)}
+            "max_fpr": MAX_FPR, "bo_sung": bo_sung, "val": report(va["label"], sv, thr, MAX_FPR)}
+    if not chi_val:
+        rep = report(te["label"], pipe.predict_proba(te["request"])[:, 1], thr, MAX_FPR)
+        meta |= {"test": rep, "targets_met": meets_targets(rep)}
     if "B" in mode.upper():
         meta["tfidf"] = tfidf
         meta["tfidf_params"] = TFIDF_CONFIGS[tfidf].copy()
@@ -130,16 +151,21 @@ def main():
     c.add_argument("--only-baseline", action="store_true")
     t = sub.add_parser("train-xgb")
     t.add_argument("--data", default="data/processed")
-    t.add_argument("--mode", default="AB", choices=["A", "B", "AB"])
+    t.add_argument("--mode", default="AB", choices=["A", "B", "AB", "C", "ABC"])
     t.add_argument("--out", default="models/xgb_sqli.joblib")
     for parser in (c, t):
         parser.add_argument("--tfidf", choices=list(TFIDF_CONFIGS), default="base",
                             help="TF-IDF cho B/AB: base mặc định, compact là cấu hình đã chốt (#8), short để đối chứng.")
+        parser.add_argument("--bo-sung", action="store_true",
+                            help="thêm mẫu cookie/JSON cấy lại từ train (bo_sung.py), đã chốt ở #9")
+        parser.add_argument("--chi-val", action="store_true",
+                            help="chỉ chấm validation. Dùng khi chạy thử, để không nhìn test trước lúc chốt")
     a = ap.parse_args()
     if a.cmd == "compare":
-        compare(a.data, a.modes, a.models, a.out, a.only_baseline, tfidf=a.tfidf)
+        compare(a.data, a.modes, a.models, a.out, a.only_baseline, tfidf=a.tfidf,
+                bo_sung=a.bo_sung, chi_val=a.chi_val)
     else:
-        train_xgb(a.data, a.mode, a.out, tfidf=a.tfidf)
+        train_xgb(a.data, a.mode, a.out, tfidf=a.tfidf, bo_sung=a.bo_sung, chi_val=a.chi_val)
 
 
 if __name__ == "__main__":

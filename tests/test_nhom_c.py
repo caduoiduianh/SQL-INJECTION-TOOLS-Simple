@@ -1,11 +1,15 @@
+import json
+
 import joblib
 import numpy as np
 import pytest
 
 from sqli.bo_sung import tao_bo_sung
 from sqli.features import build_features
+from sqli.model_io import load_detector
 from sqli.preprocess import prepare
 from sqli.tokens import token_types
+from sqli.train import compare, them_bo_sung, train_xgb
 from sqlidata.adapters import hardneg, httpparams, sqli_aug
 from sqlidata.rawhttp import parse_raw
 from sqlidata.schema import SQLI, Sample, write_jsonl
@@ -62,3 +66,31 @@ def test_bo_sung_can_bang_va_tat_dinh(train):
     assert abs(ti_le[0] - ti_le[1]) < 0.12
     assert a["request"].map(lambda r: prepare(r).method in {"GET", "POST"}).all()
     assert np.array_equal(a["source"].unique(), ["bo_sung"])
+
+
+@pytest.fixture
+def du_lieu(train):
+    noi_dung = train.read_text(encoding="utf-8")
+    for ten in ("val", "test"):
+        (train.parent / f"{ten}.jsonl").write_text(noi_dung, encoding="utf-8")
+    return train.parent
+
+
+def test_train_xgb_abc_bo_sung_chi_val(du_lieu, monkeypatch):
+    monkeypatch.setattr("sqli.train.tao_bo_sung", lambda p: tao_bo_sung(p, 50))
+    out = du_lieu / "m.joblib"
+    train_xgb(str(du_lieu), "ABC", str(out), tfidf="compact", bo_sung=True, chi_val=True)
+    meta = json.loads(out.with_suffix(".json").read_text(encoding="utf-8"))
+    assert meta["bo_sung"] and "test" not in meta and meta["val"]["recall"] > 0.9
+    assert load_detector(out).score(["GET /?q=1' or 1=1-- HTTP/1.1"]).shape == (1,)
+
+
+def test_compare_chi_val_khong_doc_external(du_lieu, monkeypatch):
+    monkeypatch.setattr("sqli.train.load_external", lambda _: pytest.fail("không được đọc external"))
+    res = compare(str(du_lieu), ["ABC"], ["logreg"], str(du_lieu / "c.csv"), tfidf="compact", chi_val=True)
+    assert set(res["split"]) == {"val"}
+
+
+def test_bo_sung_can_jsonl(tmp_path):
+    with pytest.raises(SystemExit):
+        them_bo_sung(None, str(tmp_path))

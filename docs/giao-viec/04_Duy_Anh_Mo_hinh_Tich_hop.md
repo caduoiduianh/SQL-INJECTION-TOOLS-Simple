@@ -77,7 +77,7 @@ App cần một mô hình cuối, train trên bản đóng băng, ngưỡng ch�
 
 #### Các bước
 
-1. Train mô hình theo kết luận #11 (nếu là XGBoost: `python -m sqli.train train-xgb --data data/processed --mode AB --tfidf compact`).
+1. Train mô hình theo kết luận #11 (nếu là XGBoost: `python -m sqli.train train-xgb --data data/processed --mode ABC --tfidf compact --bo-sung`).
 2. Lọc payload chặt hơn (bỏ payload không có cú pháp SQL như `21 %`, `+sqlvuln`), chấm `stress_v3`.
 3. Lưu số vào `results/` kèm mã commit; ghép vào app cùng Cường.
 

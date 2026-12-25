@@ -7,6 +7,9 @@ Quy tắc (quyết định #22): mỗi lần chạy lại thì **thêm file mớ
 | File | Nội dung | Trạng thái |
 |---|---|---|
 | [loc_srbh_6780a54.md](loc_srbh_6780a54.md) | #6 · Hai đợt kiểm tay, lọc hẹp SR-BH, chấm chéo XGBoost AB trên test cũ/mới, external và stress | FPR mới trên test mới 2,238%, chưa đạt 2% |
+| `thu_nhom_c_chot_025daeb.csv` | #9 · AB và ABC + bổ sung trên nửa stress **để dành**, chấm một lần (25/12) | **Dùng**. Recall 89,8% → 95,6%, FPR 2,06% → 2,27% |
+| `thu_nhom_c_025daeb.csv` | #9 · 4 phương án trên validation và nửa stress để xem (25/12) | **Dùng** để giải thích cách chọn |
+| `stress_compact_ffc04ac.md` | AB Compact, ngưỡng theo nguồn, cả bộ stress 100k | Số "trước" của #9 |
 | `so_cau_hinh_6899d49_697435f3.csv` | #8 · 5 cấu hình đặc trưng của XGBoost trên dữ liệu mới, chỉ validation (24/12) | **Dùng**. AB Compact đứng đầu: recall 99,72%, FPR 0,43% |
 | `chon_nguong_xgb_AB_20000_697435f3.csv` | #10 · So 3 cách chọn ngưỡng trên validation, XGBoost AB Compact, 5 phần × 5 seed (chưa chấm test) | **Dùng**. Chốt "theo nguồn 2%": FPR trung bình 0,53%, cao nhất 1,30%, recall thấp nhất 99,31% |
 | `compare_5b703f7.csv` / `.log` | So sánh 4 mô hình × 3 cấu hình đặc trưng, theo nguồn và external (18/12) | Dữ liệu trước khi lọc. Cần chạy lại cho bảng cuối (#11) |
