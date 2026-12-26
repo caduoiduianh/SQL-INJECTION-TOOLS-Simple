@@ -31,10 +31,9 @@ from .models import MODEL_NAMES, NEEDS_SCALE, make_model
 MAX_FPR = 0.02
 
 
-def build_pipeline(model: str, mode: str, y_train, *, tfidf: str = "base") -> Pipeline:
+def build_pipeline(model: str, mode: str, y_train, *, tfidf: str = "base", seed: int = 42) -> Pipeline:
     feats = build_features(mode, scale=NEEDS_SCALE[model], tfidf=tfidf)
-    return Pipeline([("features", feats), ("clf", make_model(model, y_train))])
-
+    return Pipeline([("features", feats), ("clf", make_model(model, y_train, seed=seed))])
 
 def _row(name, mode, split, rep, fit_s=None):
     return {"model": name, "features": mode, "split": split, **{
@@ -67,7 +66,7 @@ def eval_parts(te: pd.DataFrame, ext: pd.DataFrame | None):
 
 
 def compare(data_dir: str, modes, models, out: str, only_baseline: bool = False, *, tfidf: str = "base",
-            bo_sung: bool = False, chi_val: bool = False):
+            bo_sung: bool = False, chi_val: bool = False, seeds=(42,)):
     tr, va, te = load_split(data_dir)
     if bo_sung:
         tr = them_bo_sung(tr, data_dir)
@@ -84,20 +83,21 @@ def compare(data_dir: str, modes, models, out: str, only_baseline: bool = False,
         s = base.score(d["request"])
         rows.append(_row("baseline-luật", "-", split_name, report(d["label"], s, base_thr, MAX_FPR)))
 
-    if not only_baseline:
-        for mode in modes:
-            for m in models:
-                t0 = time.time()
-                pipe = build_pipeline(m, mode, tr["label"].values, tfidf=tfidf)
-                pipe.fit(tr["request"], tr["label"])
-                fit_s = round(time.time() - t0, 1)
-                sv = pipe.predict_proba(va["request"])[:, 1]
-                thr = threshold_by_source(va["label"], sv, va["source"], MAX_FPR)  # chọn trên VAL
-                for split_name, d in parts:
-                    s = pipe.predict_proba(d["request"])[:, 1]
-                    rows.append(_row(m, mode, split_name, report(d["label"], s, thr, MAX_FPR), fit_s))
-                print(f"[compare] xong {m} / {mode} ({fit_s}s)")
-
+        if not only_baseline:
+            for seed in seeds:
+                for mode in modes:
+                    for m in models:
+                        t0 = time.time()
+                        pipe = build_pipeline(m, mode, tr["label"].values, tfidf=tfidf, seed=seed)
+                        pipe.fit(tr["request"], tr["label"])
+                        fit_s = round(time.time() - t0, 1)
+                        sv = pipe.predict_proba(va["request"])[:, 1]
+                        thr = threshold_by_source(va["label"], sv, va["source"], MAX_FPR)  # chọn trên VAL
+                        for split_name, d in parts:
+                            s = pipe.predict_proba(d["request"])[:, 1]
+                            row = _row(m, mode, split_name, report(d["label"], s, thr, MAX_FPR), fit_s)
+                            rows.append(row | {"seed": seed})
+                        print(f"[compare] xong {m} / {mode} / seed {seed} ({fit_s}s)", flush=True)
     res = pd.DataFrame(rows)
     res["tfidf"] = res["features"].map({m: tfidf for m in ("B", "AB", "ABC")}).fillna("-")
     res["bo_sung"] = [bo_sung and f != "-" for f in res["features"]]
@@ -106,6 +106,9 @@ def compare(data_dir: str, modes, models, out: str, only_baseline: bool = False,
           "recall/fpr dùng threshold cố định từ validation.")
     Path(out).parent.mkdir(parents=True, exist_ok=True)
     res.to_csv(out, index=False)
+    cot = ["precision", "recall", "f1", "fpr", "roc_auc", "pr_auc"]
+    tong_hop = res.groupby(["model", "features", "split"])[cot].agg(["mean", "std"])
+    tong_hop.to_csv(Path(out).with_name(Path(out).stem + "_tong_hop.csv"))
     show = res.copy()
     for c in ("precision", "recall", "f1", "fpr", "roc_auc", "pr_auc", "recall_at_fpr"):
         show[c] = show[c].round(4)
@@ -149,6 +152,7 @@ def main():
     c.add_argument("--models", nargs="+", default=MODEL_NAMES, choices=MODEL_NAMES)
     c.add_argument("--out", default="results/compare.csv")
     c.add_argument("--only-baseline", action="store_true")
+    c.add_argument("--seeds", nargs="+", type=int, default=[42])
     t = sub.add_parser("train-xgb")
     t.add_argument("--data", default="data/processed")
     t.add_argument("--mode", default="AB", choices=["A", "B", "AB", "C", "ABC"])
@@ -163,7 +167,7 @@ def main():
     a = ap.parse_args()
     if a.cmd == "compare":
         compare(a.data, a.modes, a.models, a.out, a.only_baseline, tfidf=a.tfidf,
-                bo_sung=a.bo_sung, chi_val=a.chi_val)
+                bo_sung=a.bo_sung, chi_val=a.chi_val, seeds=a.seeds)
     else:
         train_xgb(a.data, a.mode, a.out, tfidf=a.tfidf, bo_sung=a.bo_sung, chi_val=a.chi_val)
 
