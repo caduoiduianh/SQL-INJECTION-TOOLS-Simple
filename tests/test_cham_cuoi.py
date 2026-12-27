@@ -133,8 +133,22 @@ def test_mot_file_da_du_de_chan(gia, suffix):
     assert not MoHinhGia.calls
 
 
-def test_khong_co_vang(gia):
-    cc.main(CHOT)
+def test_ket_qua_cua_commit_khac_van_chan(gia):
+    (cc.RESULTS / "ket_qua_cuoi_7654321.md").write_text("cu", encoding="utf-8")
+    with pytest.raises(SystemExit):
+        cc.main([*CHOT, "--khong-vang"])
+    assert not MoHinhGia.calls
+
+
+def test_thieu_vang_thi_dung(gia):
+    with pytest.raises(SystemExit):
+        cc.main(CHOT)
+    assert not MoHinhGia.calls
+    assert not list(cc.RESULTS.iterdir())
+
+
+def test_khong_vang_phai_chon_ro(gia):
+    cc.main([*CHOT, "--khong-vang"])
     assert "Chưa có tập vàng" in BASE.with_suffix(".md").read_text(encoding="utf-8")
 
 

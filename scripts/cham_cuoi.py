@@ -1,4 +1,4 @@
-"""Chấm ngưỡng đã lưu. Mặc định chỉ in validation, --chot ghi kết quả cuối một lần mỗi commit."""
+"""Chấm ngưỡng đã lưu. Mặc định chỉ in validation, --chot chấm test và ghi kết quả cuối MỘT LẦN cho cả dự án."""
 import argparse
 import math
 import re
@@ -168,6 +168,7 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     ap.add_argument("--model", type=Path, required=True, help="file .joblib đã huấn luyện")
     ap.add_argument("--chot", action="store_true", help="chấm các tập còn lại và ghi hai file kết quả")
+    ap.add_argument("--khong-vang", action="store_true", help="chấp nhận chấm cuối khi không có tập vàng")
     args = ap.parse_args(argv)
     if not args.model.is_file() or args.model.suffix != ".joblib":
         ap.error("Cần file mô hình .joblib có sẵn")
@@ -177,8 +178,12 @@ def main(argv=None):
             ap.error("Không xác định được mã commit")
         base = RESULTS / f"ket_qua_cuoi_{commit}"
         md, csv = base.with_suffix(".md"), base.with_suffix(".csv")
-        if md.exists() or csv.exists():
-            ap.error(f"Đã có kết quả cho {commit}, từ chối chấm lại")
+        # Chặn theo mọi commit, không chỉ commit hiện tại: đổi code rồi chấm lại vẫn là nhìn test lần hai.
+        cu = sorted(p.name for p in RESULTS.glob("ket_qua_cuoi_*"))
+        if cu:
+            ap.error(f"Đã có kết quả cuối {cu}, từ chối chấm lại")
+        if not GOLD.is_file() and not args.khong_vang:
+            ap.error(f"Chưa có {GOLD}. Chốt tập vàng trước, hoặc thêm --khong-vang nếu nhóm quyết định bỏ")
     for path, prefix in SHA.items():
         if not path.is_file() or not sha256_file(path).startswith(prefix):
             ap.error(f"Thiếu hoặc sai SHA-256 của {path} (cần {prefix})")
@@ -188,7 +193,8 @@ def main(argv=None):
     val = read_jsonl(VAL)
     data = pd.DataFrame({"label": [s.label for s in val], "score": det.score([s.raw for s in val])})
     rows = [thong_ke("val", data, det.threshold)]
-    notes = [f"Commit {commit} · `{args.model.name}` · Ngưỡng lưu trong mô hình {float(det.threshold)!r}"]
+    notes = [f"Commit {commit} · `{args.model.name}` · Ngưỡng lưu trong mô hình {float(det.threshold)!r}",
+             "Cấu hình: " + ", ".join(f"{k}={det.meta.get(k, '?')}" for k in ("name", "features", "tfidf", "bo_sung"))]
     if not args.chot:
         print(markdown(rows, notes))
         return
