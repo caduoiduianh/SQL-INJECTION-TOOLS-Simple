@@ -38,10 +38,10 @@ Tập vàng xác nhận thêm bằng hành vi thực thi trên DB lab (DVWA/Juic
 | heuristic | suy bằng regex (CSIC anomalous) | huấn luyện có điều kiện; R4 nên loại khỏi tập chấm "ML hơn luật" vì có vòng tròn |
 | gold | gán tay độc lập (mục 4) | chấm điểm chính, không train |
 
-## 4. Tập vàng (~600 mẫu)
+## 4. Tập vàng (300 mẫu, quyết định #28)
 
 - Gán thủ công, **độc lập** với ModSecurity CRS và libinjection (không được dùng chúng để hỗ trợ gán -> tránh vòng tròn nhãn).
-- Long gán toàn bộ; Duy Anh gán độc lập khoảng 150 mẫu, không xem nhãn của Long. Tính Cohen's kappa; yêu cầu >= 0,8. Dưới 0,8 -> xem bất đồng, sửa quy tắc nếu cần rồi gán lại.
+- Long gán toàn bộ; một người khác gán độc lập 100 mẫu, không xem nhãn của Long. Tính Cohen's kappa; yêu cầu >= 0,8. Dưới 0,8 -> xem bất đồng, sửa quy tắc nếu cần rồi gán lại.
 - Lấy mẫu có chủ đích: ~1/3 ca biên, ~1/3 payload làm rối (tamper), ~1/3 benign khó (nháy, từ khóa SQL, tiếng Việt).
 - Nhãn `label_tier = "gold"` trong schema; tập vàng không dùng để train.
 

@@ -18,7 +18,7 @@
 | Cả nhóm | #4 | Chốt các câu hỏi về quy tắc gán nhãn (gồm câu hỏi backtick) | Xong 23/12 | Long cần để làm #5, #7 |
 | Long | #5 | Kiểm tay nhãn: còn 50 mẫu "tấn công khác" của CSIC | 24/12 |  |
 | Long | #6 | Xung đột nhãn SR-BH và meta_only_auc | Xong 23/12 (PR #42, #46) |  |
-| Long | #7 | Tập vàng ~600 mẫu gán tay | 29/12 | Linh chấm trên tập vàng 30/12 |
+| Long | #7 | Tập vàng 300 mẫu gán tay | 29/12 | Linh chấm trên tập vàng 30/12 |
 | Cường | #8 | So sánh đặc trưng A/B/AB, chọn cấu hình TF-IDF | 23/12 | Cường làm #9 trên cấu hình này |
 | Duy Anh | #9 | Nhóm đặc trưng C và mẫu bổ sung cookie, JSON | Xong 25/12 | Đóng băng 28/12; Linh và Duy Anh chờ |
 | Cường | #13 | Giao diện: ngưỡng từ 1%, ngưỡng đề xuất, tự nạp lại mô hình | Xong 21/12 (PR #30) | Duy Anh ghép mô hình cuối 31/12 |

@@ -41,7 +41,7 @@
 - [x] **Duy Anh** · Review và merge #8
 
 ### Thứ Sáu 25/12
-- [ ] **Long** · #7: bắt đầu lập tập vàng ~600 mẫu theo quy tắc đã chốt
+- [ ] **Long** · #7: bắt đầu lập tập vàng theo quy tắc đã chốt → dời sang 27/12, giảm còn 300 mẫu (quyết định #28), dùng `scripts/tap_vang.py`
 - [x] **Duy Anh** · #9: chấm nửa stress để dành một lần, recall 89,8% → 95,6%
 - [x] **Linh** · #10: chạy thử trên dữ liệu thật (PR #47)
 

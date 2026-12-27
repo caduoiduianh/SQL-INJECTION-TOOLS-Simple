@@ -98,11 +98,11 @@ Tập vàng không dùng để học, chỉ để chấm. `label_tier = "gold"`.
 
 #### Các bước
 
-1. Chờ #4 chốt quy tắc (21/12).
-2. Lấy khoảng 600 mẫu từ tập **test** (không lấy từ train), theo `quy_tac_gan_nhan.md` mục 4: ~1/3 ca biên (dò tìm, SQL sai cú pháp, text giống SQL), ~1/3 payload làm rối, ~1/3 bình thường khó (dấu nháy, từ khóa SQL, tiếng Việt). Ghi seed.
-3. Gán tay từng mẫu theo phép thử cốt lõi, ghi nhãn và một dòng lý do cho ca khó.
-4. Đưa Duy Anh khoảng 150 mẫu để gán độc lập (Duy Anh không xem nhãn của Long), tính Cohen's kappa.
-5. Lưu danh sách ID + nhãn vàng (file nhỏ, không chứa request thô) vào `data/gold/` hoặc `results/`, thống nhất với Duy Anh; ghi cách lấy mẫu, seed, kappa vào `docs/du-lieu/data_card.md`.
+1. Tạo nhánh từ `main` mới nhất: `git switch main`, `git pull`, `git switch -c long/7-tap-vang`.
+2. Đọc `docs/du-lieu/gold_set_workflow.md` và `quy_tac_gan_nhan.md`.
+3. Chạy `python scripts/tap_vang.py gan --nguoi long`, gán đủ **300 mẫu** (quyết định #28, giảm từ 600). Mỗi phím được lưu ngay, dừng lúc nào cũng được.
+4. Duy Anh gán độc lập 100 mẫu chung. Chạy `python scripts/tap_vang.py so --a long --b duyanh`, ghi lại kappa.
+5. Hai người cùng xem ca lệch bằng lệnh `chot`. Ghi cách lấy mẫu, seed, kappa vào `docs/du-lieu/data_card.md`.
 6. Mở PR, `Closes #7`.
 
 | Mục | Nội dung |
