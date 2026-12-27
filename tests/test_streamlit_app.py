@@ -40,6 +40,13 @@ def test_missing_model_uses_validation_baseline(app):
     assert app.slider[0].value == 92.5
 
 
+def test_tieu_de_dau_hieu(app):
+    app.session_state["raw"] = "GET /?q=union+select HTTP/1.1"
+    app.run()
+    assert not app.exception
+    assert list(app.table[0].value.columns) == ["Dấu hiệu", "Số lần"]
+
+
 @pytest.fixture
 def upload(app, monkeypatch):
     score = Mock(side_effect=lambda requests: np.zeros(len(requests)))

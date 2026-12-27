@@ -506,7 +506,7 @@ with tab_one:
         sig = signals(raw)
         st.markdown("**Dấu hiệu phát hiện**")
         if sig:
-            st.table(pd.DataFrame(sig))
+            st.table(pd.DataFrame(sig).rename(columns={"signal": "Dấu hiệu", "value": "Số lần"}))
         else:
             st.write("Không thấy dấu hiệu SQL Injection trong đường dẫn, tham số hoặc body.")
 

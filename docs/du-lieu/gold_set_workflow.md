@@ -26,3 +26,15 @@ Fish: `set -gx PYTHONPATH src`. PowerShell: `$env:PYTHONPATH="src"`. Bash: `expo
 - Khi chấm: `sqli` = 1, `tan_cong_khac` và `binh_thuong` = 0, bỏ `khong_ro`. Tập vàng chỉ dùng để chấm, không dùng huấn luyện hay chọn ngưỡng.
 
 File trong `results/` chỉ có mã mẫu, nhãn và ghi chú, không có request.
+
+## Dễ gán nhầm
+
+Đọc cả request theo [quy tắc gán nhãn](quy_tac_gan_nhan.md). Xem ngữ cảnh để phân biệt hàm SQL với lệnh hệ thống hoặc từ xuất hiện trong văn bản.
+
+| Dấu hiệu | Nhãn tay | Cách phân biệt |
+|---|---|---|
+| `sleep(...)`, `benchmark(...)`, `waitfor delay` | `sqli` | Gây trễ trong SQL. Phân biệt với lệnh hệ thống `sleep <số>` sau ký tự lệnh. |
+| `regexp_substring(repeat(...))`, `utl_inaddr`, `extractvalue`, `convert(int, ...)`, `iif` | `sqli` | Các hàm hoặc biểu thức SQL trong payload. |
+| `chr()\|\|chr()`, `and <số>=<số>`, `(select ...)`, `group by <số>`, `order by <số>` | `sqli` | Nối ký tự, thêm điều kiện, truy vấn con hoặc dò cột. |
+| ShellShock, SSI `<!--#exec`, `${...}`, `print(chr(...))`, `/etc/passwd` | `tan_cong_khac` | Phân biệt `print(chr(...))` với phép nối ký tự trong SQL. |
+| Chỉ có `{{ ... }}` | `binh_thuong` | Không có dấu hiệu tấn công nào khác. |
