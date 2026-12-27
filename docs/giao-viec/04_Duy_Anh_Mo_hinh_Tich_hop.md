@@ -61,7 +61,7 @@ PR nằm chờ là cả nhóm chờ. Bản dữ liệu chung là điều kiện 
 
 1. Review PR trong ngày: CI xanh, đúng phạm vi issue, có bảng trước/sau nếu đổi số; merge bằng Squash and merge.
 2. 28/12: sau khi #8, #9, #10 merge, dựng lại `data/processed` **có `--loc-srbh`** theo `data/README.md`, ghi mã commit và hash từ `manifest.json` vào issue #22, báo cả nhóm.
-3. Gán chéo ~150 mẫu tập vàng cho Long (27–28/12), không xem nhãn của Long.
+3. Gán chéo 100 mẫu tập vàng (27–28/12): `python scripts/tap_vang.py gan --nguoi duyanh --cheo`, không xem nhãn của Long.
 
 | Mục | Nội dung |
 |---|---|

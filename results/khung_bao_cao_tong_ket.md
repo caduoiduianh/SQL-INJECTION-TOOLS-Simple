@@ -68,11 +68,11 @@
 - **Ý chính:**
   - Thiết lập thí nghiệm công bằng: cùng tập train/val/test, chọn ngưỡng trên validation theo `FPR ≤ 2%`, áp dụng cố định lên tập test.
   - So sánh 5 phương pháp: `baseline-luật`, `logreg`, `linsvm`, `rf`, `xgb` trên cả 3 cấu hình `A`, `B`, `AB`.
-  - Phân tích kết quả tách theo từng nguồn (`test:csic2010`, `test:httpparams`, `test:srbh2020`, `test:hardneg`), tập ngoài (`external`) và tập vàng (~600 mẫu gán tay, issue #7) để tránh ảo giác điểm cao trên CSIC 2010.
+  - Phân tích kết quả tách theo từng nguồn (`test:csic2010`, `test:httpparams`, `test:srbh2020`, `test:hardneg`), tập ngoài (`external`) và tập vàng (300 mẫu gán tay, issue #7) để tránh ảo giác điểm cao trên CSIC 2010.
   - Kết luận lựa chọn mô hình cuối: mô hình được chọn theo kết luận issue #11, ngưỡng chọn trên validation và đối chiếu với tiêu chí MVP.
 - **Số liệu / bảng / hình cần có:**
   - Bảng so sánh 5 mô hình × 3 cấu hình (`A`, `B`, `AB`) trên `test`, các `test:<nguồn>` và `external` (lấy từ `results/compare_5b703f7.csv` và `results/compare_5b703f7.log`).
-  - Bảng kết quả trên tập vàng (~600 mẫu gán tay, issue #7) (nguồn: file Linh tạo ở #11).
+  - Bảng kết quả trên tập vàng (300 mẫu gán tay, issue #7) (nguồn: file Linh tạo ở #11).
   - Kết quả mô hình cuối cùng của mô hình được chọn theo kết luận issue #11 (lấy từ file Linh tạo ở #11 và `results/xgb_AB_17-12_1232.json`).
   - Biểu đồ ROC / PR-AUC và biểu đồ so sánh `Recall` & `FPR` giữa các thuật toán theo từng nguồn.
 
@@ -93,13 +93,13 @@
 ## 7. Thực nghiệm và đánh giá
 - **Người viết:** Duy Anh (tổng hợp), Linh (phân tích lỗi & đối chiếu)
 - **Ý chính:**
-  - Đánh giá trên tập kiểm thử độc lập `external` và tập vàng (~600 mẫu gán tay, issue #7); so sánh trước/sau khi bổ sung `SR-BH 2020`, `hardneg`, `sqli_aug`.
+  - Đánh giá trên tập kiểm thử độc lập `external` và tập vàng (300 mẫu gán tay, issue #7); so sánh trước/sau khi bổ sung `SR-BH 2020`, `hardneg`, `sqli_aug`.
   - Kiểm thử độ bền quy mô lớn 100.000 request (`stress_v1` và `stress_v2` trên 3 web giả tiếng Việt với nhiều vị trí chèn, 5 kiểu mã hóa, 2 kiểu tiền tố và 6 nhóm benign khó).
   - Phân tích tiến bộ từ `stress_v1` sang `stress_v2` (có và không gồm nhóm `ma_sql_hop_le`) theo từng nhóm payload, vị trí HTTP, kiểu mã hóa và nhóm benign khó.
   - Phân tích các ca bỏ sót (false negative) và báo nhầm (false positive) tiêu biểu để rút ra hướng cải thiện.
 - **Số liệu / bảng / hình cần có:**
   - Bảng so sánh kết quả `external` trước và sau khi bổ sung dữ liệu (lấy từ `results/compare_cu_17-12_1114.csv`, `results/compare_5b703f7.csv` và `results/external_moi_vs_cu.md`).
-  - Bảng kết quả trên tập vàng (~600 mẫu gán tay, issue #7) (nguồn: file Linh tạo ở #11).
+  - Bảng kết quả trên tập vàng (300 mẫu gán tay, issue #7) (nguồn: file Linh tạo ở #11).
   - Bảng tổng hợp `stress_v1` và `stress_v2`, bảng so sánh `v1 vs v2` (có/không gồm `ma_sql_hop_le`, theo `nhom_payload`, `vi_tri`, `ma_hoa`, `tien_to`, và FPR từng nhóm nhãn 0) (lấy từ `results/stress_v1.md`, `results/stress_v2.md` và `results/stress_v2_check.md`).
   - Bảng trích dẫn các ca bỏ sót và báo nhầm điển hình (lấy từ mục Top 20 trong `results/stress_v1.md` và `results/stress_v2.md`).
 
@@ -122,8 +122,8 @@
 - **Người viết:** Duy Anh (tổng hợp), cả nhóm góp ý
 - **Ý chính:**
   - Tổng kết mức độ hoàn thành 4 mục tiêu (a–d) và 2 sản phẩm MVP so với kế hoạch đề ra.
-  - Đánh giá hiệu quả của mô hình được chọn theo kết luận issue #11 trên tập test đa nguồn, tập vàng (~600 mẫu gán tay, issue #7) và các bài kiểm thử độc lập/độ bền 100k.
+  - Đánh giá hiệu quả của mô hình được chọn theo kết luận issue #11 trên tập test đa nguồn, tập vàng (300 mẫu gán tay, issue #7) và các bài kiểm thử độc lập/độ bền 100k.
   - Bài học kinh nghiệm về làm sạch dữ liệu, tránh học vẹt theo nguồn (`CSIC 2010`), và giá trị của kiểm thử độc lập (`external`, `stress`).
-  - Hướng phát triển tiếp theo (mở rộng tập vàng gán tay sau mốc ~600 mẫu ở issue #7, tinh chỉnh phân biệt code SQL hợp lệ, tối ưu hóa đặc trưng/ngưỡng cho FPR ≤ 2%).
+  - Hướng phát triển tiếp theo (mở rộng tập vàng gán tay sau mốc 300 mẫu ở issue #7, tinh chỉnh phân biệt code SQL hợp lệ, tối ưu hóa đặc trưng/ngưỡng cho FPR ≤ 2%).
 - **Số liệu / bảng / hình cần có:**
   - Bảng tổng kết đối chiếu tiêu chí MVP (`Recall ≥ 95%`, `F1 ≥ 0,95`, `FPR ≤ 2%`) với kết quả thực tế của mô hình được chọn theo kết luận issue #11 (lấy từ file Linh tạo ở #11, `results/compare_5b703f7.csv` và `results/stress_v2.md`).

@@ -1,28 +1,28 @@
-# Tập vàng gán nhãn thủ công
+# Tập vàng gán nhãn thủ công (#7)
 
-## Phạm vi theo issue #7
+**Quy mô: 300 mẫu, gán chéo 100 mẫu** (quyết định #28, 27/12/2026). Kế hoạch ban đầu là 600 và 150; nhóm dùng phương án dự phòng đã ghi trong `docs/giao-viec/00_Ke_hoach_tong.md` vì thiếu thời gian. Báo cáo phải nêu rõ điều này.
 
-Tạo khoảng **600 mẫu từ split `test` của bản dữ liệu đã đóng băng**: khoảng 1/3 ca biên, 1/3 payload làm rối và 1/3 bình thường khó. Ghi seed và lấy mẫu không hoàn lại. Quy tắc gán nhãn đã chốt ở [`quy_tac_gan_nhan.md`](quy_tac_gan_nhan.md).
+## Cách lấy mẫu
 
-Bản nháp 1.000 mẫu cùng các bảng 200 mẫu hiện có trong `data/gold/` được tạo theo kế hoạch cũ. Chúng **không thay thế** tập 600 mẫu của #7 và không được dùng để báo điểm cuối. Giữ chúng cục bộ để đối chiếu hoặc loại bỏ sau khi đã xác nhận không cần nữa.
+`scripts/tap_vang.py` lấy từ `test.jsonl` đã đóng băng (`0528cda9`), seed 2026, mỗi cụm gần trùng tối đa một mẫu: 100 ca biên, 100 payload làm rối, 100 bình thường khó. Máy nào có đúng file test cũng ra cùng 300 mẫu, không cần gửi file cho nhau.
 
-## Tệp làm việc (chỉ local)
+Mẫu được bốc có chủ đích để lấy ca khó, nên **điểm trên tập vàng không đại diện cho toàn bộ test**. Nhóm "bình thường khó" bốc theo nhãn gốc 0, hai nhóm kia theo nhãn gốc 1; người gán không được biết.
 
-- `r1_annotations.csv`: 600 ID, nhãn và lý do ngắn cho ca khó.
-- `r1_cross_150.csv`: lượt gán của Long trên 150 ID chọn để gán chéo.
-- `r2_blind_150.csv`: cùng 150 ID và nội dung để Duy Anh gán độc lập; không kèm nhãn hoặc tầng của Long.
-- `manifest.json`: seed, phân tầng, số lượng và trạng thái.
+## Các bước
 
-Các tệp làm việc có thể chứa request thô nên giữ trong `data/gold/` và **không commit**. File kết quả chia sẻ chỉ chứa ID + nhãn vàng, không chứa request thô. Tập vàng chỉ dùng để chấm, không dùng huấn luyện hay chọn ngưỡng.
-
-## Hoàn tất
-
-1. Sau khi dữ liệu được đóng băng, lấy 600 mẫu từ `test.jsonl`; không lấy từ train/validation. Lưu seed, tầng lấy mẫu và ID.
-2. Long gán đủ 600 mẫu theo phép thử cốt lõi; ghi một dòng lý do cho ca khó.
-3. Duy Anh gán độc lập 150 mẫu, không xem nhãn của Long.
-4. Tính Cohen's kappa trên 150 cặp. Chỉ công nhận tập vàng khi lượt gán của Long hoàn tất và kappa ≥ 0,8. Nếu thấp hơn, xem bất đồng, làm rõ quy tắc rồi gán lại độc lập.
-5. Lưu file ID + nhãn, cập nhật [`data_card.md`](data_card.md) về cách lấy mẫu, seed, số lượng và kappa. Mở PR ghi `Closes #7`.
-
-```powershell
-python -c "import pandas as pd; from sklearn.metrics import cohen_kappa_score; a=pd.read_csv('data/gold/r1_cross_150.csv'); b=pd.read_csv('data/gold/r2_blind_150.csv'); m=a.merge(b,on='id',validate='one_to_one'); assert len(m)==150 and m.r2_label.notna().all(); k=cohen_kappa_score(m.r1_label.astype(int),m.r2_label.astype(int)); print(f'Cohen kappa: {k:.4f}; đạt: {k>=0.8}')"
 ```
+xz -dkf data/processed/test.jsonl.xz
+python scripts/tap_vang.py gan --nguoi long             # gán đủ 300 mẫu
+python scripts/tap_vang.py gan --nguoi duyanh --cheo    # người khác gán độc lập 100 mẫu chung
+python scripts/tap_vang.py so --a long --b duyanh       # mức đồng thuận, kappa
+python scripts/tap_vang.py chot --a long --b duyanh     # cùng xem ca lệch, chốt nhãn cuối
+```
+
+Fish: `set -gx PYTHONPATH src`. PowerShell: `$env:PYTHONPATH="src"`. Bash: `export PYTHONPATH=src`.
+
+- Gán theo [`quy_tac_gan_nhan.md`](quy_tac_gan_nhan.md). Mỗi phím được lưu ngay vào `results/tap_vang_<tên>.csv`, chạy lại thì làm tiếp.
+- Không mở file nhãn của người kia, không tra nhãn gốc hay điểm mô hình trước khi gán xong.
+- Kappa "SQLi hay không phải SQLi" phải ≥ 0,8 thì mới chốt. Thấp hơn thì xem ca lệch, làm rõ quy tắc rồi gán lại độc lập. **Ghi kappa trước khi thảo luận**, không tính lại sau khi sửa.
+- Khi chấm: `sqli` = 1, `tan_cong_khac` và `binh_thuong` = 0, bỏ `khong_ro`. Tập vàng chỉ dùng để chấm, không dùng huấn luyện hay chọn ngưỡng.
+
+File trong `results/` chỉ có mã mẫu, nhãn và ghi chú, không có request.

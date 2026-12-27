@@ -29,7 +29,7 @@ Tài liệu cho cả nhóm. Mỗi người có thêm một file riêng (01–04)
 | Cả nhóm | #4 | Chốt các câu hỏi về quy tắc gán nhãn (gồm câu hỏi backtick) | 21/12 | Long cần để làm #5, #7 |
 | Long | #5 | Kiểm tay nhãn đủ 5 nguồn và nhóm "tấn công khác" của CSIC | 21/12 | Chờ dữ liệu gốc từ Duy Anh |
 | Long | #6 | Xung đột nhãn SR-BH và meta_only_auc 0,65 | 24/12 | Duy Anh đóng băng dữ liệu 28/12 |
-| Long | #7 | Tập vàng ~600 mẫu gán tay | 29/12 | Linh chấm trên tập vàng 30/12 |
+| Long | #7 | Tập vàng 300 mẫu gán tay | 29/12 | Linh chấm trên tập vàng 30/12 |
 | Cường | #8 | So sánh đặc trưng A/B/AB, chọn cấu hình TF-IDF | 23/12 | Cường làm #9 trên cấu hình này |
 | Cường | #9 | Giảm báo nhầm: ký hiệu, mật khẩu, dấu nháy, từ khóa SQL; SQLi trong cookie | 27/12 | Đóng băng 28/12; Linh và Duy Anh chờ |
 | Cường | #13 | Giao diện: ngưỡng từ 1%, ngưỡng đề xuất, tự nạp lại mô hình | 30/12 | Duy Anh ghép mô hình cuối 31/12 |
