@@ -35,6 +35,7 @@ def build_pipeline(model: str, mode: str, y_train, *, tfidf: str = "base", seed:
     feats = build_features(mode, scale=NEEDS_SCALE[model], tfidf=tfidf)
     return Pipeline([("features", feats), ("clf", make_model(model, y_train, seed=seed))])
 
+
 def _row(name, mode, split, rep, fit_s=None):
     return {"model": name, "features": mode, "split": split, **{
         k: rep[k] for k in ("threshold", "precision", "recall", "f1", "fpr", "roc_auc", "pr_auc", "recall_at_fpr")},
@@ -83,21 +84,25 @@ def compare(data_dir: str, modes, models, out: str, only_baseline: bool = False,
         s = base.score(d["request"])
         rows.append(_row("baseline-luật", "-", split_name, report(d["label"], s, base_thr, MAX_FPR)))
 
-        if not only_baseline:
-            for seed in seeds:
-                for mode in modes:
-                    for m in models:
-                        t0 = time.time()
-                        pipe = build_pipeline(m, mode, tr["label"].values, tfidf=tfidf, seed=seed)
-                        pipe.fit(tr["request"], tr["label"])
-                        fit_s = round(time.time() - t0, 1)
-                        sv = pipe.predict_proba(va["request"])[:, 1]
-                        thr = threshold_by_source(va["label"], sv, va["source"], MAX_FPR)  # chọn trên VAL
-                        for split_name, d in parts:
-                            s = pipe.predict_proba(d["request"])[:, 1]
-                            row = _row(m, mode, split_name, report(d["label"], s, thr, MAX_FPR), fit_s)
-                            rows.append(row | {"seed": seed})
-                        print(f"[compare] xong {m} / {mode} / seed {seed} ({fit_s}s)", flush=True)
+
+    if not only_baseline:
+        for seed in seeds:
+            for mode in modes:
+                for m in models:
+                    t0 = time.time()
+                    pipe = build_pipeline(m, mode, tr["label"].values, tfidf=tfidf, seed=seed)
+                    pipe.fit(tr["request"], tr["label"])
+                    fit_s = round(time.time() - t0, 1)
+                    sv = pipe.predict_proba(va["request"])[:, 1]
+                    thr = threshold_by_source(va["label"], sv, va["source"], MAX_FPR)  # chọn trên VAL
+                    for split_name, d in parts:
+                        s = pipe.predict_proba(d["request"])[:, 1]
+                        row = _row(m, mode, split_name, report(d["label"], s, thr, MAX_FPR), fit_s)
+                        rows.append(row | {"seed": seed})
+                    Path(out).parent.mkdir(parents=True, exist_ok=True)
+                    pd.DataFrame(rows).to_csv(out, index=False)  # ghi dần, dừng giữa chừng không mất kết quả
+                    print(f"[compare] xong {m} / {mode} / seed {seed} ({fit_s}s)", flush=True)
+
     res = pd.DataFrame(rows)
     res["tfidf"] = res["features"].map({m: tfidf for m in ("B", "AB", "ABC")}).fillna("-")
     res["bo_sung"] = [bo_sung and f != "-" for f in res["features"]]
@@ -152,7 +157,8 @@ def main():
     c.add_argument("--models", nargs="+", default=MODEL_NAMES, choices=MODEL_NAMES)
     c.add_argument("--out", default="results/compare.csv")
     c.add_argument("--only-baseline", action="store_true")
-    c.add_argument("--seeds", nargs="+", type=int, default=[42])
+    c.add_argument("--seeds", nargs="+", type=int, default=[42],
+                   help="danh sách seed, ví dụ: --seeds 42 1 2 3 4 (không phải số lượng)")
     t = sub.add_parser("train-xgb")
     t.add_argument("--data", default="data/processed")
     t.add_argument("--mode", default="AB", choices=["A", "B", "AB", "C", "ABC"])

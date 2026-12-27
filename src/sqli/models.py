@@ -22,7 +22,7 @@ def make_model(name: str, y_train=None, seed: int = 42):
         return LogisticRegression(max_iter=3000, class_weight="balanced", solver="lbfgs", random_state=seed)
     if name == "linsvm":
         # LinearSVC không có xác suất, bọc hiệu chỉnh để có điểm 0..1
-        return CalibratedClassifierCV(LinearSVC(class_weight="balanced",  max_iter=10000, random_state=seed), cv=3)
+        return CalibratedClassifierCV(LinearSVC(class_weight="balanced", max_iter=10000, random_state=seed), cv=3)
     if name == "rf":
         return RandomForestClassifier(n_estimators=300, class_weight="balanced_subsample",
                                       n_jobs=-1, random_state=seed)
