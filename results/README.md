@@ -12,6 +12,11 @@ Quy tắc (quyết định #22): mỗi lần chạy lại thì **thêm file mớ
 | `stress_compact_ffc04ac.md` | AB Compact, ngưỡng theo nguồn, cả bộ stress 100k | Số "trước" của #9 |
 | `so_cau_hinh_6899d49_697435f3.csv` | #8 · 5 cấu hình đặc trưng của XGBoost trên dữ liệu mới, chỉ validation (24/12) | **Dùng**. AB Compact đứng đầu: recall 99,72%, FPR 0,43% |
 | `chon_nguong_xgb_AB_20000_697435f3.csv` | #10 · So 3 cách chọn ngưỡng trên validation, XGBoost AB Compact, 5 phần × 5 seed (chưa chấm test) | **Dùng**. Chốt "theo nguồn 2%": FPR trung bình 0,53%, cao nhất 1,30%, recall thấp nhất 99,31% |
+| [bao_cao_Long_e9de2cf.md](bao_cao_Long_e9de2cf.md) | #23 · Nháp báo cáo phần 3 (dữ liệu) và 8 (giới hạn), kèm [biểu đồ](phan_bo_e9de2cf.svg), [audit](audit_f09997a.json), [trùng tham số](leakage_f09997a.json) | **Dùng** |
+| [kiem_nhan_f09997a.md](kiem_nhan_f09997a.md) | #5 · Long kiểm tay 150 mẫu nhãn nguồn, [lượt AI rà riêng](ra_ai_f09997a.csv) | **Dùng** |
+| [xac_nhan_e9de2cf.md](xac_nhan_e9de2cf.md) | #17 · Đối chiếu mã băm dữ liệu trên máy Long | **Dùng** |
+| `tap_vang_long.csv` | #7 · Long gán 300 mẫu, lượt 1 | Chưa chốt, kappa lần đầu 0,760. **Người gán chéo không mở file này** |
+| `compare_val_ABC_b66b79d.csv`, `compare_val_ABC_seed1234_b66b79d.csv` | #11 · 4 mô hình, ABC Compact + mẫu bổ sung, 5 seed, chỉ validation (28/12) | **Dùng** để chọn mô hình |
 | `compare_5b703f7.csv` / `.log` | So sánh 4 mô hình × 3 cấu hình đặc trưng, theo nguồn và external (18/12) | Dữ liệu trước khi lọc. Cần chạy lại cho bảng cuối (#11) |
 | `baseline_0767c35.csv` | Baseline luật, ngưỡng chọn trên val (sau PR #34) | Dữ liệu trước khi lọc. Cần chạy lại cho bảng cuối (#11) |
 | `compare_cu_17-12_1114.csv` | So sánh trước khi thêm SR-BH, hardneg, sqli_aug | Cũ, chỉ để đối chiếu trước/sau |

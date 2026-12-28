@@ -1,6 +1,6 @@
-# Data card - SQLi HTTP request dataset (NHÁP, chưa đóng băng)
+# Data card - SQLi HTTP request dataset (bản dữ liệu PR #44)
 
-Phiên bản: v0 (chưa phải v1) · Schema: 1.0 · Người phụ trách: R1 (Chu Đức Châu Long)
+Bản sau lọc SR-BH (PR #44), **đóng băng ngày 25/12/2026** tại `2d7f368` · Schema: 1.0 · Người phụ trách: R1 (Chu Đức Châu Long)
 
 ## 1. Mục đích và phạm vi
 Huấn luyện/đánh giá bộ phân loại nhị phân: request bình thường / có dấu hiệu SQLi.
@@ -10,11 +10,13 @@ Không dùng cho: nhận diện loại DBMS, blind/time-based SQLi theo chuỗi 
 
 | Nguồn | Loại | Trạng thái | Ghi chú rủi ro |
 |---|---|---|---|
-| HttpParamsDataset | chỉ giá trị tham số (31.067) | **đã nạp** (v0) | Benign = giá trị form của CSIC 2010 (địa chỉ/tên Tây Ban Nha); SQLi = sqlmap. Hai lớp khác ngôn ngữ và phân phối ký tự -> rất dễ phân biệt. Phải cấy vào khuôn request (xem adapter) |
-| CSIC 2010 | request thô, 1 ứng dụng (tienda1) | adapter xong, **chưa chạy trên dữ liệu thật** | Cũ. File normal = BENIGN (nhãn nguồn). File anomalous KHÔNG có nhãn loại: SQLi được tách bằng regex (`label_tier=heuristic`, nhiễu, có vòng tròn với đối chứng luật); phần còn lại vào `other_attack`. Probe kiểu `'` đơn lẻ có thể bị đẩy nhầm sang other_attack -> cần rà tay |
-| SR-BH 2020 | request WordPress, ~907K (525K bình thường, 382K bất thường), đa nhãn CAPEC | adapter xong, **chưa chạy trên dữ liệu thật** | Nhãn gốc do ModSecurity gán rồi rà lại; còn khả năng sai. Quy tắc: cột `66 - SQL Injection`=1 -> SQLI (kể cả đồng thời nhãn khác); chỉ nhãn khác -> other_attack; Normal+tấn công cùng lúc hoặc không nhãn -> bỏ. Có dấu vân tay mạnh (Host là hostname máy tấn công, UA Nmap) -> bắt buộc scrub. Lấy mẫu có trần (reservoir, seed) để dedup chạy nổi |
-| Lab: sqlmap qua proxy | tấn công sinh | chưa có (R4 dựng lab) | `--random-agent`; chuẩn hóa trường mang dấu vân tay |
-| Lab: kịch bản duyệt lành tính | benign | chưa có | Cần text tiếng Việt, dấu nháy, từ khóa SQL lành tính |
+| HttpParamsDataset | chỉ giá trị tham số (31.067) | Đã nạp | Benign = giá trị form của CSIC 2010 (địa chỉ/tên Tây Ban Nha); SQLi = sqlmap. Hai lớp khác ngôn ngữ và phân phối ký tự -> rất dễ phân biệt. Phải cấy vào khuôn request (xem adapter) |
+| CSIC 2010 | request thô, 1 ứng dụng (tienda1) | Đã nạp và kiểm tra | Cũ. File normal = BENIGN (nhãn nguồn). File anomalous KHÔNG có nhãn loại: SQLi được tách bằng regex (`label_tier=heuristic`, nhiễu, có vòng tròn với đối chứng luật); phần còn lại vào `other_attack`. Probe kiểu `'` đơn lẻ có thể bị đẩy nhầm sang other_attack -> cần rà tay |
+| SR-BH 2020 | request WordPress, ~907K (525K bình thường, 382K bất thường), đa nhãn CAPEC | Đã nạp và kiểm tra | Nhãn gốc do ModSecurity gán rồi rà lại; còn khả năng sai. Quy tắc: cột `66 - SQL Injection`=1 -> SQLI (kể cả đồng thời nhãn khác); chỉ nhãn khác -> other_attack; Normal+tấn công cùng lúc hoặc không nhãn -> bỏ. Có dấu vân tay mạnh (Host là hostname máy tấn công, UA Nmap) -> bắt buộc scrub. Lấy mẫu có trần (reservoir, seed) để dedup chạy nổi |
+| hardneg | Tự sinh | 4.640 mẫu | Tên có dấu nháy, từ khóa SQL trong văn bản và tiếng Việt. Chỉ có nhãn 0 |
+| sqli_aug | Tự sinh | 1.820 mẫu | Bổ sung nhóm dò tìm. Chỉ có nhãn 1 |
+
+Giấy phép và đường dẫn tải có trong [bảng nguồn](../../data/README.md). CSIC chưa rõ điều khoản tái phân phối, nên giữ file gốc cục bộ. SR-BH dùng CC0 1.0, HttpParams dùng MIT theo bảng nguồn của dự án.
 
 ## 3. Xử lý
 0. **Scrub** (`scrub.py`): Host cố định, User-Agent bốc theo hash độc lập nhãn, bỏ header phụ (Accept-*, Referer, Origin, Connection...), giá trị cookie phiên -> `x`. Giữ nguyên request-target, body, Content-Type, tên cookie. Lý do: SR-BH và CSIC có dấu vân tay nguồn mà mô hình sẽ học thay cho SQLi. Hệ quả: dataset v1 KHÔNG dùng được để đánh giá khả năng của header (nếu R2 cần header thật, chạy `--no-scrub`).
@@ -22,9 +24,20 @@ Không dùng cho: nhận diện loại DBMS, blind/time-based SQLi theo chuỗi 
 2. Loại trùng chính xác theo nội dung người dùng kiểm soát (bỏ qua header và cookie phiên).
 3. Loại gần trùng bằng MinHash (char 5-gram, 128 hoán vị, Jaccard >= 0,9).
 4. Gom cụm (cùng "xương" hoặc Jaccard >= 0,7) -> `group_id`.
-5. Chia 60/20/20 theo cụm, phân tầng theo nhãn, seed 42. Test giữ phân phối tự nhiên.
+5. Chia 60/20/20 theo cụm, phân tầng theo nhãn, seed 42. Tỷ lệ nhãn phản ánh cách lấy mẫu của nhóm.
+6. Sau khi chia, `--loc-srbh` tách 2.926 mẫu SR-BH nhãn 0 giống SQLi. Giữ nguyên nhãn và cụm. Không đưa nhóm này vào học hay chấm.
 
-## 4. Số liệu hiện có (chỉ HttpParamsDataset, v0; CSIC và SR-BH chưa có số thật)
+## 4. Bản dùng chung sau lọc (PR #44)
+
+| Tập | Nhãn 0 | Nhãn 1 | Tổng |
+|---|---:|---:|---:|
+| Train | 45.425 | 32.634 | 78.059 |
+| Validation | 15.016 | 10.877 | 25.893 |
+| Test | 15.058 | 10.874 | 25.932 |
+
+[Manifest](../../data/processed/manifest.json) lưu mã băm của các file JSONL sau giải nén. [Báo cáo theo nguồn](../../results/bao_cao_Long_e9de2cf.md) ghi số lượng trước và sau loại trùng, đối chiếu nhãn và giới hạn. Các mục 4a và 4b bên dưới chỉ lưu lịch sử.
+
+## 4a. Thử nghiệm cũ chỉ dùng HttpParamsDataset (v0)
 
 | | Số mẫu |
 |---|---|
@@ -55,15 +68,24 @@ Nhận xét:
 - Tỉ lệ SQLi rất khác giữa các nguồn: CSIC 19%, HttpParams 35%, SR-BH 55%. source-only AUC = 0,639.
 - Audit báo meta-only AUC 0,651 (cờ "khuôn lộ nhãn"). Tách theo nguồn chỉ còn 0,36 (CSIC) / 0,48 (HttpParams) / 0,54 (SR-BH) -> phần lớn là do tỉ lệ SQLi khác nhau giữa các nguồn, chưa thấy dấu vân tay header.
 - Baseline TF-IDF + LR: F1 chung 0,827; theo nguồn HttpParams 0,998 (quá dễ), CSIC 0,962, SR-BH 0,732 (khó nhất, đáng tin hơn). Báo cáo hiệu năng nên tách theo nguồn.
-- 14 mẫu ngẫu nhiên trong nhóm CSIC `other_attack` không thấy SQLi bị bỏ sót (chủ yếu sửa tham số, XSS, dò file .OLD/.Bak, session fixation). Mẫu nhỏ, cần rà thêm.
+- Cập nhật 28/12, [kiểm tay #5](kiem_tay_nhan.md) phát hiện 1 bất đồng trong 50 mẫu CSIC ngoài SQLi. Nhóm giữ nhãn nguồn cho mẫu 119 (`provincia=GuadalajaraAND 1=1`): giá trị không đóng chuỗi nên không đổi cấu trúc truy vấn.
+- Lượt cũ gồm 14 mẫu ngẫu nhiên trong nhóm CSIC `other_attack` không thấy SQLi bị bỏ sót (chủ yếu sửa tham số, XSS, dò file .OLD/.Bak, session fixation). Mẫu nhỏ, cần rà thêm.
 - Một giả thuyết đã kiểm tra và bác bỏ: SQLi của SR-BH có đường dẫn trông như file tĩnh thực ra là SQLi chèn vào đường dẫn (`uploads+OR+1=1/...`), không phải nhãn sai.
 
 ## 5. Giới hạn đã biết
-- Rủi ro rò rỉ giữa nguồn: benign của HttpParams lấy từ giá trị form của CSIC, nên cùng một giá trị có thể nằm ở train (qua HttpParams) và test (qua CSIC); gom cụm theo request không bắt được. Cần phép kiểm tra trùng mức giá trị khi đã có số thật.
-- Chưa có benign tiếng Việt, chưa có hard negatives -> chưa dùng được để báo cáo hiệu năng.
-- Tập vàng chưa gán.
+- Rủi ro rò rỉ giữa nguồn: benign của HttpParams lấy từ giá trị form của CSIC, nên cùng một giá trị có thể nằm ở train (qua HttpParams) và test (qua CSIC); gom cụm theo request không bắt được. Cần phép kiểm tra trùng mức giá trị theo [kết quả kiểm tra tham số](../../results/leakage_f09997a.json).
+- Mẫu tiếng Việt khó do nhóm tự sinh, chưa đánh giá trên lưu lượng tiếng Việt thực.
+- Nhãn SQLi của SR-BH có lẫn tấn công khác. Đếm bằng biểu thức chính quy trên test, 934/7.862 mẫu nhãn 1 của nguồn này (12%) chỉ có dấu hiệu ShellShock, SSI hoặc đọc file hệ thống, thêm 689 mẫu (9%) không thấy dấu hiệu SQL. Đây là số ước lượng, chưa kiểm tay từng mẫu. Nhóm giữ nguyên dữ liệu đã đóng băng và báo thêm recall sau khi bỏ nhóm thứ nhất.
+- Long đã gán 300 mẫu. Nhóm chưa chốt nhãn sau đối chiếu.
 - SQLi trong v0 hầu hết do sqlmap sinh -> thiên lệch về cú pháp sqlmap.
-- Phân bố tấn công trong dataset (~35%) KHÔNG phản ánh lưu lượng thật (tấn công << 1%); đánh giá phải mô phỏng tỉ lệ thật (việc của R4).
+- Phân bố tấn công trong bản sau lọc (~42%) KHÔNG phản ánh lưu lượng thật (tấn công << 1%); đánh giá phải mô phỏng tỉ lệ thật (việc của R4).
 
-## 6. Băm (SHA-256)
-Điền sau khi đóng băng v1 (01/11). Xem `data/processed/manifest.json`.
+## 6. Tập vàng #7 · 28/12/2026
+
+Theo quyết định #28, nhóm giảm kế hoạch 600 mẫu và 150 mẫu chung xuống còn **300 và 100** vì thời gian gán hạn chế. [Mã lấy mẫu tại PR #51](https://github.com/caduoiduianh/SQL-INJECTION-TOOLS-Simple/blob/a65cde021ed11ebcc392a397044d9adfc4b26a69/scripts/tap_vang.py) dùng seed 2026 trên test gồm 25.932 dòng, SHA-256 bắt đầu bằng `0528cda9`. Ba nhóm ca biên, dữ liệu làm rối và dữ liệu bình thường khó phân biệt có 100 mẫu mỗi nhóm. Mỗi nguồn đóng góp tối đa 50 mẫu mỗi nhóm. Cả 300 mẫu thuộc 300 cụm khác nhau.
+
+[Phiếu của Long](../../results/tap_vang_long.csv) ở commit `7c46f19` khớp cả 300 ID theo đúng thứ tự. Phiếu có 139 SQLi, 57 tấn công khác, 71 bình thường và 33 không rõ. Giao diện ẩn nguồn, nhãn gốc và điểm mô hình. Long đã xem gợi ý AI cho mẫu 3 khi học cách dùng phiếu. Mẫu này thuộc 100 mẫu chung, cần ghi nhận ngoại lệ này khi diễn giải mức đồng thuận.
+
+Lần so đầu ngày 28/12 trên 100 mẫu chung, hai lớp SQLi và không phải SQLi: đồng thuận 88%, **kappa 0,760**, dưới ngưỡng 0,8. Bỏ mẫu 3 thì kappa 0,777. Trước đó Duy Anh đã soát lại các dạng dễ nhầm và đổi 22 trong 300 nhãn; tính trên nhãn trước khi soát thì kappa là 0,780. Nhóm nhờ người thứ ba gán chéo độc lập 100 mẫu này và sẽ công bố cả hai lần. Long chọn không rõ cho 7 mẫu. Công cụ #51 gộp mọi nhãn ngoài SQLi khi tính Kappa nhị phân và báo thêm Kappa bốn nhãn. Ngưỡng nhóm đặt cho Kappa nhị phân là 0,8. Nếu thấp hơn, nhóm rà lại quy tắc và gán lại độc lập. Khi chấm mô hình, loại các mẫu cuối cùng vẫn không rõ. Tập vàng chỉ dùng đánh giá ca khó, không dùng huấn luyện hoặc chọn ngưỡng.
+
+Xem [quy trình hiện hành](gold_set_workflow.md) và [kết quả kiểm tra dữ liệu](../../results/xac_nhan_e9de2cf.md).

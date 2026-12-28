@@ -1,5 +1,29 @@
 # Kiểm tra thủ công nhãn theo nguồn
 
+## Kiểm tay ngày 28/12/2026 · PR #44
+
+Long đã gán đủ **150/150 mẫu** trước khi đối chiếu với nhãn nguồn. Có 51 mẫu
+được đánh dấu có dấu hiệu SQLi và 99 mẫu không thấy dấu hiệu SQLi. Cả 150 ID
+đều khác nhau và nội dung khớp dữ liệu đã kiểm mã băm.
+
+| Nguồn | Tập | Nhãn nguồn | Số mẫu | Long chọn 1 | Long chọn 0 | Bất đồng | Cận trên 95% |
+|---|---|---:|---:|---:|---:|---:|---:|
+| CSIC 2010 | other_attack | −1 | 50 | 1 | 49 | 1/50 (2%) | 9,14% |
+| HttpParams | val | 1 | 50 | 50 | 0 | 0/50 (0%) | 5,82% |
+| HttpParams | val | 0 | 50 | 0 | 50 | 0/50 (0%) | 5,82% |
+
+**Mẫu 119** (ID `517decc4ff761cf6b9601fd007fbdc34e5d9b5ac`).
+Long chọn 1. Trong phép kiểm này, nhãn −1 của CSIC được quy về 0. Ở trường
+`provincia`, điều kiện so sánh đứng ngay sau tên tỉnh, không có dấu ngăn cách
+hay dấu đóng chuỗi. Nhóm giữ nhãn nguồn cho mẫu 119 (`provincia=GuadalajaraAND 1=1`): giá trị không đóng chuỗi nên không đổi cấu trúc truy vấn.
+
+Cận trên một phía 95% theo Clopper–Pearson áp dụng cho tỷ lệ bất đồng của
+từng nhóm. Một bất đồng chưa đủ xác nhận luật bỏ sót SQLi. Không thấy bất đồng
+trong 50 mẫu cũng chưa chứng minh cả nhóm đều đúng. Các nhóm được lấy mẫu
+với số lượng bằng nhau nên không suy rộng tỷ lệ gộp cho toàn bộ dữ liệu.
+
+[Cách lấy mẫu và đối chiếu](../../results/kiem_nhan_f09997a.md). Các lần rà dưới đây dùng dữ liệu lịch sử.
+
 ### Bổ sung rà SR-BH trên split frozen (22/12/2026)
 
 Đã rà 50 mẫu nhãn 1 và 50 mẫu nhãn 0 lấy không hoàn lại từ `test` của manifest PR #33; seed lần lượt `20261222:srbh:1` và `20261222:srbh:0`. Trong nhóm nhãn 1, hai mẫu chỉ có dấu hiệu ShellShock, không có SQLi, cần chuyển sang nhãn không phải SQLi: `2bc0449086aa75d15e2c20e190b34789e425eb78`, `d948cac5625a8880b2c56cda40a885b6bd77b773`. Một số mẫu chỉ có `NULL`, ngoặc hoặc dấu chấm phẩy đơn lẻ được đánh dấu cần xem lại nhưng chưa tính là lỗi. Trong nhóm nhãn 0, năm mẫu có payload dạng `sleep(15)` trong path đáng xem lại: `37fc5fb936631964fe3ec9e13d1f117082622cc0`, `d9dddd1f52c22a75110ea25c9c744ee13bfde984`, `b605c33065558316c92fb4487fcc80090e3dd967`, `b563774782a9cde895795ac3ec959455333a4b00`, `5570f7b5b05fb198ec8a6681caf75362891997f4`. Chưa kết luận các mẫu này sai vì cần áp dụng thống nhất định nghĩa probe/query context.
