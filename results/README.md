@@ -8,7 +8,7 @@ Quy tắc (quyết định #22): mỗi lần chạy lại thì **thêm file mớ
 |---|---|---|
 | [he_thong_f09997a.md](he_thong_f09997a.md) | Kiểm thử từ dữ liệu đến giao diện, [XGBoost AB](xgb_AB_f09997a.json), [từng nguồn](sources_f09997a.json), [stress](stress_f09997a.md) | FPR test 2,93%, chưa đạt mục tiêu 2% |
 | [du_lieu_f09997a.md](du_lieu_f09997a.md) | Phần dữ liệu cho báo cáo của Long, [audit](audit_f09997a.json) và [đối chiếu trùng lặp](leakage_f09997a.json) | Bản PR #44, chưa đóng băng |
-| [kiem_nhan_f09997a.md](kiem_nhan_f09997a.md) | #5, rà sơ bộ 50 CSIC và 100 HttpParams | Chờ đối chiếu phiếu của Long |
+| [kiem_nhan_f09997a.md](kiem_nhan_f09997a.md) | #5, kiểm tay 50 CSIC và 100 HttpParams | Đã đối chiếu 150/150, cần phân xử mẫu CSIC số 119 |
 | [baseline_f09997a.csv](baseline_f09997a.csv) | Bộ luật trên dữ liệu sau lọc và external của nhóm | Ngưỡng validation 30% |
 | [loc_srbh_6780a54.md](loc_srbh_6780a54.md) | #6 · Hai đợt kiểm tay, lọc hẹp SR-BH, chấm chéo XGBoost AB trên test cũ/mới, external và stress | FPR mới trên test mới 2,238%, chưa đạt 2% |
 | `compare_5b703f7.csv` / `.log` | So sánh 4 mô hình × 3 cấu hình đặc trưng, theo nguồn và external (18/12) | Dữ liệu trước khi lọc. Cần chạy lại cho bảng cuối (#11) |

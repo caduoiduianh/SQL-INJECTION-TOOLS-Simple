@@ -1,6 +1,29 @@
 # Kiểm tra thủ công nhãn theo nguồn
 
-Đợt #5 mới nhất có [báo cáo theo bản PR #44](kiem_nhan_f09997a.md). Phần dưới giữ nguyên số liệu lịch sử theo từng lần rà.
+## Kiểm tay ngày 28/12/2026 · PR #44
+
+Long đã gán đủ **150/150 mẫu** trước khi đối chiếu với nhãn nguồn. Có 51 mẫu
+được đánh dấu có dấu hiệu SQLi và 99 mẫu không thấy dấu hiệu SQLi. Cả 150 ID
+đều khác nhau và nội dung khớp dữ liệu đã kiểm mã băm.
+
+| Nguồn | Tập | Nhãn nguồn | Số mẫu | Long chọn 1 | Long chọn 0 | Bất đồng | Cận trên 95% |
+|---|---|---:|---:|---:|---:|---:|---:|
+| CSIC 2010 | other_attack | −1 | 50 | 1 | 49 | 1/50 (2%) | 9,14% |
+| HttpParams | val | 1 | 50 | 50 | 0 | 0/50 (0%) | 5,82% |
+| HttpParams | val | 0 | 50 | 0 | 50 | 0/50 (0%) | 5,82% |
+
+**Cần phân xử mẫu 119** (ID `517decc4ff761cf6b9601fd007fbdc34e5d9b5ac`).
+Long chọn 1. Trong phép kiểm này, nhãn −1 của CSIC được quy về 0. Ở trường
+`provincia`, điều kiện so sánh đứng ngay sau tên tỉnh, không có dấu ngăn cách
+hay dấu đóng chuỗi. Nhóm cần xem đây có phải phép dò SQLi sai cú pháp hay không.
+Giữ nguyên cả hai nhãn trong khi chờ quyết định.
+
+Cận trên một phía 95% theo Clopper–Pearson áp dụng cho tỷ lệ bất đồng của
+từng nhóm. Một bất đồng chưa đủ xác nhận luật bỏ sót SQLi. Không thấy bất đồng
+trong 50 mẫu cũng chưa chứng minh cả nhóm đều đúng. Các nhóm được lấy mẫu
+với số lượng bằng nhau nên không suy rộng tỷ lệ gộp cho toàn bộ dữ liệu.
+
+[Cách lấy mẫu và đối chiếu](kiem_nhan_f09997a.md). Các lần rà dưới đây dùng dữ liệu lịch sử.
 
 ### Bổ sung rà SR-BH trên split frozen (22/12/2026)
 
