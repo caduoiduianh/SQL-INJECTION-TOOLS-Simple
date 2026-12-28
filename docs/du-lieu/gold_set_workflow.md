@@ -38,3 +38,11 @@ File trong `results/` chỉ có mã mẫu, nhãn và ghi chú, không có reques
 | `chr()\|\|chr()`, `and <số>=<số>`, `(select ...)`, `group by <số>`, `order by <số>` | `sqli` | Nối ký tự, thêm điều kiện, truy vấn con hoặc dò cột. |
 | ShellShock, SSI `<!--#exec`, `${...}`, `print(chr(...))`, `/etc/passwd` | `tan_cong_khac` | Phân biệt `print(chr(...))` với phép nối ký tự trong SQL. |
 | Chỉ có `{{ ... }}` | `binh_thuong` | Không có dấu hiệu tấn công nào khác. |
+| `'INJECTED_PARAM` ở bất kỳ tham số nào, kể cả nút bấm `B1` | `sqli` | Cú dò của máy quét Paros, đã chốt trong quy tắc mục 3. Đọc hết body vì nó thường nằm cuối. |
+| `'OR'a='a`, `AND 1=1`, `delete from`, `insert into` trong một tham số | `sqli` | Đổi điều kiện hoặc thêm câu lệnh. Đọc hết các tham số, đừng dừng ở cái đầu. |
+| Dấu nháy thừa: `'`, `1'`, `1\'`, `'"`, kể cả nằm trong đường dẫn | `sqli` | Payload dò tìm. Tên riêng như `O'Brien` thì `binh_thuong`. |
+| `() { :;}; /bin/sleep 15` | `tan_cong_khac` | ShellShock. `sleep` ở đây là lệnh hệ thống, không có ngoặc. |
+
+## Soát lại các dạng dễ nhầm
+
+`python scripts/tap_vang.py soat --nguoi <tên>` hỏi lại mọi mẫu thuộc các dạng trên, không hiện nhãn cũ. Mẫu được chọn theo chữ trong request, không theo nhãn gốc, nên không kéo tập vàng về phía nhãn nguồn. Chỉ soát một lần, trước khi so với người thứ hai. Danh sách dạng được soạn sau khi xem các chỗ lệch với nhãn nguồn, báo cáo phải nêu điều này.
