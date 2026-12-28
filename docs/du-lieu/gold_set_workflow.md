@@ -1,12 +1,27 @@
-# Tập vàng gán nhãn thủ công
+# Quy trình tập vàng #7 · cập nhật 28/12/2026
 
-## Phạm vi theo issue #7
+Dùng [hướng dẫn đã hợp nhất tại PR #51](https://github.com/caduoiduianh/SQL-INJECTION-TOOLS-Simple/blob/a65cde021ed11ebcc392a397044d9adfc4b26a69/docs/du-lieu/gold_set_workflow.md). Nhánh R1 giữ công cụ cũ để phục vụ kiểm tay #5. Để đối chiếu tập vàng, chạy trong thư mục làm việc của nhánh `long/7-tap-vang` có công cụ #51 và dữ liệu test đã giải nén.
+
+1. Giữ nguyên phiếu Long. Khi nhận được phiếu Duy Anh, kiểm tra đủ 100 số thứ tự và ID tương ứng với bộ gán chéo trước khi tính.
+2. Đặt cả hai phiếu trong `results/`. Đặt `$env:PYTHONPATH="src"` trong PowerShell rồi chạy `python scripts/tap_vang.py so --a long --b duyanh`.
+3. Ghi cả hai hệ số Kappa trước khi phân xử. Áp dụng ngưỡng và lưu ý về mẫu 3 trong [data card](data_card.md).
+4. Khi đạt ngưỡng, hai người cùng chạy `python scripts/tap_vang.py chot --a long --b duyanh` để xem mẫu lệch và chưa rõ. Chỉ dùng kết quả đã chốt để chấm.
+
+---
+
+## Phụ lục lịch sử · phương án 600 mẫu đã ngừng sử dụng
+
+Các lệnh dưới đây chỉ lưu để tham khảo. Không chạy cho đợt 300 mẫu.
+
+### Tập vàng gán nhãn thủ công
+
+### Phạm vi theo issue #7
 
 Tạo khoảng **600 mẫu từ split `test` của bản dữ liệu đã đóng băng**: khoảng 1/3 ca biên, 1/3 payload làm rối và 1/3 bình thường khó. Ghi seed và lấy mẫu không hoàn lại. Quy tắc gán nhãn đã chốt ở [`quy_tac_gan_nhan.md`](quy_tac_gan_nhan.md).
 
 Bản nháp 1.000 mẫu cùng các bảng 200 mẫu hiện có trong `data/gold/` được tạo theo kế hoạch cũ. Chúng **không thay thế** tập 600 mẫu của #7 và không được dùng để báo điểm cuối. Giữ chúng cục bộ để đối chiếu hoặc loại bỏ sau khi đã xác nhận không cần nữa.
 
-## Tạo phiếu
+### Tạo phiếu
 
 Từ thư mục gốc của repo, chạy `python scripts/tap_vang.py prepare`.
 Script đọc trực tiếp `data/processed/test.jsonl.xz` của PR #44, kiểm tra SHA-256
@@ -28,7 +43,7 @@ request theo [quy tắc](quy_tac_gan_nhan.md), ghi 0 hoặc 1 và giải thích 
 trong `ghi_chu`. Với ca ngoài phạm vi hoặc chưa thống nhất, ghi chú và giữ trống
 nhãn để nhóm xử lý trước khi tính điểm. Không xem phiếu của nhau khi đang gán.
 
-## Đối chiếu
+### Đối chiếu
 
 Khi cả hai đã gán xong, đặt hai phiếu vào cùng thư mục rồi chạy
 `python scripts/tap_vang.py score` (dùng cùng `--out` nếu đã đổi thư mục).

@@ -1,4 +1,4 @@
-# Data card - SQLi HTTP request dataset (NHÁP, chưa đóng băng)
+# Data card - SQLi HTTP request dataset (bản dữ liệu PR #44)
 
 Bản làm việc sau lọc SR-BH (PR #44), chưa đóng băng · Schema: 1.0 · Người phụ trách: R1 (Chu Đức Châu Long)
 
@@ -68,35 +68,23 @@ Nhận xét:
 - Tỉ lệ SQLi rất khác giữa các nguồn: CSIC 19%, HttpParams 35%, SR-BH 55%. source-only AUC = 0,639.
 - Audit báo meta-only AUC 0,651 (cờ "khuôn lộ nhãn"). Tách theo nguồn chỉ còn 0,36 (CSIC) / 0,48 (HttpParams) / 0,54 (SR-BH) -> phần lớn là do tỉ lệ SQLi khác nhau giữa các nguồn, chưa thấy dấu vân tay header.
 - Baseline TF-IDF + LR: F1 chung 0,827; theo nguồn HttpParams 0,998 (quá dễ), CSIC 0,962, SR-BH 0,732 (khó nhất, đáng tin hơn). Báo cáo hiệu năng nên tách theo nguồn.
-- 14 mẫu ngẫu nhiên trong nhóm CSIC `other_attack` không thấy SQLi bị bỏ sót (chủ yếu sửa tham số, XSS, dò file .OLD/.Bak, session fixation). Mẫu nhỏ, cần rà thêm.
+- Cập nhật 28/12, [kiểm tay #5](kiem_tay_nhan.md) phát hiện 1 bất đồng trong 50 mẫu CSIC ngoài SQLi. Cần phân xử mẫu 119.
+- Lượt cũ gồm 14 mẫu ngẫu nhiên trong nhóm CSIC `other_attack` không thấy SQLi bị bỏ sót (chủ yếu sửa tham số, XSS, dò file .OLD/.Bak, session fixation). Mẫu nhỏ, cần rà thêm.
 - Một giả thuyết đã kiểm tra và bác bỏ: SQLi của SR-BH có đường dẫn trông như file tĩnh thực ra là SQLi chèn vào đường dẫn (`uploads+OR+1=1/...`), không phải nhãn sai.
 
 ## 5. Giới hạn đã biết
 - Rủi ro rò rỉ giữa nguồn: benign của HttpParams lấy từ giá trị form của CSIC, nên cùng một giá trị có thể nằm ở train (qua HttpParams) và test (qua CSIC); gom cụm theo request không bắt được. Cần phép kiểm tra trùng mức giá trị theo [kết quả kiểm tra tham số](../../results/leakage_f09997a.json).
 - Mẫu tiếng Việt khó do nhóm tự sinh, chưa đánh giá trên lưu lượng tiếng Việt thực.
-- Tập vàng chưa gán.
+- Long đã gán 300 mẫu. Nhóm chưa chốt nhãn sau đối chiếu.
 - SQLi trong v0 hầu hết do sqlmap sinh -> thiên lệch về cú pháp sqlmap.
 - Phân bố tấn công trong bản sau lọc (~42%) KHÔNG phản ánh lưu lượng thật (tấn công << 1%); đánh giá phải mô phỏng tỉ lệ thật (việc của R4).
 
-## 6. Tập vàng dự kiến cho #7 (23/12/2026)
+## 6. Tập vàng #7 · 28/12/2026
 
-Đã lấy 600 ID từ 25.932 mẫu `test` sau lọc SR-BH (PR #44). SHA-256 của
-`test.jsonl` là `0528cda9ec17877f01c71b4f73d1c5e47e0cd6b5b1fbaa38901053bbb48e835c`.
-Các phiếu đang chờ hai người gán độc lập. **Chưa có kappa và chưa thể báo điểm vàng.**
+Theo quyết định #28, nhóm giảm kế hoạch 600 mẫu và 150 mẫu chung xuống còn **300 và 100** vì thời gian gán hạn chế. [Mã lấy mẫu tại PR #51](https://github.com/caduoiduianh/SQL-INJECTION-TOOLS-Simple/blob/a65cde021ed11ebcc392a397044d9adfc4b26a69/scripts/tap_vang.py) dùng seed 2026 trên test gồm 25.932 dòng, SHA-256 bắt đầu bằng `0528cda9`. Ba nhóm ca biên, dữ liệu làm rối và dữ liệu bình thường khó phân biệt có 100 mẫu mỗi nhóm. Mỗi nguồn đóng góp tối đa 50 mẫu mỗi nhóm. Cả 300 mẫu thuộc 300 cụm khác nhau.
 
-| Tầng lấy mẫu | Thành phần | Long | Duy Anh |
-|---|---|---:|---:|
-| Ca biên | 20 dò tìm CSIC, 30 dấu nháy sau số, 50 dò cột, 50 đường dẫn SR-BH có dấu nháy hoặc biểu thức dở dang, 50 văn bản tự do | 200 | 50 |
-| Làm rối | 50 trường hợp chèn ký tự hoặc chú thích, 75 biểu diễn hex, 75 dùng hàm mã ký tự | 200 | 50 |
-| Bình thường khó | Mỗi nhóm 50 mẫu gồm tên có nháy, tên sách có nháy, tiếng Việt có “or” và từ khóa SQL vô hại | 200 | 50 |
+[Phiếu của Long](../../results/tap_vang_long.csv) ở commit `7c46f19` khớp cả 300 ID theo đúng thứ tự. Phiếu có 139 SQLi, 57 tấn công khác, 71 bình thường và 33 không rõ. Giao diện ẩn nguồn, nhãn gốc và điểm mô hình. Long đã xem gợi ý AI cho mẫu 3 khi học cách dùng phiếu. Mẫu này thuộc 100 mẫu chung, cần ghi nhận ngoại lệ này khi diễn giải mức đồng thuận.
 
-[`scripts/tap_vang.py`](../../scripts/tap_vang.py) dùng seed `20261223`, sắp ID
-rồi xáo từng nhóm con, ưu tiên mỗi cụm một mẫu và lấy không hoàn lại. 600 ID
-thuộc 587 cụm, không trùng ID hay cụm với train hoặc validation. Trong từng
-tầng chọn ngẫu nhiên 50 ID để gán chéo, sau đó xáo riêng hai phiếu.
+**Chưa có kết quả Kappa.** Cần đối chiếu phiếu Duy Anh trên đúng 100 ID trước khi thảo luận. Trong đó Long chọn không rõ cho 7 mẫu. Công cụ #51 gộp mọi nhãn ngoài SQLi khi tính Kappa nhị phân và báo thêm Kappa bốn nhãn. Ngưỡng nhóm đặt cho Kappa nhị phân là 0,8. Nếu thấp hơn, nhóm rà lại quy tắc và gán lại độc lập. Khi chấm mô hình, loại các mẫu cuối cùng vẫn không rõ. Tập vàng chỉ dùng đánh giá ca khó, không dùng huấn luyện hoặc chọn ngưỡng.
 
-Phân tầng dựa trên họ mẫu và dạng văn bản, không dùng dự đoán của mô hình.
-Phiếu ẩn nguồn, tầng và nhãn gốc. Một số dạng dò tìm đã có ví dụ công khai
-trong tài liệu kiểm nhãn. Do lấy mẫu có chủ đích và có cụm lặp, kết quả chỉ
-mô tả bộ ca khó này. Không dùng tập vàng để huấn luyện hay chọn ngưỡng.
-Xem [quy trình gán và kiểm tra](gold_set_workflow.md).
+Xem [quy trình hiện hành](gold_set_workflow.md) và [kết quả kiểm tra dữ liệu](../../results/xac_nhan_e9de2cf.md).
