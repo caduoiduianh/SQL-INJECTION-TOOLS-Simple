@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Phiếu rà nhãn · SQLi</title>
+<style>
+*{box-sizing:border-box} body{max-width:980px;margin:5vh auto;padding:0 22px;background:#f5f6f9;color:#18243b;font:16px/1.5 system-ui}
+header,nav,.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+h1{font-size:25px;margin:0} h2{font-size:17px}small,p{color:#465773} section{background:white;border:1px solid #d9dfe9;padding:24px;border-radius:15px;margin:20px 0}
+button,.button,input,textarea{font:inherit;border:1px solid #c8d1e0;padding:9px 14px;border-radius:9px;background:white;color:inherit}
+button,.button{cursor:pointer;font-weight:600}button:hover,.button:hover,button.active{background:#e3f4ee;border-color:#10865a;color:#075839}
+button.active{box-shadow:0 0 0 2px #10865a}button:disabled{opacity:.45;cursor:default}
+.primary{background:#1642a2;color:white;border-color:#1642a2}
+progress,textarea{display:block;width:100%}textarea{resize:vertical;margin-top:6px}
+pre{color:#ecf2fd;background:#162238;white-space:pre-wrap;overflow-wrap:anywhere;padding:18px;font:15px/1.65 Consolas,monospace;border-radius:10px;max-height:42vh;overflow:auto}
+code{font-size:13px;overflow-wrap:anywhere}progress{accent-color:#10865a;margin:12px 0}
+#msg{font-weight:600;color:#87411b}#num{width:92px}#state{font-weight:600}
+</style>
+<header><h1>Phiếu rà nhãn SQLi</h1><label class="button">Mở phiếu CSV<input hidden id="file" type="file" accept=".csv"></label></header>
+<p id="msg" role="status">Chọn phiếu của bạn hoặc bản CSV đã lưu để tiếp tục.</p>
+<main hidden id="work">
+<div class="row"><span id="name"></span><span id="state"></span></div>
+<progress id="progress"></progress>
+<section>
+<nav><button id="prev">← Trước</button><label>Mẫu <input id="num" type="number" min="1"></label><button id="missing">Tới mẫu chưa gán</button><button id="next">Tiếp →</button></nav>
+<p><code id="uid"></code></p>
+<pre id="raw" dir="ltr"></pre>
+<details id="inspect"><summary>Xem thêm bản giải mã URL</summary>
+<small>Bản đọc phụ chuyển dấu cộng thành khoảng trắng. Đối chiếu ký tự gốc trong JSON và đường dẫn.</small>
+<pre id="decoded" dir="ltr"></pre></details>
+<h2>Request có dấu hiệu làm thay đổi cấu trúc truy vấn SQL không?</h2>
+<div class="row"><button id="zero">0 · Không phải SQLi</button><button id="one">1 · Có dấu hiệu SQLi</button><button id="clear">Chưa kết luận</button></div>
+<p><label>Ghi chú cho ca khó<textarea rows="2" id="note"></textarea></label></p>
+</section>
+<div class="row"><small>Phím 0 hoặc 1 để gán nhãn, ← và → để chuyển mẫu.</small><button class="primary" id="save">Tải CSV đã điền</button></div>
+</main>
+<section>
+<strong>Gán độc lập trên máy của bạn</strong>
+<p>Xem đường dẫn, tham số, body và giá trị Cookie. Bỏ qua header khác. Áp dụng quy tắc nhóm đã chốt ở #4 cho cả request. Ghi chú và để trống nếu cần thảo luận.</p>
+<p>Trang chỉ đọc phiếu bạn chọn trong trình duyệt và không gửi dữ liệu đi. Hãy tải CSV định kỳ và trước khi đóng trang. Để làm tiếp, mở bản CSV vừa tải.</p>
+</section>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+let rows=[],head=[],pos=0,filename="",dirty=false;
+function parse(text){
+  text=text.replace(/^\uFEFF/,"");
+  let data=[],row=[],field="",quoted=false;
+  for(let i=0;i<text.length;i++){
+    const c=text[i];
+    if(c==='"'){
+      if(quoted && text[i+1]==='"'){field+='"';i++}
+      else quoted=!quoted;
+    }else if(!quoted && c===','){row.push(field);field=""}
+    else if(!quoted && (c==='\n'||c==='\r')){
+      if(row.length||field)data.push([...row,field]);
+      row=[];field="";
+      if(c==='\r' && text[i+1]==='\n')i++;
+    }else field+=c;
+  }
+  if(quoted)throw Error("Ô CSV chưa đóng.");
+  if(row.length||field)data.push([...row,field]);
+  const header=data.shift();
+  if(!header||!/^id,raw,(r1_label|r2_label|review_label),ghi_chu$/.test(header.join(","))||header.length!==4||
+    !data.length||data.some(r=>r.length!==4||!(/^[0-9a-f]{40}$/.test(r[0]))||!r[1]||!["","0","1"].includes(r[2]))||
+    new Set(data.map(r=>r[0])).size!==data.length)throw Error("Kiểm tra lại tiêu đề, ID và nhãn của phiếu CSV.");
+  return [header,data];
+}
+function serialize(matrix){
+  return "\uFEFF"+matrix.map(r=>r.map(v=>'"'+v.replaceAll('"','""')+'"').join(",")).join("\r\n")+"\r\n";
+}
+function update(){
+  const done=rows.filter(r=>r[2]!=="").length;
+  $("state").textContent=done+" / "+rows.length+" đã gán";
+  $("progress").max=rows.length;$("progress").value=done;
+  $("missing").disabled=done===rows.length;
+  for(const [key,val] of [["zero","0"],["one","1"],["clear",""]]){
+    const on=rows[pos][2]===val;
+    $(key).classList.toggle("active",on);$(key).setAttribute("aria-pressed",String(on));
+  }
+  $("msg").textContent=dirty?"Có thay đổi chưa tải xuống.":"";
+}
+function decode(text){
+  return text.replace(/\+/g," ").replace(/(?:%[0-9a-f]{2})+/ig,part=>{
+    try{return decodeURIComponent(part)}catch{return part}
+  });
+}
+function show(index){
+  pos=Math.min(rows.length-1,Math.max(0,index));
+  $("num").value=pos+1;$("num").max=rows.length;
+  $("prev").disabled=!pos;$("next").disabled=pos===rows.length-1;
+  $("uid").textContent=rows[pos][0];$("raw").textContent=rows[pos][1];$("raw").scrollTop=0;
+  $("decoded").textContent=decode(rows[pos][1]);$("decoded").scrollTop=0;
+  $("note").value=rows[pos][3];update();
+}
+function choose(val){rows[pos][2]=val;dirty=true;update()}
+$("file").onchange=async e=>{
+  const file=e.target.files[0];e.target.value="";
+  if(!file||(dirty&&!confirm("Mở phiếu khác sẽ bỏ phần chưa tải xuống. Tiếp tục?")))return;
+  try{
+    const parsed=parse(await file.text());
+    [head,rows]=parsed;dirty=false;filename=file.name;
+    $("work").hidden=false;$("name").textContent=filename;
+    show(Math.max(0,rows.findIndex(r=>r[2]==="")));
+  }catch(err){$("msg").textContent=err.message}
+};
+$("num").onchange=()=>show(Math.trunc(Number($("num").value))-1);
+$("prev").onclick=()=>show(pos-1);$("next").onclick=()=>show(pos+1);
+$("missing").onclick=()=>{
+  for(let n=1;n<=rows.length;n++){let i=(pos+n)%rows.length;if(!rows[i][2]){show(i);break}}
+};
+$("note").oninput=()=>{rows[pos][3]=$("note").value;dirty=true;update()};
+$("zero").onclick=()=>choose("0");$("one").onclick=()=>choose("1");$("clear").onclick=()=>choose("");
+document.onkeydown=e=>{
+  if(!rows.length||e.ctrlKey||e.altKey||e.metaKey||["INPUT","TEXTAREA"].includes(e.target.tagName))return;
+  if(e.key==="0"||e.key==="1")choose(e.key);
+  if(e.key==="ArrowLeft")show(pos-1);
+  if(e.key==="ArrowRight")show(pos+1);
+};
+$("save").onclick=()=>{
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob([serialize([head,...rows])],{type:"text/csv;charset=utf-8"}));
+  a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),10000);
+  dirty=false;update();$("msg").textContent="Kiểm tra file CSV trong thư mục tải xuống trước khi đóng trang.";
+};
+window.onbeforeunload=e=>{if(dirty){e.preventDefault();e.returnValue=true}};
+</script>
+</html>

@@ -1,0 +1,98 @@
+{
+  "meta_only_auc": 0.8197348310950096,
+  "meta_feature_auc": {
+    "all": 0.8197348310950096,
+    "legacy": 0.6502583639990968,
+    "method": 0.5742923023679416,
+    "path": 0.6316807095208806,
+    "headers": 0.5677840759339163,
+    "request_shape": 0.6793177074150877,
+    "length": 0.6623656781663045
+  },
+  "meta_legacy_field_leave_one_out_auc": {
+    "method": 0.6440229286437851,
+    "path": 0.6402569038855656,
+    "ua": 0.6502078756330162,
+    "ctype": 0.6493378719811445,
+    "where": 0.6498792126761013,
+    "host": 0.6502033807210243,
+    "nparams": 0.6501092379651113,
+    "ua_len": 0.650227351549241,
+    "qname": 0.649134428355781
+  },
+  "meta_legacy_field_auc_change": {
+    "method": -0.006235,
+    "path": -0.010001,
+    "ua": -5e-05,
+    "ctype": -0.00092,
+    "where": -0.000379,
+    "host": -5.5e-05,
+    "nparams": -0.000149,
+    "ua_len": -3.1e-05,
+    "qname": -0.001124
+  },
+  "meta_only_auc_by_source": {
+    "csic2010": 0.9527167610046563,
+    "hardneg": null,
+    "httpparams": 0.941882137083559,
+    "sqli_aug": null,
+    "srbh2020": 0.7137548651618362
+  },
+  "meta_feature_auc_by_source": {
+    "csic2010": {
+      "all": 0.9527167610046563,
+      "legacy": 0.5209188000900106,
+      "method": 0.49946080213255784,
+      "path": 0.5331394644371744,
+      "headers": 0.5068312821311731,
+      "request_shape": 0.5144423672776999,
+      "length": 0.42734243824756357
+    },
+    "hardneg": {
+      "all": null,
+      "legacy": null,
+      "method": null,
+      "path": null,
+      "headers": null,
+      "request_shape": null,
+      "length": null
+    },
+    "httpparams": {
+      "all": 0.941882137083559,
+      "legacy": 0.43858876773568717,
+      "method": 0.5663096053498897,
+      "path": 0.47865374488597234,
+      "headers": 0.5482536355166687,
+      "request_shape": 0.4329172144338021,
+      "length": 0.870995177807974
+    },
+    "sqli_aug": {
+      "all": null,
+      "legacy": null,
+      "method": null,
+      "path": null,
+      "headers": null,
+      "request_shape": null,
+      "length": null
+    },
+    "srbh2020": {
+      "all": 0.7137548651618362,
+      "legacy": 0.5787544423958777,
+      "method": 0.5224868186608265,
+      "path": 0.5282051463782005,
+      "headers": 0.511422389360592,
+      "request_shape": 0.666565506980838,
+      "length": 0.6124457926441108
+    }
+  },
+  "source_only_auc": 0.6480085597781644,
+  "source_sqli_rates_train": {
+    "srbh2020": 0.5244692832401878,
+    "httpparams": 0.3570614692653673,
+    "csic2010": 0.09021406727828746,
+    "hardneg": 0.0,
+    "sqli_aug": 1.0
+  },
+  "f1": 0.7657041540020263,
+  "pr_auc": 0.8040429775102093
+}

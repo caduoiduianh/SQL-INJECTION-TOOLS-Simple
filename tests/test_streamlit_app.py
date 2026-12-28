@@ -36,8 +36,9 @@ def test_exact_threshold_until_slider_changes_and_after_reset(app, monkeypatch):
 def test_missing_model_uses_validation_baseline(app):
     app.run()
     assert not app.exception
-    assert app.metric[1].value == "92,50%"
-    assert app.slider[0].value == 92.5
+    assert app.metric[1].value == "30,00%"
+    assert app.slider[0].value == 30
+    assert model_io.load_detector(model_io.DEFAULT_MODEL_PATH).threshold == 0.30000000000000004
 
 
 @pytest.fixture

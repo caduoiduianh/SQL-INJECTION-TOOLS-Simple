@@ -15,6 +15,20 @@ Mỗi dòng JSONL là một request (schema ở `src/sqlidata/schema.py`): `raw`
 Mẫu nhãn -1 nằm riêng ở `other_attack.jsonl`, không vào train/val/test.
 Riêng SR-BH có nhãn nguồn `000-Normal`, nhãn 0 được hiểu là “không phải SQLi” và có thể chứa tấn công khác.
 
+## Dùng bản có sẵn
+
+Lệnh huấn luyện và so sánh đọc trực tiếp ba file `.jsonl.xz` của nhóm.
+Nếu đã có JSONL giải nén, chương trình ưu tiên file đó và đối chiếu SHA-256
+với `manifest.json`. Khi mã băm khác, chuyển bản cũ sang thư mục sao lưu
+riêng và chạy lại với đúng bộ nén. Cần đủ file JSONL khi chạy
+`sqlidata.leakage_audit`, bao gồm `other_attack.jsonl` nếu muốn rà nhãn #5.
+
+Khi chạy `compare --data data/processed`, chương trình ưu tiên
+`test_external.jsonl` hoặc `test_external.csv` tự dựng trong cùng thư mục.
+Nếu thiếu, chương trình dùng bản chung `data/external/test_external.csv`.
+Giữ các phiếu và tập vàng riêng trong `data/gold/`. Không sao chép chúng
+sang tập external.
+
 ## Nguồn
 | Nguồn | Cách lấy | Đặt vào | Ghi chú |
 |---|---|---|---|

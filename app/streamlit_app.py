@@ -117,7 +117,6 @@ st.markdown("""
 """, unsafe_allow_html=True)
 
 # Kiểm tra phiên bản file mô hình
-BASELINE_THRESHOLD = 0.925  # Ngưỡng chọn trên validation, results/baseline_0767c35.csv
 
 
 def read_requests(text, name):
@@ -202,7 +201,7 @@ else:
     )
 
 # Ngưỡng mặc định của bộ phát hiện
-default_thr = BASELINE_THRESHOLD if det.is_baseline else det.threshold
+default_thr = det.threshold
 
 # Cấu hình sidebar
 st.sidebar.header("Cấu hình phát hiện")
@@ -541,7 +540,7 @@ with tab_file:
         c.metric("Bình thường", len(df) - warn)
         only = st.checkbox("Chỉ hiện request bị cảnh báo")
         view = df[df["Kết quả"] != "Bình thường"] if only else df
-        st.dataframe(view, use_container_width=True, hide_index=True)
+        st.dataframe(view, width="stretch", hide_index=True)
         st.download_button("Tải kết quả (CSV)", df.to_csv(index=False).encode("utf-8"),
                            file_name="ket_qua_sqli.csv", mime="text/csv")
         st.caption(f"Đang xem: {st.session_state.get('log_name', '')} (tối đa 500 request mỗi lần)")

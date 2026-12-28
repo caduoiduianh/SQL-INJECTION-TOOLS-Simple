@@ -164,7 +164,11 @@ def read_jsonl_frame(path: str | Path) -> pd.DataFrame:
     """Đọc một file JSONL của sqlidata thành DataFrame (request = raw đã scrub)."""
     from sqlidata.schema import read_jsonl  # nhập trễ: dữ liệu giả không cần datasketch
 
-    rows = [(s.raw, int(s.label), s.source, s.attack_family) for s in read_jsonl(str(path))]
+    samples = read_jsonl(str(path))
+    role = Path(path).name.removesuffix(".xz").removesuffix(".jsonl")
+    if role in {"train", "val", "test_external"} and any(s.label_tier == "gold" for s in samples):
+        raise ValueError(f"{path}: tập gold chỉ để chấm riêng, không dùng làm train, val hoặc external")
+    rows = [(s.raw, int(s.label), s.source, s.attack_family) for s in samples]
     df = pd.DataFrame(rows, columns=COLUMNS)
     bad = set(df["label"].unique()) - {0, 1}
     if bad:
@@ -173,10 +177,14 @@ def read_jsonl_frame(path: str | Path) -> pd.DataFrame:
 
 
 def _read_any(folder: Path, name: str) -> pd.DataFrame | None:
-    if (folder / f"{name}.jsonl").exists():
+    if (folder / f"{name}.jsonl").is_file() or (folder / f"{name}.jsonl.xz").is_file():
         return read_jsonl_frame(folder / f"{name}.jsonl")
     if (folder / f"{name}.csv").exists():
-        df = pd.read_csv(folder / f"{name}.csv")
+        if name in {"train", "val", "test"} and (folder / "manifest.json").is_file():
+            raise ValueError(f"Thiếu {name}.jsonl hoặc .jsonl.xz theo manifest, không dùng CSV thay thế")
+        df = pd.read_csv(folder / f"{name}.csv", dtype={"source": "string", "attack_family": "string"})
+        if name in {"train", "val", "test_external"} and "label_tier" in df and df["label_tier"].eq("gold").any():
+            raise ValueError(f"{name}.csv: tập gold chỉ để chấm riêng")
         for c in ("source", "attack_family"):
             if c not in df:
                 df[c] = ""
@@ -185,17 +193,21 @@ def _read_any(folder: Path, name: str) -> pd.DataFrame | None:
 
 
 def load_split(folder: str | Path):
-    """Trả về (train, val, test). Ưu tiên *.jsonl (dữ liệu thật), nếu không có thì *.csv."""
+    """Trả về (train, val, test). Ưu tiên JSONL, sau đó JSONL.XZ, cuối cùng CSV mẫu."""
     folder = Path(folder)
     out = tuple(_read_any(folder, n) for n in ("train", "val", "test"))
     if any(d is None for d in out):
-        raise SystemExit(f"Thiếu train/val/test (.jsonl hoặc .csv) trong {folder}. Xem data/README.md.")
+        raise SystemExit(f"Thiếu train/val/test (.jsonl, .jsonl.xz hoặc .csv) trong {folder}. Xem data/README.md.")
     return out
 
 
 def load_external(folder: str | Path) -> pd.DataFrame | None:
-    """Tập test từ nguồn khác (test_external.jsonl/.csv) nếu có."""
-    return _read_any(Path(folder), "test_external")
+    """Ưu tiên tập ngoài tự dựng, dùng bản chung nếu chạy trên data/processed."""
+    folder = Path(folder)
+    local = _read_any(folder, "test_external")
+    if local is None and folder.name == "processed":
+        return _read_any(folder.parent / "external", "test_external")
+    return local
 
 
 def _iter_payload_lines(folder: Path, skip_names: set[str] | None = None):

@@ -10,6 +10,8 @@ import numpy as np
 from .baseline import RuleBaseline
 
 DEFAULT_MODEL_PATH = os.environ.get("SQLI_MODEL", "models/xgb_sqli.joblib")
+# Chọn trên validation sau lọc SR-BH, xem results/baseline_f09997a.csv.
+BASELINE_THRESHOLD = 0.30000000000000004
 
 
 class Detector:
@@ -43,7 +45,7 @@ def load_detector(path: str | Path = DEFAULT_MODEL_PATH) -> Detector:
     """Nạp mô hình đã huấn luyện. Nếu chưa có file, trả về baseline luật."""
     path = Path(path)
     if not path.exists():
-        return Detector()
+        return Detector(threshold=BASELINE_THRESHOLD)
     obj = joblib.load(path)
     meta = obj.get("meta", {})
     return Detector(obj["pipeline"], obj["threshold"], meta.get("name", "mô hình ML"), meta)

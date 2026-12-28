@@ -7,8 +7,10 @@ from __future__ import annotations
 
 import hashlib
 import json
+import lzma
 import re
 from dataclasses import asdict, dataclass
+from pathlib import Path
 from typing import Optional
 
 SCHEMA_VERSION = "1.0"
@@ -160,8 +162,32 @@ def from_dict(d: dict) -> Sample:
 
 
 def read_jsonl(path: str) -> list[Sample]:
-    with open(path, encoding="utf-8") as f:
-        return [from_dict(json.loads(line)) for line in f if line.strip()]
+    """Đọc JSONL hoặc XZ, đối chiếu SHA-256 trên nội dung sau giải nén."""
+    file = Path(path)
+    if file.suffix == ".jsonl" and not file.exists() and file.with_suffix(".jsonl.xz").is_file():
+        file = file.with_suffix(".jsonl.xz")
+    compressed = file.suffix == ".xz"
+    name = file.name.removesuffix(".xz")
+    manifest = file.parent / "manifest.json"
+    expected = None
+    if manifest.is_file():
+        files = json.loads(manifest.read_text(encoding="utf-8")).get("files", {})
+        expected = files.get(name)
+        if name in {"train.jsonl", "val.jsonl", "test.jsonl"} and not expected:
+            raise ValueError(f"{manifest} thiếu SHA-256 của {name}")
+    digest = hashlib.sha256()
+    samples = []
+    with (lzma.open if compressed else open)(file, "rb") as f:
+        for line in f:
+            digest.update(line)
+            if line.strip():
+                samples.append(from_dict(json.loads(line.decode("utf-8"))))
+    if expected and digest.hexdigest() != expected:
+        raise ValueError(
+            f"{file} không khớp SHA-256 trong {manifest}. "
+            "Sao lưu bản cũ và dùng đúng bộ dữ liệu cùng phiên bản."
+        )
+    return samples
 
 
 def write_jsonl(samples: list[Sample], path: str) -> str:

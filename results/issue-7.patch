@@ -1,0 +1,294 @@
+diff --git a/docs/du-lieu/data_card.md b/docs/du-lieu/data_card.md
+index aa7ae8a..2c8b909 100644
+--- a/docs/du-lieu/data_card.md
++++ b/docs/du-lieu/data_card.md
+@@ -65,5 +65,25 @@ Nhận xét:
+ - SQLi trong v0 hầu hết do sqlmap sinh -> thiên lệch về cú pháp sqlmap.
+ - Phân bố tấn công trong dataset (~35%) KHÔNG phản ánh lưu lượng thật (tấn công << 1%); đánh giá phải mô phỏng tỉ lệ thật (việc của R4).
+ 
+-## 6. Băm (SHA-256)
+-Điền sau khi đóng băng v1 (01/11). Xem `data/processed/manifest.json`.
++## 6. Tập vàng dự kiến cho #7 (23/12/2026)
++
++Đã lấy 600 ID từ 25.932 mẫu `test` sau lọc SR-BH (PR #44). SHA-256 của
++`test.jsonl` là `0528cda9ec17877f01c71b4f73d1c5e47e0cd6b5b1fbaa38901053bbb48e835c`.
++Các phiếu đang chờ hai người gán độc lập. **Chưa có kappa và chưa thể báo điểm vàng.**
++
++| Tầng lấy mẫu | Thành phần | Long | Duy Anh |
++|---|---|---:|---:|
++| Ca biên | 20 dò tìm CSIC, 30 dấu nháy sau số, 50 dò cột, 50 đường dẫn SR-BH có dấu nháy hoặc biểu thức dở dang, 50 văn bản tự do | 200 | 50 |
++| Làm rối | 50 trường hợp chèn ký tự hoặc chú thích, 75 biểu diễn hex, 75 dùng hàm mã ký tự | 200 | 50 |
++| Bình thường khó | Mỗi nhóm 50 mẫu gồm tên có nháy, tên sách có nháy, tiếng Việt có “or” và từ khóa SQL vô hại | 200 | 50 |
++
++[`scripts/tap_vang.py`](../../scripts/tap_vang.py) dùng seed `20261223`, sắp ID
++rồi xáo từng nhóm con, ưu tiên mỗi cụm một mẫu và lấy không hoàn lại. 600 ID
++thuộc 587 cụm, không trùng ID hay cụm với train hoặc validation. Trong từng
++tầng chọn ngẫu nhiên 50 ID để gán chéo, sau đó xáo riêng hai phiếu.
++
++Phân tầng dựa trên họ mẫu và dạng văn bản, không dùng dự đoán của mô hình.
++Phiếu ẩn nguồn, tầng và nhãn gốc. Một số dạng dò tìm đã có ví dụ công khai
++trong tài liệu kiểm nhãn. Do lấy mẫu có chủ đích và có cụm lặp, kết quả chỉ
++mô tả bộ ca khó này. Không dùng tập vàng để huấn luyện hay chọn ngưỡng.
++Xem [quy trình gán và kiểm tra](gold_set_workflow.md).
+diff --git a/docs/du-lieu/gold_set_workflow.md b/docs/du-lieu/gold_set_workflow.md
+index 1b74068..93e8f2a 100644
+--- a/docs/du-lieu/gold_set_workflow.md
++++ b/docs/du-lieu/gold_set_workflow.md
+@@ -6,23 +6,34 @@ Tạo khoảng **600 mẫu từ split `test` của bản dữ liệu đã đóng
+ 
+ Bản nháp 1.000 mẫu cùng các bảng 200 mẫu hiện có trong `data/gold/` được tạo theo kế hoạch cũ. Chúng **không thay thế** tập 600 mẫu của #7 và không được dùng để báo điểm cuối. Giữ chúng cục bộ để đối chiếu hoặc loại bỏ sau khi đã xác nhận không cần nữa.
+ 
+-## Tệp làm việc (chỉ local)
++## Tạo phiếu
+ 
+-- `r1_annotations.csv`: 600 ID, nhãn và lý do ngắn cho ca khó.
+-- `r1_cross_150.csv`: lượt gán của Long trên 150 ID chọn để gán chéo.
+-- `r2_blind_150.csv`: cùng 150 ID và nội dung để Duy Anh gán độc lập; không kèm nhãn hoặc tầng của Long.
+-- `manifest.json`: seed, phân tầng, số lượng và trạng thái.
++Từ thư mục gốc của repo, chạy `python scripts/tap_vang.py prepare`.
++Script đọc trực tiếp `data/processed/test.jsonl.xz` của PR #44, kiểm tra SHA-256
++và tạo thư mục mới `data/gold/issue-7/`. Lệnh dừng nếu thư mục đã tồn tại.
++Có thể chỉ định thư mục khác bằng `--out` khi cần gán lại.
+ 
+-Các tệp làm việc có thể chứa request thô nên giữ trong `data/gold/` và **không commit**. File kết quả chia sẻ chỉ chứa ID + nhãn vàng, không chứa request thô. Tập vàng chỉ dùng để chấm, không dùng huấn luyện hay chọn ngưỡng.
++- Long điền `r1_label` trong `r1_annotations.csv` (600 dòng).
++- Duy Anh chỉ nhận `r2_blind_150.csv` và điền `r2_label` (150 dòng).
++- Giữ riêng `manifest.json` chứa seed, tầng, ID gán chéo và trạng thái lúc lấy mẫu.
+ 
+-## Hoàn tất
++Mở CSV dưới dạng UTF-8, giữ nguyên cột `id` và `raw` dưới dạng văn bản.
++Mỗi dòng ứng với một request, kể cả khi ô `raw` có nhiều dòng. Đọc toàn bộ
++request theo [quy tắc](quy_tac_gan_nhan.md), ghi 0 hoặc 1 và giải thích ca khó
++trong `ghi_chu`. Với ca ngoài phạm vi hoặc chưa thống nhất, ghi chú và giữ trống
++nhãn để nhóm xử lý trước khi tính điểm. Không xem phiếu của nhau khi đang gán.
+ 
+-1. Sau khi dữ liệu được đóng băng, lấy 600 mẫu từ `test.jsonl`; không lấy từ train/validation. Lưu seed, tầng lấy mẫu và ID.
+-2. Long gán đủ 600 mẫu theo phép thử cốt lõi; ghi một dòng lý do cho ca khó.
+-3. Duy Anh gán độc lập 150 mẫu, không xem nhãn của Long.
+-4. Tính Cohen's kappa trên 150 cặp. Chỉ công nhận tập vàng khi lượt gán của Long hoàn tất và kappa ≥ 0,8. Nếu thấp hơn, xem bất đồng, làm rõ quy tắc rồi gán lại độc lập.
+-5. Lưu file ID + nhãn, cập nhật [`data_card.md`](data_card.md) về cách lấy mẫu, seed, số lượng và kappa. Mở PR ghi `Closes #7`.
++## Đối chiếu
+ 
+-```powershell
+-python -c "import pandas as pd; from sklearn.metrics import cohen_kappa_score; a=pd.read_csv('data/gold/r1_cross_150.csv'); b=pd.read_csv('data/gold/r2_blind_150.csv'); m=a.merge(b,on='id',validate='one_to_one'); assert len(m)==150 and m.r2_label.notna().all(); k=cohen_kappa_score(m.r1_label.astype(int),m.r2_label.astype(int)); print(f'Cohen kappa: {k:.4f}; đạt: {k>=0.8}')"
+-```
++Khi cả hai đã gán xong, đặt hai phiếu vào cùng thư mục rồi chạy
++`python scripts/tap_vang.py score` (dùng cùng `--out` nếu đã đổi thư mục).
++Script kiểm tra ID, nội dung và nhãn, lấy trực tiếp 150 dòng của Long theo ID
++trên phiếu của Duy Anh và tính Cohen's kappa. Không cần chép nhãn sang bảng thứ ba.
++
++Nếu kappa dưới 0,8 hoặc không xác định, rà bất đồng, làm rõ quy tắc và gán lại
++độc lập. Khi kappa đạt 0,8 trở lên, script xuất `gold.csv` chỉ gồm `id,label`
++của 600 mẫu. Giữ nguyên các phiếu gốc để đối chiếu. Cập nhật kappa trong
++[data card](data_card.md), thống nhất nơi lưu với Duy Anh và mở PR ghi `Closes #7`.
++
++Các phiếu có request thô chỉ dùng cục bộ, không commit. Khi ghép nhãn đã duyệt
++vào dữ liệu chấm, dùng `label_tier = "gold"`. Chỉ dùng để đánh giá.
+diff --git a/scripts/tap_vang.py b/scripts/tap_vang.py
+new file mode 100644
+index 0000000..6c4f9eb
+--- /dev/null
++++ b/scripts/tap_vang.py
+@@ -0,0 +1,144 @@
++"""Lấy mẫu mù cho #7 và đối chiếu hai phiếu sau khi gán độc lập."""
++import argparse
++import csv
++import hashlib
++import json
++import lzma
++import random
++import re
++from collections import Counter
++from pathlib import Path
++from urllib.parse import unquote_plus
++
++TEST = Path("data/processed/test.jsonl.xz")
++SHA256 = "0528cda9ec17877f01c71b4f73d1c5e47e0cd6b5b1fbaa38901053bbb48e835c"
++SEED = 20261223
++R1 = "r1_annotations.csv"
++R2 = "r2_blind_150.csv"
++
++
++def bucket(row):
++    """Chỉ phân tầng để lấy mẫu. Không suy ra nhãn vàng."""
++    family = row["attack_family"]
++    if family == "aug:do_cot":
++        return "chen_ky_tu" if re.search(r"/\*\*/|%00", unquote_plus(row["raw"])) else "do_cot"
++    if row["source"] == "srbh2020":
++        path = unquote_plus(row["path"]).strip().lower()
++        if not re.search(r"\b(?:select|sleep|union)\b", path) and re.search(
++            r"""(?:^|/)\d*['"]\)?(?:/|$)|\b(?:and|or)\b.{0,10}(?:=|['"])(?:$|/)""", path
++        ):
++            return "duong_dan"
++    if row["source"] == "httpparams":
++        text = unquote_plus(row["raw"]).lower()
++        if re.search(r"0x[0-9a-f]{6,}", text):
++            return "hex"
++        if re.search(r"\b(?:char|chr)\(\d+", text):
++            return "ma_ky_tu"
++    return family
++
++
++QUOTAS = {
++    "bien": {"csic_anom:sqli:probe": 20, "aug:dau_nhay_sau_so": 30, "do_cot": 50,
++             "duong_dan": 50, "hardneg:van_ban_tu_do": 50},
++    "lam_roi": {"chen_ky_tu": 50, "hex": 75, "ma_ky_tu": 75},
++    "binh_thuong_kho": {"hardneg:ten_dau_nhay": 50, "hardneg:ten_sach_dau_nhay": 50,
++                        "hardneg:tieng_viet_or": 50, "hardneg:tu_khoa_sql_vo_hai": 50},
++}
++
++
++def sample():
++    with lzma.open(TEST) as f:
++        data = f.read()
++    if hashlib.sha256(data).hexdigest() != SHA256:
++        raise ValueError("Sai phiên bản test của PR #44")
++    rows = [json.loads(line) for line in data.splitlines()]
++    if len(rows) != 25932 or any(r["split"] != "test" for r in rows):
++        raise ValueError("Tập test không hợp lệ")
++    pools = {}
++    for r in rows:
++        pools.setdefault(bucket(r), []).append(r)
++
++    rng = random.Random(SEED)
++    selected, cross, strata = [], [], {}
++    for name, quotas in QUOTAS.items():
++        block = []
++        for code, n in quotas.items():
++            pool = sorted(pools[code], key=lambda r: r["id"])
++            rng.shuffle(pool)
++            # Ưu tiên một mẫu mỗi cụm trước khi lấy thêm cùng cụm.
++            seen, first, extra = set(), [], []
++            for r in pool:
++                (extra if r["group_id"] in seen else first).append(r)
++                seen.add(r["group_id"])
++            if len(pool) < n:
++                raise ValueError(f"Thiếu mẫu {code}")
++            block.extend((first + extra)[:n])
++        selected.extend(block)
++        cross.extend(rng.sample(block, 50))
++        strata.update({r["id"]: name for r in block})
++    if len(strata) != 600:
++        raise ValueError("Thiếu hoặc trùng ID")
++    rng.shuffle(selected)
++    rng.shuffle(cross)
++    return selected, cross, strata
++
++
++def write_csv(path, columns, records):
++    with path.open("x", encoding="utf-8-sig", newline="") as f:
++        writer = csv.writer(f)
++        writer.writerow(columns)
++        writer.writerows(records)
++
++
++def prepare(out, selected, cross, strata):
++    out.mkdir(parents=True, exist_ok=False)
++    for name, key, rows in [(R1, "r1_label", selected), (R2, "r2_label", cross)]:
++        write_csv(out / name, ["id", "raw", key, "ghi_chu"], ((r["id"], r["raw"], "", "") for r in rows))
++    manifest = {"seed": SEED, "test_sha256": SHA256, "strata": strata, "quotas": QUOTAS,
++                "cross": [r["id"] for r in cross], "status": "pending_annotation"}
++    (out / "manifest.json").write_text(json.dumps(manifest, indent=2), encoding="utf-8")
++
++
++def labels(path, column, expected):
++    with path.open(encoding="utf-8-sig", newline="") as f:
++        rows = list(csv.DictReader(f))
++    by_id = {r["id"]: r for r in rows}
++    if len(rows) != len(by_id) or set(by_id) != {r["id"] for r in expected}:
++        raise ValueError(f"{path.name} sai bộ ID hoặc trùng ID")
++    for original in expected:
++        r = by_id[original["id"]]
++        if r["raw"].splitlines() != original["raw"].splitlines():
++            raise ValueError(f"{path.name} sai nội dung ở {r['id']}")
++        if r[column] not in ("0", "1"):
++            raise ValueError(f"{path.name} còn nhãn trống hoặc ngoài 0/1 ở {r['id']}")
++    return {i: int(r[column]) for i, r in by_id.items()}
++
++
++def score(out, selected, cross):
++    a = labels(out / R1, "r1_label", selected)
++    b = labels(out / R2, "r2_label", cross)
++    n = len(b)
++    counts_a = Counter(a[i] for i in b)
++    counts_b = Counter(b.values())
++    expected = sum(counts_a[k] * counts_b[k] for k in (0, 1))
++    if expected == n * n:
++        raise ValueError("Không xác định được kappa vì chỉ có một lớp chung")
++    matches = sum(a[i] == b[i] for i in b)
++    kappa = (matches * n - expected) / (n * n - expected)
++    print(f"Đồng ý {matches}/{n}, Cohen's kappa = {kappa:.6f}")
++    if kappa < 0.8:
++        raise ValueError("Kappa dưới 0,8. Rà bất đồng và gán lại độc lập.")
++    write_csv(out / "gold.csv", ["id", "label"], sorted(a.items()))
++    return kappa
++
++
++if __name__ == "__main__":
++    parser = argparse.ArgumentParser(description=__doc__)
++    parser.add_argument("action", choices=["prepare", "score"])
++    parser.add_argument("--out", type=Path, default=Path("data/gold/issue-7"))
++    args = parser.parse_args()
++    selected, cross, strata = sample()
++    if args.action == "prepare":
++        prepare(args.out, selected, cross, strata)
++    else:
++        score(args.out, selected, cross)
+diff --git a/tests/sqlidata/test_tap_vang.py b/tests/sqlidata/test_tap_vang.py
+new file mode 100644
+index 0000000..021d7e9
+--- /dev/null
++++ b/tests/sqlidata/test_tap_vang.py
+@@ -0,0 +1,52 @@
++import csv
++from collections import Counter
++
++import pytest
++
++from scripts import tap_vang as gold
++
++
++def read(path):
++    with path.open(encoding="utf-8-sig", newline="") as f:
++        return list(csv.DictReader(f))
++
++
++def test_blind_sample(tmp_path):
++    selected, cross, strata = gold.sample()
++    assert len(selected) == len(strata) == 600
++    assert Counter(strata.values()) == dict.fromkeys(gold.QUOTAS, 200)
++    assert len(set(r["id"] for r in cross)) == 150
++    assert Counter(strata[r["id"]] for r in cross) == dict.fromkeys(gold.QUOTAS, 50)
++    out = tmp_path / "blind"
++    gold.prepare(out, selected, cross, strata)
++    for name, key, rows in [(gold.R1, "r1_label", selected), (gold.R2, "r2_label", cross)]:
++        assert read(out / name) == [{"id": r["id"], "raw": r["raw"], key: "", "ghi_chu": ""} for r in rows]
++    with pytest.raises(FileExistsError):
++        gold.prepare(out, selected, cross, strata)
++    with pytest.raises(ValueError, match="nhãn"):
++        gold.score(out, selected, cross)
++    assert not (out / "gold.csv").exists()
++
++
++def test_score_joins_by_id_and_exports_only_labels(tmp_path):
++    rows = [{"id": str(i), "raw": f"GET /{i}"} for i in range(12)]
++    gold.write_csv(tmp_path / gold.R1, ["id", "raw", "r1_label"],
++                   [(i, f"GET /{i}", i % 2) for i in range(12)])
++    gold.write_csv(tmp_path / gold.R2, ["id", "raw", "r2_label"],
++                   [(i, f"GET /{i}", i % 2 if i else 1) for i in reversed(range(10))])
++    assert gold.score(tmp_path, rows, rows[:10]) == pytest.approx(0.8)
++    assert read(tmp_path / "gold.csv") == [
++        {"id": i, "label": str(int(i) % 2)} for i in sorted(str(i) for i in range(12))
++    ]
++
++
++@pytest.mark.parametrize("ids,values", [
++    ("0123", "1010"), ("0123", "0-11"), ("0122", "0101"), ("0124", "0101"), ("012", "010")
++])
++def test_reject_invalid_or_disagreeing_sheets(tmp_path, ids, values):
++    rows = [{"id": str(i), "raw": "GET /"} for i in range(4)]
++    for name, col, keys, labels in [(gold.R1, "r1_label", "0123", "0101"), (gold.R2, "r2_label", ids, values)]:
++        gold.write_csv(tmp_path / name, ["id", "raw", col], [(i, "GET /", v) for i, v in zip(keys, labels)])
++    with pytest.raises(ValueError):
++        gold.score(tmp_path, rows, rows)
++    assert not (tmp_path / "gold.csv").exists()

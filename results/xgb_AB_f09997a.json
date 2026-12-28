@@ -1,0 +1,25 @@
+{
+  "name": "XGBoost (AB)",
+  "features": "AB",
+  "threshold_chosen_on": "val",
+  "max_fpr": 0.02,
+  "test": {
+    "threshold": 0.029136989265680313,
+    "precision": 0.9609699973448977,
+    "recall": 0.9985286003310649,
+    "f1": 0.9793893474045009,
+    "fpr": 0.02928675786957099,
+    "tp": 10858,
+    "fp": 441,
+    "tn": 14617,
+    "fn": 16,
+    "roc_auc": 0.9997098949600141,
+    "pr_auc": 0.9996561356987028,
+    "recall_at_fpr": 0.9979768254552143
+  },
+  "targets_met": {
+    "recall>=0.95": true,
+    "f1>=0.95": true,
+    "fpr<=0.02": false
+  }
+}
