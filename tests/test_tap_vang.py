@@ -49,3 +49,38 @@ def test_ghi_doc_nhan(tmp_path):
     ds = {2: {"stt": 2, "id": "x", "nhan": "sqli", "ghi_chu": "có dấu, phẩy"}}
     tv.ghi_nhan(tmp_path / "a.csv", ds)
     assert tv.doc_nhan(tmp_path / "a.csv")[2]["ghi_chu"] == "có dấu, phẩy"
+
+
+def test_gan_nhay_qua_mau_da_gan(tmp_path, monkeypatch):
+    m = [("x", mau(f"a{i}", 0, i)) for i in range(4)]
+    ds = {2: {"stt": 2, "id": m[1][1].id, "nhan": "sqli", "ghi_chu": ""}}
+    phim = iter("333q")
+    monkeypatch.setattr(tv, "phim", lambda: next(phim))
+    tv.vong_gan(m, [1, 2, 3, 4], tmp_path / "k.csv", ds)
+    assert [ds[i]["nhan"] for i in (1, 2, 3, 4)] == ["binh_thuong", "sqli", "binh_thuong", "binh_thuong"]
+
+
+@pytest.mark.parametrize("v,co", [
+    ("Entrar'INJECTED_PARAM", True), ("'OR'a='a", True), ("AND 1=1", True), ("1337\\'", True),
+    ("() { :;}; /bin/sleep 15", True), ("ao khoac", False)])
+def test_bo_soat_theo_chu(v, co):
+    assert bool(tv.bo_soat([("x", mau(v, 0))])) == co
+    assert tv.bo_soat([("x", mau(v, 0))]) == tv.bo_soat([("x", mau(v, 1))])
+
+
+def test_soat_chi_thay_khi_du(tmp_path, monkeypatch, capsys):
+    m = [("x", mau(v, 0, i)) for i, v in enumerate(["AND 1=1", "ao", "'OR'a='a"])]
+    p = tmp_path / "tap_vang_a.csv"
+    goc = {i: {"stt": i, "id": m[i - 1][1].id, "nhan": "binh_thuong", "ghi_chu": ""} for i in (1, 2, 3)}
+    tv.ghi_nhan(p, goc)
+    truoc = p.read_bytes()
+    phim = iter("1q1")
+    monkeypatch.setattr(tv, "phim", lambda: next(phim))
+    tv.soat(m, p)
+    assert p.read_bytes() == truoc
+    assert "nhãn hiện tại: binh_thuong" not in capsys.readouterr().out
+    tv.soat(m, p)
+    assert [r["nhan"] for r in tv.doc_nhan(p).values()] == ["sqli", "binh_thuong", "sqli"]
+    assert (tmp_path / "tap_vang_a_truoc_soat.csv").read_bytes() == truoc
+    with pytest.raises(SystemExit):
+        tv.soat(m, p)

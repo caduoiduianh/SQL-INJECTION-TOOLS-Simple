@@ -2,6 +2,7 @@
 
     python scripts/tap_vang.py gan --nguoi long            # người 1: gán đủ 300 mẫu
     python scripts/tap_vang.py gan --nguoi duyanh --cheo   # người 2: gán độc lập 100 mẫu chung
+    python scripts/tap_vang.py soat --nguoi long           # gán lại độc lập các dạng dễ nhầm
     python scripts/tap_vang.py so   --a long --b duyanh    # mức đồng thuận, Cohen's kappa
     python scripts/tap_vang.py chot --a long --b duyanh    # hai người cùng xem ca lệch, chốt nhãn cuối
 
@@ -16,6 +17,7 @@ import hashlib
 import os
 import random
 import re
+import shutil
 import sys
 from collections import Counter
 from pathlib import Path
@@ -38,6 +40,14 @@ _BT_KHO = re.compile(
     r"['\"`;#]|--|\b(?:select|union|or|and|drop|insert|update|delete|where|order|from|table|sleep|having|join|null)\b", re.I)
 _PATH_KHO = re.compile(r"['\"`;#|]|--|<|\{\{")
 _COOKIE_PHIEN = re.compile(r"^(?:comment_author\w*=x|wordpress_\w+=[\w|%. +-]*|wp-settings[\w-]*=[\w%&=. -]*)$", re.I)
+
+# Các dạng hay gán lệch quy tắc. Chọn theo chữ trong request, không theo nhãn gốc hay nhãn đã gán,
+# nên mẫu gán đúng cũng được hỏi lại và người gán không biết mẫu nào đang lệch.
+_DE_NHAM = re.compile(
+    r"INJECTED_PARAM|\(\)\s*\{ *:|\bsleep\b|\bwaitfor\b|\bbenchmark\b"
+    r"|\b(?:group|order)\s+by\s+\d|\biif\s*\(|\b(?:delete|insert|drop)\s+(?:from|into|table)\b"
+    r"|^\S+ /[^?\n]*['\"]|=[^&\n]{0,12}\\?['\"](?:&|$)"
+    r"|=[^&\n=]{0,25}\b(?:or|and)\b\s*['\"(]*\w+['\"]*\s*=\s*['\"]?\w+['\"]?(?:&|$)", re.I | re.M)
 
 
 def giai_ma(text: str, lop: int = 4) -> str:
@@ -108,6 +118,11 @@ def bo_cheo(mau: list) -> list[int]:
     return ra[:MOI_NHOM]
 
 
+def bo_soat(mau: list) -> list[int]:
+    return [i for i, (_, s) in enumerate(mau, 1)
+            if _DE_NHAM.search(hien_request(s).split("\n\n--- bản gốc")[0])]
+
+
 def _sach(t: str) -> str:
     return re.sub(r"[\x00-\x08\x0b-\x1f\x7f-\x9f]", "?", t)
 
@@ -174,9 +189,12 @@ def vong_gan(mau, viec: list[int], p: Path, ds: dict, tieu_de=lambda i: "") -> N
               "g = ghi chú   b = quay lại   q = thoát", flush=True)
         c = phim()
         if c in PHIM:
+            moi = i not in ds
             ds[i] = {"stt": i, "id": s.id, "nhan": PHIM[c], "ghi_chu": cu.get("ghi_chu", "")}
             ghi_nhan(p, ds)
             k += 1
+            while moi and k < len(viec) and viec[k] in ds:  # không bắt bấm lại mẫu đã gán
+                k += 1
         elif c == "g":
             if i in ds:
                 ds[i]["ghi_chu"] = input("Ghi chú: ").strip()
@@ -189,6 +207,26 @@ def vong_gan(mau, viec: list[int], p: Path, ds: dict, tieu_de=lambda i: "") -> N
             break
     xong = sum(j in ds for j in viec)
     print(f"\nĐã gán {xong}/{len(viec)}. Lưu ở {p}")
+
+
+def soat(mau, p: Path) -> None:
+    """Gán lại từ đầu các dạng dễ nhầm, không hiện nhãn cũ. Đủ hết mới thay vào file chính, bản cũ được giữ."""
+    chinh = doc_nhan(p)
+    viec = [i for i in bo_soat(mau) if i in chinh]
+    if not viec:
+        raise SystemExit(f"{p} chưa có mẫu nào cần soát")
+    tam, cu = p.with_name(f"{p.stem}_soat.csv"), p.with_name(f"{p.stem}_truoc_soat.csv")
+    if cu.exists():
+        raise SystemExit(f"Đã soát một lần rồi ({cu}), không soát lại")
+    ds = doc_nhan(tam)
+    vong_gan(mau, viec, tam, ds)
+    if any(i not in ds for i in viec):
+        print("Chưa xong. File chính giữ nguyên, chạy lại lệnh này để làm tiếp.")
+        return
+    shutil.copy2(p, cu)
+    doi = sum(chinh[i]["nhan"] != ds[i]["nhan"] for i in viec)
+    ghi_nhan(p, chinh | {i: ds[i] for i in viec})
+    print(f"Đã soát {len(viec)} mẫu, đổi {doi}. Bản trước khi soát: {cu}")
 
 
 def kappa(a: list, b: list) -> float:
@@ -205,7 +243,7 @@ def nhi_phan(nhan: str) -> str:
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("lenh", choices=["gan", "so", "chot"])
+    ap.add_argument("lenh", choices=["gan", "soat", "so", "chot"])
     ap.add_argument("--nguoi")
     ap.add_argument("--cheo", action="store_true", help="chỉ gán 100 mẫu chung")
     ap.add_argument("--a")
@@ -221,9 +259,12 @@ def main():
     file = lambda ten: Path(a.out) / f"tap_vang_{ten}.csv"  # noqa: E731
     mau = lay_mau(path)
 
-    if a.lenh == "gan":
+    if a.lenh in ("gan", "soat"):
         if not a.nguoi or not re.fullmatch(r"[a-z0-9]+", a.nguoi) or a.nguoi == "chot":
             raise SystemExit("Cần --nguoi <tên>, chữ thường không dấu, ví dụ: --nguoi long")
+        if a.lenh == "soat":
+            soat(mau, file(a.nguoi))
+            return
         viec = bo_cheo(mau) if a.cheo else list(range(1, len(mau) + 1))
         vong_gan(mau, viec, file(a.nguoi), doc_nhan(file(a.nguoi)))
         return
