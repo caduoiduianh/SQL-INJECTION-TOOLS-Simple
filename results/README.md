@@ -24,3 +24,9 @@ Quy tắc (quyết định #22): mỗi lần chạy lại thì **thêm file mớ
 | `khung_bao_cao_tong_ket.md` | Khung báo cáo tổng kết | Đang dùng (#23) |
 
 Chỉ số `recall_at_fpr` trong các file CSV là số tham khảo (oracle, ngưỡng chọn lại trên chính tập đó). Không đưa vào bảng kết quả chính.
+
+## Cập nhật của Long ngày 28/12/2026
+
+- [Xác nhận dữ liệu #17](xac_nhan_e9de2cf.md)
+- [Phiếu 300 mẫu #7](tap_vang_long.csv) đã gán một lượt, chờ đối chiếu 100 mẫu chung.
+- [Bản nháp phần 3 và 8 cho #23](bao_cao_Long_e9de2cf.md) và [biểu đồ](phan_bo_e9de2cf.svg). Phương án 600 mẫu trong tài liệu ngày 23/12 đã được thay thế.
