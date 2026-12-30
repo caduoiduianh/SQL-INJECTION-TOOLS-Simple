@@ -1,5 +1,7 @@
 # Giảm báo nhầm khi phát hiện SQL Injection trong HTTP request
 
+> **Lưu ý:** số liệu đo bằng AB Short trên dữ liệu trước khi lọc SR-BH (trước PR #44). Mô hình cuối dùng ABC Compact kèm mẫu bổ sung (quyết định #27), không dùng V1 hay V2.
+
 ## Kết luận cho Issue #9
 
 V2 giảm **1.823 cảnh báo nhầm** (29,53%) so với bản gốc trên stress v2, đồng thời bỏ sót thêm **348** yêu cầu có SQLi. Recall tổng giảm 0,696 điểm phần trăm, trong giới hạn 1 điểm của #9. FPR trên validation đạt 1,894%, còn FPR trên stress là 8,702%.
