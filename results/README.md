@@ -17,6 +17,9 @@ Quy tắc (quyết định #22): mỗi lần chạy lại thì **thêm file mớ
 | [xac_nhan_e9de2cf.md](xac_nhan_e9de2cf.md) | #17 · Đối chiếu mã băm dữ liệu trên máy Long | **Dùng** |
 | `tap_vang_long.csv` | #7 · Long gán 300 mẫu, lượt 1 | Chưa chốt, kappa lần đầu 0,760. **Người gán chéo không mở file này** |
 | `compare_val_ABC_b66b79d.csv`, `compare_val_ABC_seed1234_b66b79d.csv` | #11 · 4 mô hình, ABC Compact + mẫu bổ sung, 5 seed, chỉ validation (28/12) | **Dùng** để chọn mô hình |
+| `compare_val_A_B_AB_e50918d.csv` | #11 · 4 mô hình × A, B, AB, 5 seed, chỉ validation (29/12) | **Dùng** để so sánh đặc trưng |
+| [so_sanh_mo_hinh_e50918d.md](so_sanh_mo_hinh_e50918d.md) | #11 · Bảng tổng hợp, hai biểu đồ và nhận xét | **Dùng** cho phần 5 của báo cáo |
+| [cuong_compare_d14a91c.md](cuong_compare_d14a91c.md), `cuong_stress_*`, `cuong_fp50_cd96a3c.csv` | #9 · Cường thử thêm mẫu bình thường khó, xem [giải thích](../docs/giam-bao-nham.md) | Dữ liệu trước khi lọc, cấu hình AB Short. Không đưa vào mô hình cuối |
 | `compare_5b703f7.csv` / `.log` | So sánh 4 mô hình × 3 cấu hình đặc trưng, theo nguồn và external (18/12) | Dữ liệu trước khi lọc. Cần chạy lại cho bảng cuối (#11) |
 | `baseline_0767c35.csv` | Baseline luật, ngưỡng chọn trên val (sau PR #34) | Dữ liệu trước khi lọc. Cần chạy lại cho bảng cuối (#11) |
 | `compare_cu_17-12_1114.csv` | So sánh trước khi thêm SR-BH, hardneg, sqli_aug | Cũ, chỉ để đối chiếu trước/sau |
