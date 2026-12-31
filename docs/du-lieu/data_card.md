@@ -76,7 +76,7 @@ Nhận xét:
 - Rủi ro rò rỉ giữa nguồn: benign của HttpParams lấy từ giá trị form của CSIC, nên cùng một giá trị có thể nằm ở train (qua HttpParams) và test (qua CSIC); gom cụm theo request không bắt được. Cần phép kiểm tra trùng mức giá trị theo [kết quả kiểm tra tham số](../../results/leakage_f09997a.json).
 - Mẫu tiếng Việt khó do nhóm tự sinh, chưa đánh giá trên lưu lượng tiếng Việt thực.
 - Nhãn SQLi của SR-BH có lẫn tấn công khác. Đếm bằng biểu thức chính quy trên test, 934/7.862 mẫu nhãn 1 của nguồn này (12%) chỉ có dấu hiệu ShellShock, SSI hoặc đọc file hệ thống, thêm 689 mẫu (9%) không thấy dấu hiệu SQL. Đây là số ước lượng, chưa kiểm tay từng mẫu. Nhóm giữ nguyên dữ liệu đã đóng băng và báo thêm recall sau khi bỏ nhóm thứ nhất.
-- Long đã gán 300 mẫu. Nhóm chưa chốt nhãn sau đối chiếu.
+- Long đã gán 300 mẫu. Tập vàng chốt ngày 31/12/2026, 52 mẫu lệch với Duy Anh do AI phân xử.
 - SQLi trong v0 hầu hết do sqlmap sinh -> thiên lệch về cú pháp sqlmap.
 - Phân bố tấn công trong bản sau lọc (~42%) KHÔNG phản ánh lưu lượng thật (tấn công << 1%); đánh giá phải mô phỏng tỉ lệ thật (việc của R4).
 
@@ -86,6 +86,6 @@ Theo quyết định #28, nhóm giảm kế hoạch 600 mẫu và 150 mẫu chun
 
 [Phiếu của Long](../../results/tap_vang_long.csv) ở commit `7c46f19` khớp cả 300 ID theo đúng thứ tự. Phiếu có 139 SQLi, 57 tấn công khác, 71 bình thường và 33 không rõ. Giao diện ẩn nguồn, nhãn gốc và điểm mô hình. Long đã xem gợi ý AI cho mẫu 3 khi học cách dùng phiếu. Mẫu này thuộc 100 mẫu chung, cần ghi nhận ngoại lệ này khi diễn giải mức đồng thuận.
 
-Lần so đầu ngày 28/12 trên 100 mẫu chung, hai lớp SQLi và không phải SQLi: đồng thuận 88%, **kappa 0,760**, dưới ngưỡng 0,8. Bỏ mẫu 3 thì kappa 0,777. Trước đó Duy Anh đã soát lại các dạng dễ nhầm và đổi 22 trong 300 nhãn; tính trên nhãn trước khi soát thì kappa là 0,780. Nhóm nhờ người thứ ba gán chéo độc lập 100 mẫu này và sẽ công bố cả hai lần. Long chọn không rõ cho 7 mẫu. Công cụ #51 gộp mọi nhãn ngoài SQLi khi tính Kappa nhị phân và báo thêm Kappa bốn nhãn. Ngưỡng nhóm đặt cho Kappa nhị phân là 0,8. Nếu thấp hơn, nhóm rà lại quy tắc và gán lại độc lập. Khi chấm mô hình, loại các mẫu cuối cùng vẫn không rõ. Tập vàng chỉ dùng đánh giá ca khó, không dùng huấn luyện hoặc chọn ngưỡng.
+Lần so đầu ngày 28/12 trên 100 mẫu chung, hai lớp SQLi và không phải SQLi: đồng thuận 88%, **kappa 0,760**, dưới ngưỡng 0,8. Bỏ mẫu 3 thì kappa 0,777. Trước đó Duy Anh đã soát lại các dạng dễ nhầm và đổi 22 trong 300 nhãn; tính trên nhãn trước khi soát thì kappa là 0,780. Sau khi Long xem lại 33 mẫu "không rõ", kappa là **0,739**. Cả hai lần đều chưa đạt 0,8. Ngày 31/12, 52 mẫu lệch trong 300 mẫu do AI phân xử theo quy tắc, theo yêu cầu của trưởng nhóm, xem [phân xử tập vàng](../../results/tap_vang_phan_xu.md). Long chọn không rõ cho 7 mẫu. Công cụ #51 gộp mọi nhãn ngoài SQLi khi tính Kappa nhị phân và báo thêm Kappa bốn nhãn. Ngưỡng nhóm đặt cho Kappa nhị phân là 0,8. Nếu thấp hơn, nhóm rà lại quy tắc và gán lại độc lập. Khi chấm mô hình, loại các mẫu cuối cùng vẫn không rõ. Tập vàng chỉ dùng đánh giá ca khó, không dùng huấn luyện hoặc chọn ngưỡng.
 
 Xem [quy trình hiện hành](gold_set_workflow.md) và [kết quả kiểm tra dữ liệu](../../results/xac_nhan_e9de2cf.md).

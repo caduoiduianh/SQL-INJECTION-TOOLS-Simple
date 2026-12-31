@@ -62,7 +62,7 @@
 - [x] **Duy Anh** · Đưa bản nén dữ liệu mới lên repo: không cần, dựng lại ra đúng 4 mã băm cũ
 
 ### Thứ Ba 29/12
-- [ ] **Long** · #7: tập vàng xong, đưa lên repo → đã gán đủ 300 mẫu (PR #56, #60), còn chờ gán chéo và chốt
+- [x] **Long, Duy Anh** · #7: tập vàng xong (PR #56, #60), 52 mẫu lệch do AI phân xử 31/12. Kappa 0,739, chưa đạt 0,8
 - [x] **Duy Anh** (nhận từ Linh) · #11: chạy so sánh cuối trên dữ liệu đã đóng băng, chỉ validation (PR #54, #55, #57)
 
 ### Thứ Tư 30/12
