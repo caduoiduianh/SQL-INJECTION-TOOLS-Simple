@@ -15,7 +15,9 @@ Quy tắc (quyết định #22): mỗi lần chạy lại thì **thêm file mớ
 | [bao_cao_Long_e9de2cf.md](bao_cao_Long_e9de2cf.md) | #23 · Nháp báo cáo phần 3 (dữ liệu) và 8 (giới hạn), kèm [biểu đồ](phan_bo_e9de2cf.svg), [audit](audit_f09997a.json), [trùng tham số](leakage_f09997a.json) | **Dùng** |
 | [kiem_nhan_f09997a.md](kiem_nhan_f09997a.md) | #5 · Long kiểm tay 150 mẫu nhãn nguồn, [lượt AI rà riêng](ra_ai_f09997a.csv) | **Dùng** |
 | [xac_nhan_e9de2cf.md](xac_nhan_e9de2cf.md) | #17 · Đối chiếu mã băm dữ liệu trên máy Long | **Dùng** |
-| `tap_vang_long.csv` | #7 · Long gán 300 mẫu, đã soát lại 33 mẫu không rõ (PR #60) | Chưa chốt. Kappa với Duy Anh: 0,760 lần đầu, 0,739 sau khi soát. **Người gán chéo không mở file này** |
+| `tap_vang_long.csv` | #7 · Long gán 300 mẫu, đã soát lại 33 mẫu không rõ (PR #60) | Bản gán gốc của Long. Kappa với Duy Anh: 0,760 lần đầu, 0,739 sau khi soát. **Người gán chéo không mở file này** |
+| [tap_vang_phan_xu.md](tap_vang_phan_xu.md), `tap_vang_chot.csv` | #7 · Tập vàng đã chốt: 248 mẫu hai người cùng ý, 52 mẫu lệch do AI phân xử theo quy tắc | **Dùng** để chấm cuối. Kappa 0,739, chưa đạt 0,8 |
+| `tap_vang_duyanh.csv`, `tap_vang_duyanh_lan1.csv`, `tap_vang_duyanh_truoc_soat.csv` | #7 · Nhãn của Duy Anh: bản cuối, 100 mẫu lượt 1, 300 mẫu trước khi soát | Để kiểm tra lại kappa |
 | `compare_val_ABC_b66b79d.csv`, `compare_val_ABC_seed1234_b66b79d.csv` | #11 · 4 mô hình, ABC Compact + mẫu bổ sung, 5 seed, chỉ validation (28/12) | **Dùng** để chọn mô hình |
 | `compare_val_A_B_AB_e50918d.csv` | #11 · 4 mô hình × A, B, AB, 5 seed, chỉ validation (29/12) | **Dùng** để so sánh đặc trưng |
 | [so_sanh_mo_hinh_e50918d.md](so_sanh_mo_hinh_e50918d.md) | #11 · Bảng tổng hợp, hai biểu đồ và nhận xét | **Dùng** cho phần 5 của báo cáo |
