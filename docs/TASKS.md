@@ -1,6 +1,6 @@
 # Việc cần làm theo từng người
 
-> Cập nhật 23/12/2026. Thay bản phân công nháp ngày 17/12.
+> Phân công ngày 23/12/2026. **Trạng thái mới nhất xem [CHECKLIST.md](CHECKLIST.md)**, vì một số việc đã đổi người làm.
 > Hướng dẫn chi tiết từng bước nằm trong `docs/giao-viec/`: `00_Ke_hoach_tong.md` cho cả nhóm, `01`–`04` cho từng người. Trạng thái mới nhất xem trên issue của từng việc.
 
 ## Lịch

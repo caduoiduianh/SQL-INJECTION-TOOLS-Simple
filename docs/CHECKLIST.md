@@ -1,6 +1,6 @@
 # Checklist từng ngày
 
-> Cập nhật 23/12/2026. Lịch: hoàn thành **31/12/2026** (đóng băng dữ liệu + đặc trưng **28/12**) · kiểm thử và sửa lỗi **01–10/01/2027** · nghiệm thu **11–18/01/2027**.
+> Cập nhật 31/12/2026. Chấm test cuối và phát hành v1.0.0 dời sang 02/01/2027 để chờ chốt tập vàng. Lịch: hoàn thành **31/12/2026** (đóng băng dữ liệu + đặc trưng **28/12**) · kiểm thử và sửa lỗi **01–10/01/2027** · nghiệm thu **11–18/01/2027**.
 > Chi tiết từng việc: xem issue có số tương ứng và `docs/giao-viec/`.
 
 **Cách đánh dấu:** xong việc nào thì đổi `- [ ]` thành `- [x]` và ghi số PR hoặc link bình luận bên cạnh. Sửa thẳng trên GitHub (nút bút chì) hoặc qua PR. Chưa xong đúng ngày thì **không xóa dòng**, ghi thêm `→ dời sang dd/mm, lý do: ...`.
@@ -16,8 +16,8 @@
 - [x] **Duy Anh** · Đưa file dùng chung lên repo (PR #32, #33), sửa đánh giá (PR #34), dọn repo (PR #36)
 - [x] **Cường** · Giao diện #13 (PR #30, đã merge)
 - [ ] **Long** · #4: đọc quyết định, có ý kiến thì bình luận
-- [x] **Long** · #5: 50+50 mẫu SR-BH (PR #42, thay PR #31 đã đóng). Còn 50 mẫu CSIC `other_attack`
-- [ ] **Long** · #17: bình luận xác nhận đã có đủ dữ liệu gốc (có SR-BH)
+- [x] **Long** · #5: 50+50 mẫu SR-BH (PR #42, thay PR #31 đã đóng). 50 mẫu CSIC `other_attack` xong ở PR #56
+- [x] **Long** · #17: bình luận xác nhận đã có đủ dữ liệu gốc (có SR-BH) (`results/xac_nhan_e9de2cf.md`, PR #56)
 - [ ] **Cường** · #17: bình luận xác nhận đã có `bo_100k_v2.csv` và giải nén được `*.jsonl.xz`
 - [ ] **Linh** · #28: lấy tập external mới, bình luận "đã có file"
 - [ ] **Linh** · #29: đọc quyết định #21, bình luận đồng ý hoặc góp ý
@@ -32,7 +32,7 @@
 
 ### Thứ Tư 23/12
 - [x] **Cường, Duy Anh** · #8: cấu hình AB Compact (PR #39). Duy Anh chạy lại 5 cấu hình trên dữ liệu mới (24/12), Compact vẫn đứng đầu
-- [ ] **Long** · #5: rà 50 mẫu CSIC trong `other_attack.jsonl`
+- [x] **Long** · #5: rà 50 mẫu CSIC trong `other_attack.jsonl` (PR #56)
 - [x] **Linh** · #10: chọn ngưỡng "theo nguồn 2%" trên validation (PR #47)
 
 ### Thứ Năm 24/12
@@ -46,38 +46,39 @@
 - [x] **Linh** · #10: chạy thử trên dữ liệu thật (PR #47)
 
 ### Thứ Bảy 26/12
-- [ ] **Linh** · #10: mở PR. FPR test phải đo tại ngưỡng chọn trên val, không dùng `recall_at_fpr`
-- [ ] **Duy Anh** · Review và merge #10 nếu đạt
+- [x] **Linh** · #10: mở PR (PR #47). FPR test phải đo tại ngưỡng chọn trên val, không dùng `recall_at_fpr`
+- [x] **Duy Anh** · Review và merge #10 nếu đạt (PR #47)
 
 ### Chủ Nhật 27/12
 - [x] **Duy Anh** · #9: mở PR, kèm kết quả stress trước/sau (25/12)
-- [ ] **Duy Anh** · Kiểm tra đủ điều kiện đóng băng: #5, #8, #9, #10 đã merge chưa
+- [x] **Duy Anh** · Kiểm tra đủ điều kiện đóng băng: #5, #8, #9, #10 đã merge chưa
 
 ---
 
 ## Tuần 2: 28/12 – 31/12
 
 ### Thứ Hai 28/12: ĐÓNG BĂNG DỮ LIỆU VÀ ĐẶC TRƯNG
-- [ ] **Duy Anh** · #22: dựng lại dữ liệu **có `--loc-srbh`**, ghi mã commit + mã băm trong `manifest.json`, báo cả nhóm. Từ đây không sửa dữ liệu, đặc trưng
-- [ ] **Duy Anh** · Đưa bản nén dữ liệu mới lên repo (nếu dữ liệu thay đổi)
+- [x] **Duy Anh** · (đóng băng sớm 25/12 tại `2d7f368`) #22: dựng lại dữ liệu **có `--loc-srbh`**, ghi mã commit + mã băm trong `manifest.json`, báo cả nhóm. Từ đây không sửa dữ liệu, đặc trưng
+- [x] **Duy Anh** · Đưa bản nén dữ liệu mới lên repo: không cần, dựng lại ra đúng 4 mã băm cũ
 
 ### Thứ Ba 29/12
-- [ ] **Long** · #7: tập vàng xong, đưa lên repo
-- [ ] **Linh** · #11: chạy so sánh cuối trên dữ liệu đã đóng băng
+- [ ] **Long** · #7: tập vàng xong, đưa lên repo → đã gán đủ 300 mẫu (PR #56, #60), còn chờ gán chéo và chốt
+- [x] **Duy Anh** (nhận từ Linh) · #11: chạy so sánh cuối trên dữ liệu đã đóng băng, chỉ validation (PR #54, #55, #57)
 
 ### Thứ Tư 30/12
-- [ ] **Linh** · #11 bản cuối: bảng so sánh, nhiều seed, biểu đồ, chấm trên tập vàng, kết luận chọn mô hình
-- [ ] **Duy Anh** · Review và merge #7, #11
+- [x] **Duy Anh** (nhận từ Linh) · #11 bản cuối: bảng so sánh, 5 seed, biểu đồ, kết luận chọn mô hình (PR #59). Chấm trên tập vàng chuyển sang #12
+- [ ] **Duy Anh** · Review và merge #7, #11 → #11 xong, #7 chờ chốt
 
 ### Thứ Năm 31/12: HOÀN THÀNH
-- [ ] **Duy Anh** · #12: huấn luyện mô hình cuối theo kết luận #11, chấm stress_v3, lưu `results/`
-- [ ] **Duy Anh** · #12: chạy app với mô hình cuối, chốt mức "cao", kiểm tra đủ 5 chức năng, chụp ảnh
+- [ ] **Duy Anh** · #12: mô hình cuối đã huấn luyện 30/12 (`xgb_cuoi_96916ed`), chấm cuối một lần → dời sang 02/01, lý do: chờ chốt tập vàng
+- [x] **Duy Anh** · #12: chạy app với mô hình cuối, chốt mức "cao" ở 75%, kiểm tra các chức năng, chụp ảnh (31/12)
 - [ ] **Cả nhóm** · Từ đây không thêm tính năng mới
 
 ---
 
 ## Giai đoạn 2: Kiểm thử và sửa lỗi 01/01 – 10/01
 
+- [ ] **02/01 · Duy Anh** · Chấm cuối một lần, điền số vào `README.md`, phát hành v1.0.0 kèm file mô hình
 - [ ] **01–03/01 · Duy Anh** · #14: cài đặt và chạy lại từ đầu trên máy sạch, ghi `results/fresh_setup_<mã commit>.md`
 - [ ] **01–03/01 · Cả nhóm** · Mỗi người chạy lại phần của mình trên `main` mới nhất, báo lỗi bằng issue
 - [ ] **04/01 · Cả nhóm** · Sửa hết lỗi đã báo (mỗi lỗi một PR)
