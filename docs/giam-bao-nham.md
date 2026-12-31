@@ -70,22 +70,9 @@ FPR = FP / (FP + TN), recall = TP / (TP + FN). Bộ stress gồm 50.000 yêu c�
 - FPR nhóm mã hóa hai lớp tăng từ 0,03% lên 0,70%. Nhóm SQL hợp lệ vẫn có FPR 91,77% và được giữ trong số liệu tổng.
 - Stress v2 đã được dùng để phân tích lỗi và định hướng cải tiến. Cần đánh giá trên tập độc lập trước khi kết luận về khả năng khái quát.
 
-## Tái lập trong Windows CMD
+## Tái lập
 
-Chạy tại thư mục gốc với môi trường Python đã kích hoạt. Cần có train và validation dạng JSONL trong `data/processed`, bộ `data/stress/bo_100k_v2.csv` và hai báo cáo gốc, V1 trong `results`. Script huấn luyện yêu cầu mã nguồn đã commit và không ghi đè kết quả cùng mã commit.
-
-```cmd
-set "PYTHONPATH=%CD%\src"
-python -m ruff check src app scripts tests
-python -m pytest tests -q
-python scripts\cuong9_context_v2.py
-```
-
-Để dựng lại bảng từ ba báo cáo đã có mà không huấn luyện lại, chạy:
-
-```cmd
-python scripts\compare_context_v2.py results\cuong_stress_context_v2_d14a91c.md
-```
+Mã thử nghiệm V1, V2 không nằm trong bản phát hành vì mô hình cuối không dùng. Mã còn nguyên tại commit [`cbd5986`](https://github.com/caduoiduianh/SQL-INJECTION-TOOLS-Simple/tree/cbd5986) (PR #58): `src/sqli/benign_context.py`, `src/sqli/context_v2.py`, `scripts/cuong9_context_v2.py`, `scripts/compare_context_v2.py`.
 
 ## Nguồn số liệu
 

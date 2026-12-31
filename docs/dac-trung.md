@@ -188,7 +188,7 @@ Nguồn [CSV trọng số](../results/cuong_importance_164d926.csv). Bảng xế
 
 ## Tái lập và giới hạn
 
-Chạy `python scripts/cuong_dactrung.py` từ gốc dự án tại commit thí nghiệm với cùng train và val, trong thư mục chưa có CSV cùng tên. Script thử cấu hình qua tham số của bộ trích xuất. Để huấn luyện bằng cấu hình đã chốt, thêm `--tfidf compact` vào lệnh `train-xgb` hoặc `compare`. Không thêm cờ này thì chương trình dùng Base.
+Script `scripts/cuong_dactrung.py` không nằm trong bản phát hành, lấy tại commit [`cbd5986`](https://github.com/caduoiduianh/SQL-INJECTION-TOOLS-Simple/tree/cbd5986). Chạy script từ gốc dự án với cùng train và val, trong thư mục chưa có CSV cùng tên. Script thử cấu hình qua tham số của bộ trích xuất. Để huấn luyện bằng cấu hình đã chốt, thêm `--tfidf compact` vào lệnh `train-xgb` hoặc `compare`. Không thêm cờ này thì chương trình dùng Base.
 
 Phiên bản Python, xgboost và scikit-learn của lần chạy: **CHƯA GHI**, chờ Cường bổ sung. Ngưỡng AB Base của lần chạy này là 0,0358, còn trên máy trưởng nhóm là 0,0348.
 

@@ -1,7 +1,7 @@
 # Checklist từng ngày
 
 > Cập nhật 31/12/2026. Đã chấm test cuối ngày 31/12. Lịch: hoàn thành **31/12/2026** (đóng băng dữ liệu + đặc trưng **28/12**) · kiểm thử và sửa lỗi **01–10/01/2027** · nghiệm thu **11–18/01/2027**.
-> Chi tiết từng việc: xem issue có số tương ứng và `docs/giao-viec/`.
+> Chi tiết từng việc: xem issue có số tương ứng.
 
 **Cách đánh dấu:** xong việc nào thì đổi `- [ ]` thành `- [x]` và ghi số PR hoặc link bình luận bên cạnh. Sửa thẳng trên GitHub (nút bút chì) hoặc qua PR. Chưa xong đúng ngày thì **không xóa dòng**, ghi thêm `→ dời sang dd/mm, lý do: ...`.
 
