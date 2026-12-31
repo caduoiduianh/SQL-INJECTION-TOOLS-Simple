@@ -1,8 +1,10 @@
 # Khung báo cáo tổng kết đề tài
 
 > **Đề tài:** Nghiên cứu và xây dựng công cụ phát hiện SQL Injection trong HTTP request bằng Machine Learning  
-> **Lưu ý:** Đây là **khung sườn (outline)**, chưa viết nội dung chi tiết. Các file số liệu trỏ tới nằm trong thư mục `results/` trên nhánh `main` (quyết định #22). Lưu ý `docs/giao-viec/*.md` đã có trên `main`.  
+> **Lưu ý:** Đây là **khung sườn (outline)**, chưa viết nội dung chi tiết. Các file số liệu trỏ tới nằm trong thư mục `results/` trên nhánh `main` (quyết định #22).  
 > **Từ 22/12/2026 dữ liệu đã đổi** (quyết định #26). Bảng cuối lấy số chạy trên dữ liệu mới. `compare_5b703f7.*`, `xgb_AB_17-12_1232.json`, `stress_v2.md` chỉ dùng để so trước và sau; xem `results/loc_srbh_6780a54.md`.
+
+> **Số chính thức từ 31/12/2026:** `results/ket_qua_cuoi_6f9ad1e.md`. Cách đọc và viết kết luận: `results/phan_tich_ket_qua_cuoi_6f9ad1e.md`. So sánh mô hình và đặc trưng: `results/so_sanh_mo_hinh_e50918d.md`. Chỗ nào bên dưới trỏ tới file cũ hơn thì ưu tiên ba file này.
 
 ---
 
@@ -14,7 +16,7 @@
   - Phạm vi đề tài: phân loại nhị phân (0 = bình thường, 1 = có dấu hiệu SQLi); **chỉ xử lý SQL Injection** (loại bỏ XSS và các kiểu tấn công khác); chỉ phân tích đường dẫn, tham số, body và giá trị Cookie.
   - Tiêu chí đánh giá MVP đã chốt: `Recall ≥ 95%`, `F1 ≥ 0,95`, `FPR ≤ 2%` trên tập test giữ riêng.
 - **Số liệu / bảng / hình cần có:**
-  - Bảng đối chiếu mục tiêu a–d & sản phẩm (1)–(2) với các phần của hệ thống (tham chiếu `README.md`, `docs/TASKS.md`).
+  - Bảng đối chiếu mục tiêu a–d & sản phẩm (1)–(2) với các phần của hệ thống (tham chiếu `README.md`).
   - Sơ đồ kiến trúc tổng quan pipeline (thu thập/làm sạch → trích xuất đặc trưng → huấn luyện/chọn ngưỡng → giao diện cảnh báo).
 
 ---
@@ -41,7 +43,7 @@
   - Quy trình làm sạch và chống rò rỉ dữ liệu (`sqlidata`): xóa dấu vân tay nguồn (Host, User-Agent, session cookie), loại trùng chính xác và gần đúng bằng MinHash, chia 60/20/20 theo cụm (`group_id`).
   - Kiểm định chất lượng dữ liệu (`sqlidata.audit`): kiểm tra rò rỉ cụm, tương quan nguồn–nhãn (`source-only AUC`), và tương quan khuôn request (`meta-only AUC`).
 - **Số liệu / bảng / hình cần có:**
-  - Bảng thống kê số lượng mẫu theo từng nguồn trước/sau loại trùng, tỷ lệ nhãn và kích thước `train / val / test` (lấy từ `data/processed/manifest.json` và `results/compare_5b703f7.log`).
+  - Bảng thống kê số lượng mẫu theo từng nguồn trước/sau loại trùng, tỷ lệ nhãn và kích thước `train / val / test` (lấy từ `data/processed/manifest.json`).
   - Kết quả kiểm tra rò rỉ `sqlidata.audit` và phân tích chất lượng/xung đột nhãn (tham chiếu `docs/du-lieu/data_card.md`, `docs/du-lieu/R1-DATA-02.md`, `docs/du-lieu/R1-DATA-03A.md`).
   - Đối chiếu tập `external` mới và cũ sau khi sửa đọc đệ quy và lọc cú pháp SQL (lấy từ `results/external_moi_vs_cu.md`).
   - Biểu đồ phân bố nhãn theo nguồn và kích thước cụm sau MinHash.
@@ -71,7 +73,7 @@
   - Phân tích kết quả tách theo từng nguồn (`test:csic2010`, `test:httpparams`, `test:srbh2020`, `test:hardneg`), tập ngoài (`external`) và tập vàng (300 mẫu gán tay, issue #7) để tránh ảo giác điểm cao trên CSIC 2010.
   - Kết luận lựa chọn mô hình cuối: mô hình được chọn theo kết luận issue #11, ngưỡng chọn trên validation và đối chiếu với tiêu chí MVP.
 - **Số liệu / bảng / hình cần có:**
-  - Bảng so sánh 5 mô hình × 3 cấu hình (`A`, `B`, `AB`) trên `test`, các `test:<nguồn>` và `external` (lấy từ `results/compare_5b703f7.csv` và `results/compare_5b703f7.log`).
+  - Bảng so sánh 5 mô hình × 3 cấu hình (`A`, `B`, `AB`) trên `test`, các `test:<nguồn>` và `external` (lấy từ `results/compare_5b703f7.csv`).
   - Bảng kết quả trên tập vàng (300 mẫu gán tay, issue #7) (nguồn: file Linh tạo ở #11).
   - Kết quả mô hình cuối cùng của mô hình được chọn theo kết luận issue #11 (lấy từ file Linh tạo ở #11 và `results/xgb_AB_17-12_1232.json`).
   - Biểu đồ ROC / PR-AUC và biểu đồ so sánh `Recall` & `FPR` giữa các thuật toán theo từng nguồn.
@@ -100,7 +102,7 @@
 - **Số liệu / bảng / hình cần có:**
   - Bảng so sánh kết quả `external` trước và sau khi bổ sung dữ liệu (lấy từ `results/compare_cu_17-12_1114.csv`, `results/compare_5b703f7.csv` và `results/external_moi_vs_cu.md`).
   - Bảng kết quả trên tập vàng (300 mẫu gán tay, issue #7) (nguồn: file Linh tạo ở #11).
-  - Bảng tổng hợp `stress_v1` và `stress_v2`, bảng so sánh `v1 vs v2` (có/không gồm `ma_sql_hop_le`, theo `nhom_payload`, `vi_tri`, `ma_hoa`, `tien_to`, và FPR từng nhóm nhãn 0) (lấy từ `results/stress_v1.md`, `results/stress_v2.md` và `results/stress_v2_check.md`).
+  - Bảng tổng hợp `stress_v1` và `stress_v2`, bảng so sánh `v1 vs v2` (có/không gồm `ma_sql_hop_le`, theo `nhom_payload`, `vi_tri`, `ma_hoa`, `tien_to`, và FPR từng nhóm nhãn 0) (lấy từ `results/stress_v1.md` và `results/stress_v2.md`).
   - Bảng trích dẫn các ca bỏ sót và báo nhầm điển hình (lấy từ mục Top 20 trong `results/stress_v1.md` và `results/stress_v2.md`).
 
 ---
