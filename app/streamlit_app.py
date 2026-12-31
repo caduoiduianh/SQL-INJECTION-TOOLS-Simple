@@ -30,7 +30,7 @@ SAMPLES = {
     "Lách bằng mã hóa": "GET /search?q=1%2527%2520UN/**/ION%2520SEL/**/ECT%2520NULL-- HTTP/1.1\nHost: shop.example.com",
     "Mẫu khó": "POST /login HTTP/1.1\nHost: shop.example.com\nContent-Type: application/x-www-form-urlencoded\n\nusername=admin%27--&password=x",
 }
-HIGH = 0.75  # mức cao; sẽ định lại theo điểm số thật của mô hình  # TODO #13: chốt sau khi có mô hình cuối (#12)
+HIGH = 0.75  # mức cao (quyết định #32): trên validation 99,65% SQLi và chỉ 5/15.016 request bình thường đạt mốc này
 
 st.set_page_config(
     page_title="SQLi Detection | Security Dashboard",
@@ -541,7 +541,7 @@ with tab_file:
         c.metric("Bình thường", len(df) - warn)
         only = st.checkbox("Chỉ hiện request bị cảnh báo")
         view = df[df["Kết quả"] != "Bình thường"] if only else df
-        st.dataframe(view, use_container_width=True, hide_index=True)
-        st.download_button("Tải kết quả (CSV)", df.to_csv(index=False).encode("utf-8"),
+        st.dataframe(view, width="stretch", hide_index=True)
+        st.download_button("Tải kết quả (CSV)", df.to_csv(index=False).encode("utf-8-sig"),
                            file_name="ket_qua_sqli.csv", mime="text/csv")
         st.caption(f"Đang xem: {st.session_state.get('log_name', '')} (tối đa 500 request mỗi lần)")

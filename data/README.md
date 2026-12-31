@@ -7,7 +7,7 @@ Dữ liệu thật được dựng bằng khối dữ liệu **`sqlidata`** (mã
 | Thư mục | Nội dung | Commit lên Git? |
 |---|---|---|
 | `raw/` | File gốc tải về (CSIC 2010, SR-BH 2020, HttpParamsDataset, payload công khai) | **Không** |
-| `processed/` | `train/val/test.jsonl`, `other_attack.jsonl`, `manifest.json` do `sqlidata.build` tạo; `test_external.csv` do `sqli.data external` tạo | **Không** |
+| `processed/` | `train/val/test.jsonl`, `other_attack.jsonl`, `manifest.json` do `sqlidata.build` tạo; `test_external.csv` do `sqli.data external` tạo | Chỉ bản nén `*.jsonl.xz` và `manifest.json` |
 | `sample/` | Dữ liệu GIẢ (csv) để chạy thử code | Có (nhỏ) |
 
 Mỗi dòng JSONL là một request (schema ở `src/sqlidata/schema.py`): `raw` (request thô đã xóa dấu vân tay nguồn),

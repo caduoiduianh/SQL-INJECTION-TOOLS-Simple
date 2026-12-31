@@ -1,84 +1,134 @@
 # SQL-INJECTION-TOOLS-Simple
 
-SQL Injection detection tool using machine learning.
+Công cụ phát hiện SQL Injection trong HTTP request bằng học máy. Dán một request hoặc tải lên một file log, công cụ chấm điểm nghi ngờ, cảnh báo và tô sáng đoạn đáng ngờ.
 
-Đề tài: **Nghiên cứu và xây dựng công cụ phát hiện SQL Injection trong HTTP request bằng ML.**
-Phạm vi: **chỉ SQL Injection** (không xử lý XSS hay các lỗ hổng khác).
+Đề tài: **Nghiên cứu và xây dựng công cụ phát hiện SQL Injection trong HTTP request bằng ML.** Phạm vi chỉ gồm SQL Injection, không xử lý XSS hay lỗ hổng khác. Đây là công cụ nghiên cứu và hỗ trợ phân tích, không thay thế tường lửa ứng dụng web.
 
-## Mục tiêu MVP (phải đủ cả 4 + 2 sản phẩm)
+![Giao diện phát hiện SQL Injection](docs/anh/app_1_phat_hien_sqli.png)
 
-| | Nội dung |
-|---|---|
-| a | Xác định và trích xuất đặc trưng của HTTP request liên quan SQLi |
-| b | Mô hình ML phân loại request: bình thường / có dấu hiệu SQLi |
-| c | Thực nghiệm, so sánh, đánh giá một số thuật toán để chọn mô hình |
-| d | Công cụ thử nghiệm phát hiện và cảnh báo SQLi từ HTTP request |
-| Sản phẩm | (1) Mô hình + kết quả so sánh thuật toán. (2) Công cụ demo nhập/thu nhận request và cảnh báo |
+## Chạy công cụ
 
-Đã chốt: phân loại nhị phân; dữ liệu CSIC 2010 + SR-BH 2020 + HttpParams + mẫu bình thường khó tự sinh (khối `sqlidata`), payload công khai làm tập test nguồn khác; đặc trưng nhóm A (thủ công) + nhóm B (TF-IDF n-gram ký tự);
-XGBoost là ứng viên chính, so sánh với Logistic Regression, Linear SVM, Random Forest và baseline luật cứng;
-ngưỡng MVP: **Recall ≥ 95%, F1 ≥ 0,95, FPR ≤ 2%**; deadline **18/01/2027**.
-
-## Bắt đầu nhanh (CachyOS / Linux)
+Cần Python 3.12 trở lên. Trên Linux:
 
 ```bash
 git clone https://github.com/caduoiduianh/SQL-INJECTION-TOOLS-Simple.git
 cd SQL-INJECTION-TOOLS-Simple
 python -m venv .venv
-source .venv/bin/activate.fish        # bash/zsh: source .venv/bin/activate
-pip install -r requirements.txt ruff   # ruff: kiểm tra lỗi trình bày, CI cũng chạy
+source .venv/bin/activate              # fish: source .venv/bin/activate.fish
+pip install -r requirements-v1.txt
+```
 
-export PYTHONPATH=src                 # fish: set -x PYTHONPATH src
-ruff check src app scripts tests
-python -m pytest -q                   # phải xanh
-python scripts/make_sample_data.py    # sinh dữ liệu GIẢ để chạy thử
-python -m sqli.train compare --data data/sample
-# Khi chạy với dữ liệu thật (đã dựng data/processed theo data/README.md):
-# python -m sqli.data external --payloads data/raw/payloads --benign data/raw/benign
-# python -m sqli.train train-xgb --data data/processed --mode AB
+**Tải mô hình.** File mô hình không nằm trong mã nguồn. Tải `xgb_cuoi_96916ed.joblib` ở trang [Releases](https://github.com/caduoiduianh/SQL-INJECTION-TOOLS-Simple/releases), chép vào thư mục `models/` và đổi tên thành `xgb_sqli.joblib`. Kiểm tra mã băm rồi mở giao diện:
+
+```bash
+sha256sum models/xgb_sqli.joblib
+# phải ra c97cb31bde231428fac21952b18be678cbcdfc5b09d77ab560b3956d2517beb3
 streamlit run app/streamlit_app.py
 ```
 
-> Dữ liệu trong `data/sample/` là **dữ liệu giả**, điểm số trên đó (gần 100%) **vô nghĩa**.
-> Chỉ để kiểm tra code chạy được. Kết quả thật phải chạy trên CSIC 2010 (xem `data/README.md`).
+Trên Windows (PowerShell), kích hoạt môi trường bằng `.venv\Scripts\Activate.ps1` và kiểm tra mã băm bằng `Get-FileHash models\xgb_sqli.joblib`.
+
+Trình duyệt mở `http://localhost:8501`. Dòng đầu trang phải ghi **XGBoost (ABC compact)**, ngưỡng **8,65%**. Nếu hiện "Chế độ Baseline" thì app chưa tìm thấy file mô hình và đang dùng bộ luật cơ sở. Đặt file ở chỗ khác thì trỏ biến môi trường `SQLI_MODEL` tới file đó.
+
+File `.joblib` có thể chạy mã khi nạp, nên chỉ dùng file tải từ trang Releases của repo này và đúng mã băm ở trên.
+
+### Cách dùng
+- **Một request:** chọn mẫu có sẵn hoặc dán HTTP request. Kết quả gồm điểm nghi ngờ, mức cảnh báo và các dấu hiệu tìm thấy.
+- **File log:** tải file `.txt`, `.log` hoặc `.csv`, tối đa 500 request mỗi lần, lọc request bị cảnh báo và tải kết quả CSV.
+- **Ngưỡng:** mặc định 8,65%. Hạ xuống thì bắt được nhiều hơn nhưng báo nhầm nhiều hơn. Điểm từ 75% trở lên được xếp mức "cao".
+
+## Kết quả
+
+Mục tiêu đặt ra: Recall ≥ 95%, F1 ≥ 0,95, FPR ≤ 2% trên tập test giữ riêng.
+
+| Tập | Recall | F1 | FPR | Ghi chú |
+|---|---:|---:|---:|---|
+| **Test** | chưa chấm | chưa chấm | chưa chấm | Kết quả chính thức, chỉ chấm một lần |
+| Validation | 99,84% | 99,54% | 0,56% | 25.893 request. Dùng để chọn mô hình và ngưỡng, nên không phải kết quả cuối |
+| Stress, nửa để dành | 95,56% | | 2,27% | Request sinh theo khuôn khó hơn. FPR không tính nhóm câu SQL hợp lệ |
+
+Trên validation, bộ luật cơ sở không dùng học máy chỉ bắt được 62,41% số SQLi. Nhóm so sánh Logistic Regression, Linear SVM, Random Forest và XGBoost trên 5 seed:
+
+![So sánh bốn mô hình](results/bieu_do_mo_hinh_e50918d.png)
+
+Chi tiết và lý do chọn XGBoost: [so_sanh_mo_hinh_e50918d.md](results/so_sanh_mo_hinh_e50918d.md). Mọi file kết quả: [results/README.md](results/README.md).
+
+## Cách hoạt động
+
+1. **Tiền xử lý:** tách đường dẫn, tham số, body và giá trị cookie, rồi giải mã URL nhiều lớp.
+2. **Trích đặc trưng**, gồm ba nhóm:
+   - **A:** đếm dấu hiệu thủ công như dấu nháy, từ khóa SQL, chú thích.
+   - **B:** TF-IDF trên cụm 2–5 ký tự.
+   - **C:** đổi mỗi từ thành loại (từ khóa, số, chữ, ký hiệu) rồi lấy TF-IDF trên cụm 2–3 loại liền nhau.
+3. **Phân loại** bằng XGBoost, huấn luyện thêm 12.000 mẫu bổ sung ở cookie, JSON, đường dẫn và form.
+4. **Cảnh báo** khi điểm vượt ngưỡng. Ngưỡng được chọn trên validation, giữ FPR ≤ 2% ở từng nguồn dữ liệu.
+
+Dữ liệu gồm CSIC 2010, SR-BH 2020, HttpParams và mẫu tự sinh: 78.059 request huấn luyện, 25.893 validation, 25.932 test. Xem [data card](docs/du-lieu/data_card.md) và [mô tả đặc trưng](docs/dac-trung.md).
+
+## Giới hạn đã biết
+
+- **Câu SQL hợp lệ do người dùng gửi**, như bài tập hay câu hỏi về SQL, dễ bị báo nhầm vì nội dung giống hệt tấn công.
+- **Mật khẩu nhiều ký hiệu**, ví dụ `P@ss!'23#`, có thể bị báo nhầm ở mức trung bình.
+- **Tên có dấu nháy** thường được nhận đúng, nhưng vẫn báo nhầm khoảng 4,4% trên nửa stress để dành.
+- **Chỉ kiểm tra đường dẫn, tham số, body và cookie.** SQLi trong header khác như User-Agent, Referer không được phát hiện.
+- **Nhãn SR-BH có nhiễu:** khoảng 12% mẫu nhãn SQLi của nguồn này trong test trông như loại tấn công khác. Đây là số đếm bằng biểu thức chính quy.
+- Điểm nghi ngờ không phải xác suất tấn công thực tế.
+
+## Huấn luyện lại
+
+```bash
+export PYTHONPATH=src                  # fish: set -gx PYTHONPATH src
+xz -dk data/processed/train.jsonl.xz data/processed/val.jsonl.xz data/processed/test.jsonl.xz
+python -m sqli.train train-xgb --mode ABC --tfidf compact --bo-sung --chi-val --out models/xgb_moi.joblib
+```
+
+Giữ `--chi-val` để lệnh chỉ chấm validation. Tập test chỉ được chấm một lần cho cả dự án, bằng `scripts/cham_cuoi.py`. Muốn dựng lại dữ liệu từ nguồn gốc, xem [data/README.md](data/README.md).
+
+Kiểm tra mã nguồn:
+
+```bash
+pip install ruff
+ruff check src app scripts tests
+python -m pytest -q
+```
 
 ## Cấu trúc
 
 ```
-src/sqlidata/    khối dữ liệu: đọc nguồn, gán nhãn, xóa dấu vân tay, loại trùng, chia 60/20/20 theo cụm
-src/sqli/        mã nguồn chính
-  patterns.py      mẫu regex SQLi dùng chung
-  preprocess.py    tách request, giải mã URL nhiều lớp, chuẩn hóa
-  data.py          đọc dữ liệu đã dựng (jsonl), tạo tập test nguồn khác
-  features.py      đặc trưng nhóm A + nhóm B (TF-IDF)
-  baseline.py      baseline luật cứng
-  models.py        XGBoost, Logistic Regression, Linear SVM, Random Forest
-  evaluate.py      Recall, F1, FPR, ROC-AUC, PR-AUC; ngưỡng chọn trên validation
-  train.py         lệnh compare / train-xgb
-  explain.py       dấu hiệu + tô sáng đoạn đáng ngờ cho giao diện
-  model_io.py      lưu / nạp mô hình
-app/streamlit_app.py   giao diện demo
-scripts/               sinh dữ liệu giả, chấm bộ stress (cham_stress.py)
+app/streamlit_app.py   giao diện
+src/sqli/              tiền xử lý, đặc trưng, mô hình, đánh giá
+  preprocess.py          tách và giải mã request
+  features.py            đặc trưng nhóm A, B và ghép các nhóm
+  tokens.py              đặc trưng nhóm C
+  bo_sung.py             mẫu huấn luyện bổ sung
+  baseline.py            bộ luật cơ sở
+  models.py, train.py    bốn thuật toán, lệnh compare và train-xgb
+  evaluate.py            chỉ số và cách chọn ngưỡng
+  explain.py             dấu hiệu và đoạn tô sáng cho giao diện
+  model_io.py            lưu và nạp mô hình
+src/sqlidata/          dựng dữ liệu: đọc nguồn, gán nhãn, loại trùng, chia tập
+scripts/
+  cham_cuoi.py           chấm mô hình cuối
+  cham_stress.py         chấm bộ stress 100.000 request
+  tap_vang.py            gán nhãn tay và so hai người gán
+  ve_so_sanh.py          vẽ biểu đồ so sánh
 tests/                 kiểm thử
-data/                  raw/ (không commit), processed/ (*.jsonl.xz đã nén), external/, stress/, sample/ (giả); đọc data/README.md
-docs/du-lieu/          data card, quy tắc gán nhãn, báo cáo dữ liệu của R1
-docs/giao-viec/        hướng dẫn chi tiết việc của từng người
-docs/                  TASKS.md (việc cần làm), WORKFLOW.md
-results/               kết quả thực nghiệm dùng chung; đọc results/README.md
+data/                  dữ liệu đã nén, tập external và stress
+docs/                  tài liệu, checklist, hướng dẫn từng người
+results/               kết quả thực nghiệm
 ```
 
-## Đọc gì trước?
-1. `docs/TASKS.md`: việc của từng mảng, đã có gì và còn thiếu gì.
-2. `CONTRIBUTING.md`: quy trình issue → nhánh → commit ký số → PR → CI → review → merge.
+## Nhóm thực hiện
 
-## Giới hạn đã biết (MVP)
+| Thành viên | Phụ trách |
+|---|---|
+| [caduoiduianh](https://github.com/caduoiduianh) (trưởng nhóm) | Mô hình cuối, tích hợp, kiểm thử |
+| [ChauuLognn](https://github.com/ChauuLognn) | Dữ liệu, quy tắc gán nhãn, tập vàng |
+| [luogcuog](https://github.com/luogcuog) | Đặc trưng, giao diện |
+| [Ma1Linh](https://github.com/Ma1Linh) | So sánh thuật toán, chọn ngưỡng |
 
-- **Code SQL hợp lệ do người dùng gửi** (hỏi bài, nộp bài tập SQL, bài viết bàn về SQLi) dễ bị báo nhầm: nội dung giống hệt SQLi,
-  chỉ khác ngữ cảnh mà mô hình không thấy. Báo cáo tách riêng. Xem `docs/du-lieu/quy_tac_gan_nhan.md` mục 3.
-- **Chỉ soi đường dẫn, tham số, body và giá trị Cookie.** SQLi trong header khác (User-Agent, Referer...) không được phát hiện.
+Muốn đóng góp, đọc [CONTRIBUTING.md](CONTRIBUTING.md). Lịch sử thay đổi ở [CHANGELOG.md](CHANGELOG.md). Báo lỗ hổng theo [SECURITY.md](SECURITY.md).
 
 ## Giấy phép
 
-Mã nguồn phát hành theo giấy phép **MIT**, xem file [`LICENSE`](LICENSE).
-Giấy phép này **chỉ áp dụng cho mã nguồn**. Dữ liệu bên ngoài (CSIC 2010, các danh sách payload công khai)
-tuân theo giấy phép của nguồn gốc, không đưa lên repo; xem `data/README.md`.
+Mã nguồn theo giấy phép **MIT**, xem [LICENSE](LICENSE). Giấy phép này chỉ áp dụng cho mã nguồn. Dữ liệu theo điều khoản của từng nguồn, xem [data/README.md](data/README.md). Dữ liệu gốc không đưa lên repo, bản đã xử lý và nén nằm trong `data/processed/`.
