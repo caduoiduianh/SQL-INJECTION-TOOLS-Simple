@@ -1,6 +1,6 @@
 # Checklist từng ngày
 
-> Cập nhật 31/12/2026. Chấm test cuối và phát hành v1.0.0 dời sang 02/01/2027 để chờ chốt tập vàng. Lịch: hoàn thành **31/12/2026** (đóng băng dữ liệu + đặc trưng **28/12**) · kiểm thử và sửa lỗi **01–10/01/2027** · nghiệm thu **11–18/01/2027**.
+> Cập nhật 31/12/2026. Đã chấm test cuối ngày 31/12. Lịch: hoàn thành **31/12/2026** (đóng băng dữ liệu + đặc trưng **28/12**) · kiểm thử và sửa lỗi **01–10/01/2027** · nghiệm thu **11–18/01/2027**.
 > Chi tiết từng việc: xem issue có số tương ứng và `docs/giao-viec/`.
 
 **Cách đánh dấu:** xong việc nào thì đổi `- [ ]` thành `- [x]` và ghi số PR hoặc link bình luận bên cạnh. Sửa thẳng trên GitHub (nút bút chì) hoặc qua PR. Chưa xong đúng ngày thì **không xóa dòng**, ghi thêm `→ dời sang dd/mm, lý do: ...`.
@@ -70,7 +70,7 @@
 - [ ] **Duy Anh** · Review và merge #7, #11 → #11 xong, #7 chờ chốt
 
 ### Thứ Năm 31/12: HOÀN THÀNH
-- [ ] **Duy Anh** · #12: mô hình cuối đã huấn luyện 30/12 (`xgb_cuoi_96916ed`), chấm cuối một lần → dời sang 02/01, lý do: chờ chốt tập vàng
+- [x] **Duy Anh** · #12: mô hình cuối huấn luyện 30/12 (`xgb_cuoi_96916ed`), chấm cuối một lần 31/12: recall 99,75%, F1 0,9914, FPR 1,08% (`results/ket_qua_cuoi_6f9ad1e.md`)
 - [x] **Duy Anh** · #12: chạy app với mô hình cuối, chốt mức "cao" ở 75%, kiểm tra các chức năng, chụp ảnh (31/12)
 - [ ] **Cả nhóm** · Từ đây không thêm tính năng mới
 
@@ -78,7 +78,7 @@
 
 ## Giai đoạn 2: Kiểm thử và sửa lỗi 01/01 – 10/01
 
-- [ ] **02/01 · Duy Anh** · Chấm cuối một lần, điền số vào `README.md`, phát hành v1.0.0 kèm file mô hình
+- [ ] **Duy Anh** · Phát hành v1.0.0 kèm file mô hình, rồi thử tải về và chạy trên máy sạch
 - [ ] **01–03/01 · Duy Anh** · #14: cài đặt và chạy lại từ đầu trên máy sạch, ghi `results/fresh_setup_<mã commit>.md`
 - [ ] **01–03/01 · Cả nhóm** · Mỗi người chạy lại phần của mình trên `main` mới nhất, báo lỗi bằng issue
 - [ ] **04/01 · Cả nhóm** · Sửa hết lỗi đã báo (mỗi lỗi một PR)
