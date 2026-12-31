@@ -14,7 +14,33 @@ Dán một HTTP request hoặc tải lên một file log. Công cụ cho biết 
 
 ![Giao diện phát hiện SQL Injection](docs/anh/app_1_phat_hien_sqli.png)
 
-**Xem nhanh:** [Có gì](#có-gì) · [Ví dụ](#ví-dụ) · [Kết quả](#kết-quả) · [Chạy công cụ](#chạy-công-cụ) · [Cách hoạt động](#cách-hoạt-động) · [Giới hạn](#giới-hạn) · [Quyền riêng tư](#quyền-riêng-tư) · [Trong repo](#trong-repo) · [Nhóm](#nhóm-thực-hiện) · [Trích dẫn](#trích-dẫn)
+**Xem nhanh:** [Bài toán](#bài-toán-nghiên-cứu) · [Có gì](#có-gì) · [Ví dụ](#ví-dụ) · [Kết quả](#kết-quả) · [Chạy công cụ](#chạy-công-cụ) · [Cách hoạt động](#cách-hoạt-động) · [Giới hạn](#giới-hạn) · [Quyền riêng tư](#quyền-riêng-tư) · [Trong repo](#trong-repo) · [Nhóm](#nhóm-thực-hiện) · [Trích dẫn](#trích-dẫn)
+
+## Bài toán nghiên cứu
+
+Đề tài: **Nghiên cứu và xây dựng công cụ phát hiện SQL Injection trong HTTP request bằng ML.**
+
+**Vấn đề từ đâu.** Nhiều website ghép thẳng dữ liệu người dùng gửi lên vào câu lệnh SQL. Kẻ tấn công lợi dụng chỗ đó để chèn thêm lệnh, từ đó đăng nhập trái phép, đọc trộm hoặc xóa dữ liệu. Đây là SQL Injection, thuộc nhóm lỗi Injection trong [OWASP Top 10](https://owasp.org/www-project-top-ten/). Dấu vết của nó nằm ngay trong HTTP request: đường dẫn, tham số, body và cookie.
+
+**Vì sao khó phát hiện.** Cách quen thuộc là viết sẵn luật để tìm các mẫu như `OR 1=1` hay `UNION SELECT`. Cách này gặp hai khó khăn:
+
+- **Dễ bỏ sót:** kẻ tấn công mã hóa nhiều lớp, chèn chú thích vào giữa từ khóa hoặc đổi cách viết. Bộ luật cơ sở của nhóm chỉ bắt được 62,41% số SQLi trên tập validation.
+- **Dễ báo nhầm khi nới luật:** tên `O'Brien`, câu tìm kiếm có chữ "select" hay mật khẩu nhiều ký hiệu trông cũng giống tấn công. Nới luật tới mức FPR 2%, bộ luật vẫn chỉ bắt được 73,72%.
+
+**Cách giải quyết.** Thay vì viết luật bằng tay, nhóm cho mô hình học từ 78.059 request đã gán nhãn:
+
+| Khó khăn | Biện pháp |
+|---|---|
+| Tấn công bị mã hóa, đổi cách viết | Giải mã nhiều lớp, rồi học cả cụm ký tự lẫn thứ tự loại từ thay vì tìm mẫu cố định |
+| Báo nhầm dữ liệu bình thường trông giống tấn công | Thêm mẫu bình thường khó khi huấn luyện, chọn ngưỡng giữ FPR ≤ 2% ở từng nguồn |
+| Chưa biết thuật toán nào hợp | So sánh 4 thuật toán × 4 nhóm đặc trưng trên 5 seed |
+| Kết quả đẹp nhưng có thể không đáng tin | Giữ riêng tập test chấm một lần, thử thêm nguồn dữ liệu lạ, 100.000 request khó và 300 mẫu gán tay |
+
+**Rút ra được gì.**
+
+1. Học máy vượt xa bộ luật cơ sở của nhóm: trên cùng tập validation, mô hình bắt được **99,84%** với FPR 0,56%.
+2. Chỉ đếm dấu hiệu là chưa đủ (91,32%). Thêm cụm ký tự và thứ tự loại từ đưa recall lên **99,82%**, trung bình 5 seed.
+3. Chất lượng nhãn quyết định giới hạn của mô hình. Kiểm tra bằng tay cho thấy một nguồn dữ liệu công khai gán nhãn SQLi quá rộng, khiến mô hình xếp cả tấn công loại khác vào SQLi.
 
 ## Có gì
 
@@ -278,8 +304,6 @@ HTTP request thật thường chứa mật khẩu, cookie phiên và thông tin 
 | [`tests/`](tests) | Kiểm thử tự động |
 
 ## Nhóm thực hiện
-
-Đề tài: **Nghiên cứu và xây dựng công cụ phát hiện SQL Injection trong HTTP request bằng ML.**
 
 | Thành viên | Phụ trách |
 |---|---|
