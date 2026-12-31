@@ -43,9 +43,13 @@ Mục tiêu đặt ra: Recall ≥ 95%, F1 ≥ 0,95, FPR ≤ 2% trên tập test 
 
 | Tập | Recall | F1 | FPR | Ghi chú |
 |---|---:|---:|---:|---|
-| **Test** | chưa chấm | chưa chấm | chưa chấm | Kết quả chính thức, chỉ chấm một lần |
+| **Test** | **99,75%** | **99,14%** | **1,08%** | Kết quả chính thức, 25.932 request, chỉ chấm một lần (31/12/2026) |
+| External | 97,34% | 98,65% | 0% | 3.538 request từ nguồn không dùng để huấn luyện |
+| Tập vàng | 100% | 88,02% | 30,28% | 300 mẫu khó, hai người gán tay (kappa 0,739), 52 mẫu lệch do AI [phân xử](results/tap_vang_phan_xu.md) |
 | Validation | 99,84% | 99,54% | 0,56% | 25.893 request. Dùng để chọn mô hình và ngưỡng, nên không phải kết quả cuối |
 | Stress, nửa để dành | 95,56% | | 2,27% | Request sinh theo khuôn khó hơn. FPR không tính nhóm câu SQL hợp lệ |
+
+**Mô hình đạt cả ba mục tiêu trên test, nhưng con số này dựa vào nhãn của nguồn dữ liệu.** Trên tập vàng, 42 trong 43 lượt báo nhầm nằm ở nguồn SR-BH, đúng bằng số request mà nguồn ghi là SQLi còn tập vàng ghi là tấn công khác hoặc nhiễu máy quét. Nói cách khác, mô hình hay xếp nhầm tấn công khác vào SQLi. Phân tích đầy đủ: [phan_tich_ket_qua_cuoi_6f9ad1e.md](results/phan_tich_ket_qua_cuoi_6f9ad1e.md).
 
 Trên validation, bộ luật cơ sở không dùng học máy chỉ bắt được 62,41% số SQLi. Nhóm so sánh Logistic Regression, Linear SVM, Random Forest và XGBoost trên 5 seed:
 
@@ -67,11 +71,12 @@ Dữ liệu gồm CSIC 2010, SR-BH 2020, HttpParams và mẫu tự sinh: 78.059 
 
 ## Giới hạn đã biết
 
+- **Tấn công không phải SQLi** như ShellShock, SSI, chèn mã PHP thường bị xếp thành SQLi. Hãy coi cảnh báo là dấu hiệu cần kiểm tra, không phải kết luận về loại tấn công.
 - **Câu SQL hợp lệ do người dùng gửi**, như bài tập hay câu hỏi về SQL, dễ bị báo nhầm vì nội dung giống hệt tấn công.
 - **Mật khẩu nhiều ký hiệu**, ví dụ `P@ss!'23#`, có thể bị báo nhầm ở mức trung bình.
 - **Tên có dấu nháy** thường được nhận đúng, nhưng vẫn báo nhầm khoảng 4,4% trên nửa stress để dành.
 - **Chỉ kiểm tra đường dẫn, tham số, body và cookie.** SQLi trong header khác như User-Agent, Referer không được phát hiện.
-- **Nhãn SR-BH có nhiễu:** khoảng 12% mẫu nhãn SQLi của nguồn này trong test trông như loại tấn công khác. Đây là số đếm bằng biểu thức chính quy.
+- **Nhãn SR-BH có nhiễu:** khoảng 12% mẫu nhãn SQLi của nguồn này trong test trông như loại tấn công khác. Đây là số đếm bằng biểu thức chính quy. Nếu coi chúng không phải SQLi thì FPR trên test là 6,75%.
 - Điểm nghi ngờ không phải xác suất tấn công thực tế.
 
 ## Huấn luyện lại

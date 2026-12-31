@@ -6,6 +6,8 @@ Quy tắc (quyết định #22): mỗi lần chạy lại thì **thêm file mớ
 
 | File | Nội dung | Trạng thái |
 |---|---|---|
+| [ket_qua_cuoi_6f9ad1e.md](ket_qua_cuoi_6f9ad1e.md), `.csv` | #12 · **Chấm cuối một lần** mô hình v1.0.0 trên test, external, tập vàng, stress (31/12) | **Số chính thức**. Không chấm lại |
+| [phan_tich_ket_qua_cuoi_6f9ad1e.md](phan_tich_ket_qua_cuoi_6f9ad1e.md) | #12 · Đọc kết quả, điểm yếu, cách viết kết luận | **Dùng** cho phần 7, 8 của báo cáo |
 | [loc_srbh_6780a54.md](loc_srbh_6780a54.md) | #6 · Hai đợt kiểm tay, lọc hẹp SR-BH, chấm chéo XGBoost AB trên test cũ/mới, external và stress | FPR mới trên test mới 2,238%, chưa đạt 2% |
 | `thu_nhom_c_chot_025daeb.csv` | #9 · AB và ABC + bổ sung trên nửa stress **để dành**, chấm một lần (25/12) | **Dùng**. Recall 89,8% → 95,6%, FPR 2,06% → 2,27% |
 | `thu_nhom_c_025daeb.csv` | #9 · 4 phương án trên validation và nửa stress để xem (25/12) | **Dùng** để giải thích cách chọn |

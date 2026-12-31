@@ -4,7 +4,10 @@ Ghi theo mẫu Keep a Changelog, mục mới nhất ở trên. Phiên bản theo
 
 ## [Unreleased]
 
-## [1.0.0] - CHƯA PHÁT HÀNH
+## [1.0.0] - 2026-12-31
+
+Kết quả test, chấm một lần: Recall 99,75%, F1 0,9914, FPR 1,08% (`results/ket_qua_cuoi_6f9ad1e.md`).
+
 ### Added
 - Nhóm đặc trưng C (loại từ nối 2–3) và 12.000 mẫu bổ sung ở cookie, JSON, đường dẫn, form. Cấu hình cuối: XGBoost ABC Compact kèm mẫu bổ sung, seed 42 (quyết định #27, #30).
 - Chọn ngưỡng theo từng nguồn trên validation, FPR ≤ 2% ở mỗi nguồn (#10).
