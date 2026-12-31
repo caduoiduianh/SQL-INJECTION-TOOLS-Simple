@@ -1,6 +1,6 @@
 # Tập vàng gán nhãn thủ công (#7)
 
-**Quy mô: 300 mẫu, gán chéo 100 mẫu** (quyết định #28, 27/12/2026). Kế hoạch ban đầu là 600 và 150; nhóm dùng phương án dự phòng đã ghi trong `docs/giao-viec/00_Ke_hoach_tong.md` vì thiếu thời gian. Báo cáo phải nêu rõ điều này.
+**Quy mô: 300 mẫu, gán chéo 100 mẫu** (quyết định #28, 27/12/2026). Kế hoạch ban đầu là 600 và 150; nhóm dùng phương án dự phòng vì thiếu thời gian. Báo cáo phải nêu rõ điều này.
 
 ## Cách lấy mẫu
 

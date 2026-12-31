@@ -32,6 +32,9 @@ Kết quả test, chấm một lần: Recall 99,75%, F1 0,9914, FPR 1,08% (`resu
 - Bỏ lệnh `sqli.data prepare` (70/15/15); `load_split` đọc jsonl. Phân tích thêm giá trị Cookie.
 - Luật gán nhãn CSIC bắt `'OR'a='a`; cú dò `'INJECTED_PARAM` tính là SQLi.
 
+### Removed
+- Script thử nghiệm một lần, mã V1/V2 của #9, bản phân công cũ và file kết quả trùng. Xem lại tại commit `58c7b32`.
+
 ### Fixed
 - `compare` nhiều seed không còn huấn luyện lặp lại theo số tập chấm.
 - File CSV tải từ giao diện hiện đúng tiếng Việt khi mở bằng Excel.

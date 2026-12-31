@@ -9,7 +9,7 @@ Mọi thay đổi đi đúng một đường:
 3. **Một pull request làm một việc.** Không gộp sửa lỗi với tính năng mới, không kèm file không liên quan.
 4. **Chỉ merge khi CI xanh** và có ít nhất một người khác duyệt.
 5. **Commit phải ký số** và ghi mã việc ở dòng cuối (`Refs: #<số issue>`).
-6. **Không bao giờ đưa bí mật lên GitHub:** `.env`, mật khẩu, token, khóa API. Với dự án này còn có: **dữ liệu thật** (`data/raw`, `data/processed`, `data/external`) và **file mô hình** (`*.joblib`).
+6. **Không bao giờ đưa bí mật lên GitHub:** `.env`, mật khẩu, token, khóa API. Với dự án này còn có: **dữ liệu gốc** (`data/raw`), file `data/processed/*.jsonl` chưa nén và **file mô hình** (`*.joblib`).
 7. **Ghi, xóa hay gửi gì ra ngoài thì hỏi trước.** Áp dụng cho cả người và trợ lý AI.
 
 ```
@@ -111,7 +111,7 @@ Quy tắc:
 - Cố giữ dưới khoảng 400 dòng thay đổi. Chưa xong mà muốn người khác xem sớm thì mở **Draft PR**.
 - Người mở PR gán ít nhất 1 reviewer và trả lời mọi bình luận.
 - Reviewer xem trong 24 giờ làm việc.
-- **Cách merge: Squash and merge** (mỗi PR thành đúng một commit trên `main`).
+- **Cách merge: Squash and merge** (mỗi PR thành đúng một commit trên `main`). Riêng PR dọn dẹp nhiều thư mục thì dùng **Create a merge commit** để giữ từng commit.
 
 Điều kiện merge:
 - [ ] CI xanh (lint + test)
@@ -130,3 +130,6 @@ python -m pytest -q
 - Ngưỡng chọn trên **validation**, không bao giờ chỉnh bằng **test**.
 - Ghi số liệu thật vào PR (Recall, F1, FPR, ROC-AUC, Recall tại FPR ≤ 2%), kèm lệnh đã chạy. Không bịa số liệu.
 - Quyết định quan trọng ghi vào mô tả issue hoặc PR liên quan.
+- Kết quả trong `results/` đặt tên có mã commit, không ghi đè file cũ.
+- `src/sqli/patterns.py` là nguồn mẫu regex dùng chung: sửa ở đây ảnh hưởng baseline, đặc trưng, bộ lọc nhãn và giao diện.
+- Test đã chấm ngày 31/12/2026. Không chấm lại để chọn mô hình hay ngưỡng.

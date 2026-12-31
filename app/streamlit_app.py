@@ -5,7 +5,7 @@ Chạy:  streamlit run app/streamlit_app.py
 Chức năng bắt buộc của MVP (đã chốt): dán request, tải file log, mẫu có sẵn,
 kết quả cảnh báo (nhãn, % nghi ngờ, mức, đoạn đáng ngờ, dấu hiệu), thanh chỉnh ngưỡng.
 Nếu chưa có models/xgb_sqli.joblib, app dùng baseline luật và hiện cảnh báo rõ ràng.
-Bản demo giao diện đã duyệt: xem docs/TASKS.md (mảng 4).
+Cách cài đặt và tải mô hình: xem README.md.
 """
 import sys
 from io import StringIO

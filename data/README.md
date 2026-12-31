@@ -8,6 +8,8 @@ Dữ liệu thật được dựng bằng khối dữ liệu **`sqlidata`** (mã
 |---|---|---|
 | `raw/` | File gốc tải về (CSIC 2010, SR-BH 2020, HttpParamsDataset, payload công khai) | **Không** |
 | `processed/` | `train/val/test.jsonl`, `other_attack.jsonl`, `manifest.json` do `sqlidata.build` tạo; `test_external.csv` do `sqli.data external` tạo | Chỉ bản nén `*.jsonl.xz` và `manifest.json` |
+| `external/` | `test_external.csv`: tập test từ nguồn không dùng để huấn luyện | Có |
+| `stress/` | `bo_100k_v2.csv`: 100.000 request sinh theo khuôn khó | Có |
 | `sample/` | Dữ liệu GIẢ (csv) để chạy thử code | Có (nhỏ) |
 
 Mỗi dòng JSONL là một request (schema ở `src/sqlidata/schema.py`): `raw` (request thô đã xóa dấu vân tay nguồn),
@@ -26,7 +28,7 @@ Riêng SR-BH có nhãn nguồn `000-Normal`, nhãn 0 được hiểu là “khô
 | Payload công khai | SecLists (`Fuzzing/Databases/SQLi/`), PayloadsAllTheThings (`SQL Injection/Intruder/`) | `data/raw/payloads/{seclists,payloadsallthethings}/` | Chỉ dùng làm **tập test nguồn khác** (nhãn 1, bỏ `NoSQL.txt`) |
 | Benign công khai | SecLists (`Usernames/`, `Discovery/Web-Content/`, không lấy `Fuzzing/`, `Passwords/`, SQL/XSS/inject) | `data/raw/benign/seclists/` | Nhãn 0 cho tập test nguồn khác (lấy mẫu cân bằng với nhãn 1) |
 
-**Việc phải làm khi tải:** đọc điều khoản sử dụng của từng nguồn, ghi link và giấy phép vào bảng dưới.
+Link và giấy phép của từng nguồn:
 
 | Nguồn | Link | Giấy phép / điều khoản |
 |---|---|---|
