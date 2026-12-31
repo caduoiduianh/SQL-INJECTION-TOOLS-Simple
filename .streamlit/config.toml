@@ -1,0 +1,7 @@
+[server]
+# Chỉ máy này mở được giao diện. Muốn cho máy khác trong mạng truy cập thì đổi thành "0.0.0.0".
+address = "localhost"
+
+[browser]
+# Không gửi thống kê sử dụng về Streamlit.
+gatherUsageStats = false
