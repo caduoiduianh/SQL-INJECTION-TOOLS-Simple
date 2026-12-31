@@ -1,10 +1,10 @@
 # Công cụ phát hiện SQL Injection bằng học máy
 
 [![CI](https://github.com/caduoiduianh/SQL-INJECTION-TOOLS-Simple/actions/workflows/ci.yml/badge.svg)](https://github.com/caduoiduianh/SQL-INJECTION-TOOLS-Simple/actions/workflows/ci.yml)
-[![Bản phát hành](https://img.shields.io/github/v/release/caduoiduianh/SQL-INJECTION-TOOLS-Simple?label=b%E1%BA%A3n%20ph%C3%A1t%20h%C3%A0nh)](https://github.com/caduoiduianh/SQL-INJECTION-TOOLS-Simple/releases)
+[![Release](https://img.shields.io/github/v/release/caduoiduianh/SQL-INJECTION-TOOLS-Simple?label=release)](https://github.com/caduoiduianh/SQL-INJECTION-TOOLS-Simple/releases)
 ![Python 3.12+](https://img.shields.io/badge/python-3.12%2B-blue)
 [![MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
-![Trạng thái: công cụ nghiên cứu](https://img.shields.io/badge/tr%E1%BA%A1ng%20th%C3%A1i-c%C3%B4ng%20c%E1%BB%A5%20nghi%C3%AAn%20c%E1%BB%A9u-orange)
+![Status: research tool](https://img.shields.io/badge/status-research%20tool-orange)
 
 Dán một HTTP request hoặc tải lên một file log. Công cụ cho biết request nào có dấu hiệu SQL Injection, mức độ nghi ngờ và đoạn nào đáng ngờ.
 
