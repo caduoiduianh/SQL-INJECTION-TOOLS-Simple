@@ -78,7 +78,7 @@
 
 ## Giai đoạn 2: Kiểm thử và sửa lỗi 01/01 – 10/01
 
-- [ ] **Duy Anh** · Phát hành v1.0.0 kèm file mô hình, rồi thử tải về và chạy trên máy sạch
+- [x] **Duy Anh** · Phát hành v1.0.0 kèm file mô hình (31/12). Đã tải lại và chạy đúng trên môi trường sạch Python 3.12
 - [ ] **01–03/01 · Duy Anh** · #14: cài đặt và chạy lại từ đầu trên máy sạch, ghi `results/fresh_setup_<mã commit>.md`
 - [ ] **01–03/01 · Cả nhóm** · Mỗi người chạy lại phần của mình trên `main` mới nhất, báo lỗi bằng issue
 - [ ] **04/01 · Cả nhóm** · Sửa hết lỗi đã báo (mỗi lỗi một PR)

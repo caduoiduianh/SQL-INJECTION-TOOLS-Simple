@@ -3,6 +3,9 @@
 Ghi theo mẫu Keep a Changelog, mục mới nhất ở trên. Phiên bản theo Semantic Versioning.
 
 ## [Unreleased]
+### Added
+- README: ví dụ, định dạng file, ma trận nhầm lẫn, lỗi thường gặp, quyền riêng tư. Thêm `CITATION.cff`.
+- `.streamlit/config.toml`: giao diện chỉ mở được từ máy đang chạy, tắt thống kê sử dụng của Streamlit.
 
 ## [1.0.0] - 2026-12-31
 
