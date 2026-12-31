@@ -119,7 +119,8 @@ scripts/
   ve_so_sanh.py          vẽ biểu đồ so sánh
 tests/                 kiểm thử
 data/                  dữ liệu đã nén, tập external và stress
-docs/                  tài liệu, checklist, hướng dẫn từng người
+docs/                  mô tả dữ liệu, đặc trưng, checklist
+models/                nơi đặt file mô hình tải về
 results/               kết quả thực nghiệm
 ```
 
