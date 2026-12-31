@@ -8,12 +8,6 @@
 
 Dán một HTTP request hoặc tải lên một file log. Công cụ cho biết request nào có dấu hiệu SQL Injection, mức độ nghi ngờ và đoạn nào đáng ngờ.
 
-**Dành cho:** người học và nghiên cứu an toàn web, người cần rà nhanh một file request để tìm dấu hiệu SQL Injection. Đây là công cụ hỗ trợ phân tích, không phải tường lửa chặn tấn công.
-
-**[⬇ Tải mô hình v1.0.0](https://github.com/caduoiduianh/SQL-INJECTION-TOOLS-Simple/releases/download/v1.0.0/xgb_cuoi_96916ed.joblib)** (1,6 MB) · [Hướng dẫn chạy](#chạy-công-cụ)
-
-![Giao diện phát hiện SQL Injection](docs/anh/app_1_phat_hien_sqli.png)
-
 **Xem nhanh:** [Bài toán](#bài-toán-nghiên-cứu) · [Có gì](#có-gì) · [Ví dụ](#ví-dụ) · [Kết quả](#kết-quả) · [Chạy công cụ](#chạy-công-cụ) · [Cách hoạt động](#cách-hoạt-động) · [Giới hạn](#giới-hạn) · [Quyền riêng tư](#quyền-riêng-tư) · [Trong repo](#trong-repo) · [Nhóm](#nhóm-thực-hiện) · [Trích dẫn](#trích-dẫn)
 
 ## Bài toán nghiên cứu
@@ -43,6 +37,10 @@ Dán một HTTP request hoặc tải lên một file log. Công cụ cho biết 
 3. Chất lượng nhãn quyết định giới hạn của mô hình. Kiểm tra bằng tay cho thấy một nguồn dữ liệu công khai gán nhãn SQLi quá rộng, khiến mô hình xếp cả tấn công loại khác vào SQLi.
 
 ## Có gì
+
+**Dành cho:** người học và nghiên cứu an toàn web, người cần rà nhanh một file request để tìm dấu hiệu SQL Injection. Đây là công cụ hỗ trợ phân tích, không phải tường lửa chặn tấn công.
+
+![Giao diện phát hiện SQL Injection](docs/anh/app_1_phat_hien_sqli.png)
 
 | Chức năng | Chi tiết |
 |---|---|
@@ -158,7 +156,7 @@ Lý do chọn XGBoost: [so sánh mô hình](results/so_sanh_mo_hinh_e50918d.md).
 
 ## Chạy công cụ
 
-Cần Python 3.12 trở lên.
+Cần Python 3.12 trở lên. Đã có mã nguồn thì chỉ cần tải thêm: **[Tải mô hình v1.0.0](https://github.com/caduoiduianh/SQL-INJECTION-TOOLS-Simple/releases/download/v1.0.0/xgb_cuoi_96916ed.joblib)** (1,6 MB).
 
 **1. Tải mã nguồn và cài thư viện**
 
